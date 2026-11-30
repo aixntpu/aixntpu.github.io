@@ -197,6 +197,7 @@
 /* ---- Detail page -------------------------------------------------------- */
 .news-detail {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long URLs in a paragraph must not widen the card */
   gap: 0.9rem;
   max-width: 80ch;
   padding: 1.5rem 1.6rem;
@@ -225,7 +226,7 @@
   letter-spacing: 0.06em;
 }
 .news-detail__content { display: grid; gap: 0.6rem; padding-top: 0.3rem; border-top: 1px solid var(--line); }
-.news-detail__content p { margin: 0; }
+.news-detail__content p { margin: 0; overflow-wrap: anywhere; }
 .news-detail__source { padding-top: 0.6rem; border-top: 1px solid var(--line); }
 .news-detail__source p { margin: 0; overflow-wrap: anywhere; }
 .news-detail__back { margin: 0; }
@@ -286,3 +287,9 @@
   .news-detail { padding: 1.2rem 1.1rem; }
   .news-detail__title { font-size: 1.5rem; }
 }
+
+/* Static list written into news.html by scripts/build-news-pages.mjs, so the
+   page has real links for crawlers and no-JS readers; news-list.js replaces it. */
+.news-prerender { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.news-prerender a { font-weight: 700; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.news-prerender time { margin-left: 0.4rem; color: var(--ink-soft); font-family: var(--font-mono); font-size: 0.9rem; }

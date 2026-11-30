@@ -248,3 +248,139 @@
   .faculty-toolbar { padding: 1rem; }
   .faculty-status { justify-content: flex-start; }
 }
+
+/* ---- Directory card links to the profile page ---------------------------- */
+.member-name__link { color: inherit; text-decoration: none; }
+.member-name__link:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.member-name__link:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+a.faculty-college, a.faculty-domain { display: inline-block; text-decoration: none; }
+
+/* ==========================================================================
+   Faculty profile pages (members/<id>.html, zh/members/<id>.html)
+   Desktop: sticky identity card on the left, details on the right.
+   Tablet: one column, card keeps photo beside the name.
+   Phone: everything stacked, full-width buttons.
+   ========================================================================== */
+.profile-hero { padding-bottom: 0.4rem; }
+.profile-hero .breadcrumb { margin-bottom: 0; overflow-wrap: anywhere; }
+.profile { padding-top: 1.6rem; }
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.profile-card {
+  position: sticky;
+  top: calc(var(--nav-height) + 1rem);
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 1.8rem 1.5rem;
+}
+.profile-photo { width: 200px; height: 200px; }
+.member-avatar.profile-photo { font-size: 3.4rem; }
+.profile-card__body { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 100%; min-width: 0; }
+.profile-card .faculty-card__labels { justify-content: center; }
+.profile-name { margin: 0.2rem 0 0; font-size: clamp(1.7rem, 2.4vw, 2.2rem); line-height: 1.2; overflow-wrap: anywhere; }
+.profile-name .latin { display: block; margin-top: 0.3rem; font-size: 1.1rem; font-weight: 600; color: var(--ink-soft); }
+.profile-role { margin: 0; color: var(--ink-soft); line-height: 1.6; }
+.profile-card .member-affil { line-height: 1.5; }
+.profile-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; width: 100%; margin-top: 0.4rem; }
+.profile-actions .btn { min-height: 44px; }
+.profile-contact { text-align: left; }
+.profile-contact strong { display: block; font-size: 0.92rem; color: var(--ink-soft); }
+
+.profile-content { display: grid; gap: 1rem; min-width: 0; }
+.profile-block {
+  padding: 1.35rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.profile-block__title { margin: 0 0 0.8rem; font-size: 1.15rem; color: var(--blue); }
+.profile-tags { gap: 0.45rem; }
+.profile-domains { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.profile-domains .faculty-domain { padding: 0.35rem 0.85rem; min-height: 36px; }
+.profile-list { margin: 0; padding-left: 1.15rem; color: var(--ink); line-height: 1.7; }
+.profile-list li { margin-bottom: 0.3rem; }
+.profile-sources a { color: var(--blue); overflow-wrap: anywhere; }
+.profile-note { margin: 0.8rem 0 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.65; }
+.profile-note a { color: var(--blue); }
+.profile-back { margin: 0.4rem 0 0; }
+.profile-back a { color: var(--blue); font-weight: 700; }
+
+.profile-related h2 { margin-top: 0; }
+.profile-related__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.profile-mini {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  height: 100%;
+  padding: 1rem;
+  color: inherit;
+  text-decoration: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.profile-mini:hover { transform: translateY(-2px); border-color: rgba(13, 74, 158, 0.4); }
+.profile-mini:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.profile-mini__photo { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center top; border: 1px solid var(--line); background: #fff; }
+.member-avatar.profile-mini__photo { display: grid; place-items: center; font-size: 1.2rem; }
+.profile-mini__text { display: grid; gap: 0.15rem; min-width: 0; }
+.profile-mini__name { font-weight: 700; color: var(--ink); }
+.profile-mini__affil { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.45; overflow-wrap: anywhere; }
+.profile-mini__shared { color: var(--cyan); font-size: 0.85rem; font-weight: 700; }
+
+@media (max-width: 1100px) {
+  .profile-related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .profile-card {
+    position: static;
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.4rem;
+  }
+  .profile-photo { width: 148px; height: 148px; }
+  .profile-card__body, .profile-card .faculty-card__labels { align-items: flex-start; justify-content: flex-start; }
+  .profile-actions { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .profile { padding-top: 1rem; }
+  .profile-card { flex-direction: column; align-items: center; text-align: center; padding: 1.4rem 1.1rem; }
+  .profile-photo { width: 132px; height: 132px; }
+  .profile-card__body, .profile-card .faculty-card__labels { align-items: center; justify-content: center; }
+  .profile-actions { flex-direction: column; }
+  .profile-actions .btn { width: 100%; justify-content: center; }
+  .profile-block { padding: 1.1rem 1.1rem; }
+  .profile-related__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Center role (director, division heads, staff) on profile pages */
+.member-role.profile-center-chip { color: #fff; background: var(--gradient); }
+.profile-center__title { margin: 0 0 0.35rem; font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+.profile-center__bio { margin: 0; color: var(--ink); line-height: 1.75; }
+.profile-facts { display: grid; gap: 0.5rem; margin: 0.9rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid var(--line); }
+.profile-facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.75rem; }
+.profile-facts dt { color: var(--ink-soft); font-weight: 600; }
+.profile-facts dd { margin: 0; overflow-wrap: anywhere; }
+.profile-team { margin: 0 0 0.6rem; line-height: 1.75; }
+.profile-related__grid--inline { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+@media (max-width: 600px) {
+  .profile-facts div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .profile-related__grid--inline { grid-template-columns: minmax(0, 1fr); }
+}
