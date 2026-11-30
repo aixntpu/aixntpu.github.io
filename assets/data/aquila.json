@@ -1,0 +1,179 @@
+{
+  "updated": "2026-11-28",
+  "team": {
+    "url": "https://ntpu-ai-aquila.github.io/",
+    "en": {
+      "name": "NTPU AI Aquila Project",
+      "description": "A technical R&D team of students from several disciplines, working with the center on technology development, project implementation support, and education & training."
+    },
+    "zh": {
+      "name": "NTPU AI Aquila Project 技術研發團隊",
+      "description": "由跨領域學生組成的技術研發團隊，在技術開發、專案實作支援與教育訓練上與中心合作。"
+    }
+  },
+  "advisors": [
+    "wangson",
+    "myday"
+  ],
+  "members": [
+    {
+      "id": "hsin-ting-lu",
+      "photo": "assets/aquila/lu_xinting.jpg",
+      "web": "https://luboblu.github.io/",
+      "en": {
+        "name": "Hsin-Ting Lu",
+        "alt_name": "盧信廷",
+        "program": "M.S. Student, Information Management",
+        "focus": [
+          "Generative AI Applications",
+          "ESG"
+        ]
+      },
+      "zh": {
+        "name": "盧信廷",
+        "alt_name": "Hsin-Ting Lu",
+        "program": "資訊管理研究所・碩二",
+        "focus": [
+          "生成式 AI 應用",
+          "ESG"
+        ]
+      }
+    },
+    {
+      "id": "bor-jen-chen",
+      "photo": "assets/aquila/chen_bozhen.jpg",
+      "web": "https://borjen.github.io/",
+      "en": {
+        "name": "Bor-Jen Chen",
+        "alt_name": "陳柏臻",
+        "program": "M.S. Student, Information Management",
+        "focus": [
+          "AI for ESG Reports"
+        ]
+      },
+      "zh": {
+        "name": "陳柏臻",
+        "alt_name": "Bor-Jen Chen",
+        "program": "資訊管理研究所・碩二",
+        "focus": [
+          "AI 應用於 ESG 報告書"
+        ]
+      }
+    },
+    {
+      "id": "ting-chen-li",
+      "photo": "assets/aquila/li_tingzhen.jpg",
+      "web": null,
+      "en": {
+        "name": "Ting-Chen Li",
+        "alt_name": "李庭甄",
+        "program": "M.S. Student, Information Management",
+        "focus": [
+          "AI System Development",
+          "Computer Vision"
+        ]
+      },
+      "zh": {
+        "name": "李庭甄",
+        "alt_name": "Ting-Chen Li",
+        "program": "資訊管理研究所・碩二",
+        "focus": [
+          "AI 系統開發",
+          "影像辨識"
+        ]
+      }
+    },
+    {
+      "id": "wei-chen-huang",
+      "photo": "assets/aquila/huang_weichen.jpg",
+      "web": "https://wesley7745.github.io/Works-and-Achievements/",
+      "en": {
+        "name": "Wei-Chen Huang",
+        "alt_name": "黃暐宸",
+        "program": "B.S. Student, Statistics",
+        "focus": [
+          "Generative AI",
+          "Agents",
+          "Automation"
+        ]
+      },
+      "zh": {
+        "name": "黃暐宸",
+        "alt_name": "Wei-Chen Huang",
+        "program": "統計學系・大四",
+        "focus": [
+          "生成式 AI",
+          "Agent",
+          "Automation"
+        ]
+      }
+    },
+    {
+      "id": "wen-ze-chen",
+      "photo": "assets/aquila/chen_wenze.jpg",
+      "web": "https://wenzechen.github.io/",
+      "en": {
+        "name": "Wen-Ze Chen",
+        "alt_name": "陳文澤",
+        "program": "M.S. Student, Information Management",
+        "focus": [
+          "VLM for Dental Implant Applications"
+        ]
+      },
+      "zh": {
+        "name": "陳文澤",
+        "alt_name": "Wen-Ze Chen",
+        "program": "資訊管理研究所・碩二",
+        "focus": [
+          "應用於牙科植體的 VLM"
+        ]
+      }
+    },
+    {
+      "id": "hui-yen-hou",
+      "photo": "assets/aquila/hou_huiyan.jpg",
+      "web": null,
+      "en": {
+        "name": "Hui-Yen Hou",
+        "alt_name": "侯惠晏",
+        "program": "M.S. Student, Information Management",
+        "focus": [
+          "AI System Development",
+          "Computer Vision"
+        ]
+      },
+      "zh": {
+        "name": "侯惠晏",
+        "alt_name": "Hui-Yen Hou",
+        "program": "資訊管理研究所・碩二",
+        "focus": [
+          "AI 系統開發",
+          "影像辨識"
+        ]
+      }
+    },
+    {
+      "id": "chieh-wei-chen",
+      "photo": "assets/aquila/chen_jiewei.jpg",
+      "web": null,
+      "en": {
+        "name": "Chieh-Wei Chen",
+        "alt_name": "陳杰威",
+        "program": "M.S. Student, Business Administration",
+        "focus": [
+          "Marketing",
+          "Human Resource Management"
+        ]
+      },
+      "zh": {
+        "name": "陳杰威",
+        "alt_name": "Chieh-Wei Chen",
+        "program": "企業管理研究所・碩二",
+        "focus": [
+          "行銷",
+          "人力資源管理"
+        ]
+      }
+    }
+  ]
+}

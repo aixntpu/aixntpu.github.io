@@ -1,0 +1,277 @@
+{
+  "updated": "2026-11-28",
+  "note": "AI4X center roles and the source of the director, division-head and administration cards on members.html. Faculty under `roles` keep one profile page (members/<faculty_id>.html) that also shows this role; `card` holds what the members.html card shows. People under `staff` get their own page (members/<id>.html).",
+  "roles": [
+    {
+      "faculty_id": "myday",
+      "section": "director",
+      "zh": {
+        "title": "中心主任",
+        "bio": "國立臺北大學跨域人工智慧前瞻研究中心主任，綜理中心發展策略、跨院整合與日常運作。",
+        "tel": "(02) 8674-1111 分機 66873",
+        "office": "商學院 8 樓 12 室"
+      },
+      "en": {
+        "title": "Center Director",
+        "bio": "Director of the Advanced Research Center for Cross-Disciplinary AI, National Taipei University, directing the center's strategy, cross-college integration, and daily operations.",
+        "tel": "+886-2-8674-1111 ext. 66873",
+        "office": "Business Building 8F12, NTPU"
+      },
+      "card": {
+        "photo": "assets/myday_photo.jpg",
+        "en": {
+          "chip": "Center Director",
+          "alt": "Prof. Min-Yuh Day",
+          "name": "Min-Yuh Day, Ph.D.",
+          "latin": "戴敏育 博士",
+          "affiliation": "Professor and Director, Graduate Institute of Information Management, National Taipei University",
+          "degree": "Ph.D., Graduate Institute of Information Management, National Taiwan University",
+          "expertise": [
+            "Artificial Intelligence",
+            "Agentic AI",
+            "ESG and Green Financial Technology",
+            "Big Data Analytics",
+            "Electronic Commerce",
+            "Information Systems Evaluation",
+            "Biomedical Informatics"
+          ],
+          "web": "https://web.ntpu.edu.tw/~myday/",
+          "web_label": "web.ntpu.edu.tw/~myday"
+        },
+        "zh": {
+          "chip": "中心主任",
+          "alt": "戴敏育 博士",
+          "name": "戴敏育 博士",
+          "latin": "Min-Yuh Day, Ph.D.",
+          "affiliation": "國立臺北大學資訊管理研究所 教授兼所長",
+          "degree": "國立臺灣大學資訊管理研究所 博士",
+          "expertise": [
+            "人工智慧",
+            "代理式AI",
+            "永續綠色金融科技",
+            "大數據分析",
+            "電子商務",
+            "資訊系統評量",
+            "生物醫學資訊"
+          ],
+          "web": "https://web.ntpu.edu.tw/~myday/cindex.htm",
+          "web_label": "web.ntpu.edu.tw/~myday",
+          "office_label": "研究室"
+        }
+      }
+    },
+    {
+      "faculty_id": "cychiang",
+      "section": "division-heads",
+      "zh": {
+        "title": "產業技術組 組長",
+        "bio": "於中心負責 TRL 3–7 技術轉化、企業聯合實驗室與新創孵化等產業合作事務。",
+        "tel": "(02) 8674-1111 分機 68805",
+        "fax": "(02) 2671-0893",
+        "lab": "語音暨多媒體訊號處理實驗室（SMSPL）"
+      },
+      "en": {
+        "title": "Head, Industrial Technology Division",
+        "bio": "Leads the translation of laboratory results into industry applications, joint labs, and spin-offs (TRL 3–7).",
+        "tel": "+886-2-8674-1111 ext. 68805",
+        "fax": "+886-2-2671-0893",
+        "lab": "Speech and Multimedia Signal Processing Laboratory (SMSPL)"
+      },
+      "card": {
+        "photo": "assets/cychiang_photo.jpg",
+        "en": {
+          "chip": "Industrial Technology",
+          "alt": "Assoc. Prof. Chen-Yu Chiang",
+          "name": "Chen-Yu Chiang, Ph.D.",
+          "latin": "江振宇 副教授",
+          "affiliation": "Associate Professor, Department of Communication Engineering, National Taipei University",
+          "degree": "Ph.D. in Communication Engineering, National Chiao Tung University",
+          "expertise": [
+            "Speech Processing",
+            "Natural Language Processing",
+            "Pattern Recognition",
+            "Audio Signal Processing"
+          ],
+          "web": "https://web.ntpu.edu.tw/~cychiang/",
+          "web_label": "web.ntpu.edu.tw/~cychiang"
+        },
+        "zh": {
+          "chip": "產業技術組 組長",
+          "alt": "江振宇 副教授",
+          "name": "江振宇 副教授",
+          "latin": "Chen-Yu Chiang, Ph.D.",
+          "affiliation": "國立臺北大學通訊工程學系 副教授",
+          "degree": "國立交通大學電信工程 博士",
+          "expertise": [
+            "語音處理",
+            "自然語言處理",
+            "圖形辨識",
+            "音訊處理"
+          ],
+          "web": "https://web.ntpu.edu.tw/~cychiang/",
+          "web_label": "web.ntpu.edu.tw/~cychiang"
+        }
+      }
+    },
+    {
+      "faculty_id": "yuanlin",
+      "section": "division-heads",
+      "zh": {
+        "title": "跨域應用組 組長",
+        "bio": "負責 AI4X 核心的跨域應用工作，串聯 AI 方法與社會工作、社會科學的研究問題，並統籌領域模型與跨院研究資料治理。",
+        "tel": "(02) 8674-1111 分機 67031",
+        "office": "社會科學院 7 樓"
+      },
+      "en": {
+        "title": "Head, Cross-Domain Application Division",
+        "bio": "Leads the core of AI4X: connecting AI methods with social work and social-science research questions, and coordinating domain models and research data governance.",
+        "tel": "+886-2-8674-1111 ext. 67031",
+        "office": "College of Social Sciences, 7F, NTPU"
+      },
+      "card": {
+        "photo": "assets/yuanlin_photo.jpg",
+        "en": {
+          "chip": "Cross-Domain Application",
+          "alt": "Asst. Prof. Yu-An Lin",
+          "name": "Yu-An Lin, Ph.D., MSW, MSCP",
+          "latin": "林予安 助理教授",
+          "affiliation": "Assistant Professor, Department of Social Work, National Taipei University",
+          "degree": "Ph.D., School of Social Service Administration, University of Chicago",
+          "expertise": [
+            "Nonprofit Organizations",
+            "Integrated Service Delivery",
+            "Substance Use Prevention & Treatment",
+            "Child Welfare"
+          ],
+          "web": "https://www.sw.ntpu.edu.tw/index.php?option=members&lang=cht&task=pageinfo&id=87&belongid=1&index=13",
+          "web_label": "Department of Social Work profile"
+        },
+        "zh": {
+          "chip": "跨域應用組 組長",
+          "alt": "林予安 助理教授",
+          "name": "林予安 助理教授",
+          "latin": "Yu-An Lin, Ph.D., MSW, MSCP",
+          "affiliation": "國立臺北大學社會工作學系 助理教授",
+          "degree": "美國芝加哥大學社會服務行政 博士",
+          "expertise": [
+            "非營利組織",
+            "整合式服務輸送",
+            "物質使用之預防與處遇",
+            "兒童福利"
+          ],
+          "web": "https://www.sw.ntpu.edu.tw/index.php?option=members&lang=cht&task=pageinfo&id=87&belongid=1&index=13",
+          "web_label": "社會工作學系師資介紹"
+        }
+      }
+    },
+    {
+      "faculty_id": "claudiapan",
+      "section": "division-heads",
+      "zh": {
+        "title": "教育創新組 組長",
+        "bio": "於中心負責跨域微學程規劃與教育創新，並推動 AI 倫理、法律與社會治理相關研究。",
+        "tel": "(02) 8674-1111 分機 66838",
+        "office": "商學院 411-3"
+      },
+      "en": {
+        "title": "Head, Education & Innovation Division",
+        "bio": "Leads AI4X micro-programs and education innovation, plus research on AI ethics, law, and social governance.",
+        "tel": "+886-2-8674-1111 ext. 66838",
+        "office": "Business Building 411-3, NTPU"
+      },
+      "card": {
+        "photo": "assets/claudiapan_photo.jpg",
+        "en": {
+          "chip": "Education & Innovation",
+          "alt": "Assoc. Prof. Ling-Yen Pan",
+          "name": "Ling-Yen Pan, Ph.D.",
+          "latin": "潘令妍 副教授",
+          "affiliation": "Associate Professor, Graduate Institute of Information Management, National Taipei University",
+          "degree": "Ph.D., Department of International Business, National Taiwan University",
+          "expertise": [
+            "Social Media & Marketing Communication",
+            "Digital Transformation & Technology Acceptance",
+            "Consumer Psychology & Behavior",
+            "Human–AI Interaction",
+            "Human-centered AI"
+          ],
+          "web": "https://claudiapan.cc/status",
+          "web_label": "claudiapan.cc"
+        },
+        "zh": {
+          "chip": "教育創新組 組長",
+          "alt": "潘令妍 副教授",
+          "name": "潘令妍 副教授",
+          "latin": "Ling-Yen Pan, Ph.D.",
+          "affiliation": "國立臺北大學資訊管理研究所 副教授",
+          "degree": "國立臺灣大學國際企業學系暨研究所 博士",
+          "expertise": [
+            "社群媒體與行銷溝通",
+            "數位轉型與科技接受",
+            "消費者心理與行為",
+            "人機互動",
+            "人本人工智慧"
+          ],
+          "web": "https://claudiapan.cc/status",
+          "web_label": "claudiapan.cc"
+        }
+      }
+    }
+  ],
+  "staff": [
+    {
+      "id": "ssu-yin-chen",
+      "section": "administration",
+      "photo": "assets/sychen_photo.jpg",
+      "email": "sychen@gm.ntpu.edu.tw",
+      "zh": {
+        "name": "陳思因",
+        "alt_name": "Ssu-Yin Chen",
+        "title": "行政專員",
+        "role": "行政窗口",
+        "affiliation": "國立臺北大學跨域人工智慧前瞻研究中心",
+        "bio": "中心對內對外的單一聯絡窗口，校內外各項事務均可由此窗口統一受理。",
+        "services": [
+          "一般洽詢",
+          "研究媒合",
+          "資源諮詢",
+          "活動邀請"
+        ],
+        "tel": "(02) 8674-1111 分機 66977",
+        "office": "商學院 4 樓 國立臺北大學研究基地 R6",
+        "card": {
+          "chip": "行政窗口",
+          "alt": "陳思因 行政專員",
+          "name": "陳思因 行政專員",
+          "latin": "Ssu-Yin Chen",
+          "affiliation": "跨域人工智慧前瞻研究中心 行政專員",
+          "services_label": "可處理事項"
+        }
+      },
+      "en": {
+        "name": "Ssu-Yin Chen",
+        "alt_name": "陳思因",
+        "title": "Administrative Specialist",
+        "role": "Administrative contact",
+        "affiliation": "Advanced Research Center for Cross-Disciplinary AI (AI4X), National Taipei University",
+        "bio": "The center's single point of contact for everyone on and off campus, and the first stop for anything the center handles.",
+        "services": [
+          "General inquiries",
+          "Research matchmaking",
+          "Resource consultation",
+          "Event invitations"
+        ],
+        "tel": "+886-2-8674-1111 ext. 66977",
+        "office": "University-Level Research Base R6, 4F, College of Business, NTPU",
+        "card": {
+          "chip": "Administrative Window",
+          "alt": "Ssu-Yin Chen",
+          "name": "Ssu-Yin Chen",
+          "latin": "陳思因 行政專員",
+          "affiliation": "Administrative Specialist, AI4X Research Center",
+          "services_label": "Scope of service"
+        }
+      }
+    }
+  ]
+}
