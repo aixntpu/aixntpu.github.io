@@ -1,0 +1,18 @@
+{
+  "name": "ntpu-ai4x-site",
+  "private": true,
+  "type": "module",
+  "description": "NTPU AI4X static site — validation scripts only, no build step and no runtime dependencies.",
+  "scripts": {
+    "validate:news": "node scripts/validate-news.mjs",
+    "build:news": "node scripts/build-news-pages.mjs",
+    "check:news-pages": "node scripts/build-news-pages.mjs --check",
+    "validate:faculty": "node scripts/validate-faculty.mjs",
+    "test:news": "node scripts/test-news-status.mjs",
+    "check:js": "node --check assets/main.js && node scripts/check-js-syntax.mjs",
+    "test:apps-script": "node apps-script/test/code.test.mjs",
+    "test:worker": "npm --prefix worker test",
+    "test": "npm run validate:news && npm run check:news-pages && npm run validate:faculty && npm run test:news && npm run check:js && npm run test:apps-script",
+    "serve": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>找不到頁面 Page not found | NTPU AI4X</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/ai4xntpu_logo_s.png" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script>
+    /* A news item added to the JSON before its static page was generated
+       (npm run build:news) still opens: /news/<id>.html and
+       /zh/news/<id>.html fall back to the shared detail page. */
+    (function () {
+      var m = location.pathname.match(/^\/(zh\/)?news\/([a-z0-9-]+)\.html$/);
+      if (m) location.replace('/' + (m[1] || '') + 'news-detail.html?id=' + m[2] + '&fallback=1');
+    })();
+  </script>
+</head>
+<body>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>找不到頁面</h1>
+      <p>您要找的頁面不存在，或已經移除。</p>
+      <p><a href="/zh/index.html">回到中文首頁</a>　｜　<a href="/zh/news.html">消息與活動</a></p>
+      <h2 lang="en">Page not found</h2>
+      <p lang="en">The page you are looking for does not exist or has been removed.</p>
+      <p lang="en"><a href="/index.html">Back to the home page</a> | <a href="/news.html">News &amp; Events</a></p>
+    </div>
+  </section>
+</body>
+</html>

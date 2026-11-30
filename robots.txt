@@ -1,0 +1,5 @@
+# NTPU AI4X: all crawlers, including search engines and AI assistants, are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://ai4x.ntpu.edu.tw/sitemap.xml
