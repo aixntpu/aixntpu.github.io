@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Industry Collaboration | NTPU AI4X</title>
-  <meta name="description" content="Industry-academia collaboration projects of the AI4X Research Center at National Taipei University, with industry partners, research institutes, and government programs." />
+  <meta name="description" content="Industry-academia collaboration projects of NTPU AI4X with companies, research institutes and government programs." />
   <link rel="canonical" href="https://ai4x.ntpu.edu.tw/projects.html" />
   <link rel="alternate" hreflang="en" href="https://ai4x.ntpu.edu.tw/projects.html" />
   <link rel="alternate" hreflang="zh-Hant-TW" href="https://ai4x.ntpu.edu.tw/zh/projects.html" />
@@ -14,10 +14,67 @@
   <meta property="og:title" content="Industry Collaboration | NTPU AI4X" />
   <meta property="og:description" content="Industry-academia projects of the NTPU AI4X Research Center." />
   <meta property="og:url" content="https://ai4x.ntpu.edu.tw/projects.html" />
-  <meta property="og:image" content="https://ai4x.ntpu.edu.tw/assets/launch-cover.png" />
-  <link rel="icon" href="assets/ai4xntpu_logo_s.png" />
+  <meta property="og:image" content="https://ai4x.ntpu.edu.tw/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="國立臺北大學跨域人工智慧前瞻研究中心 Advanced Research Center for Cross-Disciplinary AI (AI4X)" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Industry Collaboration | NTPU AI4X" />
+  <meta name="twitter:description" content="Industry-academia projects of the NTPU AI4X Research Center." />
+  <meta name="twitter:image" content="https://ai4x.ntpu.edu.tw/assets/og-cover.png" />
+  <link rel="icon" href="assets/ai4x-logo-120.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/css/projects.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://ai4x.ntpu.edu.tw/projects.html",
+      "url": "https://ai4x.ntpu.edu.tw/projects.html",
+      "name": "Industry Collaboration",
+      "description": "Industry-academia collaboration projects of NTPU AI4X with companies, research institutes and government programs.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://ai4x.ntpu.edu.tw/#website"
+      },
+      "about": {
+        "@id": "https://ai4x.ntpu.edu.tw/#organization"
+      },
+      "publisher": {
+        "@id": "https://ai4x.ntpu.edu.tw/#organization"
+      },
+      "primaryImageOfPage": "https://ai4x.ntpu.edu.tw/assets/og-cover.png",
+      "breadcrumb": {
+        "@id": "https://ai4x.ntpu.edu.tw/projects.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ai4x.ntpu.edu.tw/projects.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ai4x.ntpu.edu.tw/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Industry Collaboration",
+          "item": "https://ai4x.ntpu.edu.tw/projects.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -25,7 +82,7 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/ai4xntpu_logo_s.png" alt="" width="46" height="46" decoding="async" aria-hidden="true" />
+        <img src="assets/ai4x-logo-120.png" alt="" width="46" height="46" decoding="async" aria-hidden="true" />
         <span class="brand-text">NTPU AI4X<small>Research Center</small></span>
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" data-label-open="Open menu" data-label-close="Close menu" data-text-open="Menu" data-text-close="Close">
@@ -55,12 +112,14 @@
           </li>
           <li><a href="aiservices.html">AI Services</a></li>
           <li><a href="news.html">News</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Contact</a></li>
           <li><a href="zh/projects.html" class="lang-switch" lang="zh-Hant" hreflang="zh-Hant" aria-label="Switch language to Traditional Chinese" title="Switch language to Traditional Chinese"><span class="lang-switch-icon" aria-hidden="true">🌐</span><span class="lang-switch-text">中文</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <main id="main">
 
   <section id="main-content" class="page-hero" tabindex="-1">
     <div class="wrap">
@@ -76,12 +135,84 @@
 
   <section id="collaborations">
     <div class="wrap">
-      <div class="stat-grid collab-summary reveal" data-collab-summary></div>
-      <nav class="collab-nav reveal" data-collab-nav aria-label="Project categories"></nav>
-      <div data-collab-src="assets/data/projects.en.json"><p class="contact-note">Loading…</p></div>
+      <div class="stat-grid collab-summary reveal" data-collab-summary>
+        <!-- collab-summary:start (generated by scripts/build-news-pages.mjs) -->
+        <div class="stat"><span class="n collab-n">7</span><span class="stat-label">Projects</span></div>
+        <div class="stat"><span class="n collab-n">5</span><span class="stat-label">Partners</span></div>
+        <div class="stat"><span class="n collab-n">NT$ 11,760,000</span><span class="stat-label">Total funding, academic year 115</span></div>
+        <!-- collab-summary:end -->
+      </div>
+      <nav class="collab-nav reveal" data-collab-nav aria-label="Project categories">
+        <!-- collab-nav:start (generated by scripts/build-news-pages.mjs) -->
+        <a class="collab-nav__link" href="#collab-industry">Industry partners<span class="collab-nav__count">3</span></a>
+        <a class="collab-nav__link" href="#collab-institute">Research institutes<span class="collab-nav__count">2</span></a>
+        <a class="collab-nav__link" href="#collab-government">Government programs<span class="collab-nav__count">2</span></a>
+        <!-- collab-nav:end -->
+      </nav>
+      <div data-collab-src="assets/data/projects.en.json">
+        <!-- collab-list:start (generated by scripts/build-news-pages.mjs) -->
+        <section class="collab-group" id="collab-industry">
+          <h2 class="collab-group__title">Industry partners</h2>
+          <div class="feature-grid cols-2">
+            <article class="feature card-accent collab-card" id="2026-konsten">
+              <p class="collab-partner">Vine Management Consulting Co., Ltd.</p>
+              <h3>AI-Powered HR Advisory Coaching and Assisted Assessment System</h3>
+              <dl class="collab-meta"><div class="collab-row"><dt>Period</dt><dd>2026-09-01 to 2028-02-29 (18 months)</dd></div><div class="collab-row"><dt>Principal investigator</dt><dd>Min-Yuh Day</dd></div><div class="collab-row"><dt>Co-investigator</dt><dd>Chih-Chien Wang</dd></div><div class="collab-row"><dt>Funding</dt><dd>NT$ 3,000,000</dd></div></dl>
+              <ul class="collab-tags"><li>Human resources</li><li>AI assessment</li></ul>
+            </article>
+            <article class="feature card-accent collab-card" id="2026-topco">
+              <p class="collab-partner">Topco Scientific Co., Ltd.</p>
+              <h3>AI Digital Transformation Training and Industry Application Guidance</h3>
+              <dl class="collab-meta"><div class="collab-row"><dt>Period</dt><dd>2026-10-01 to 2027-09-30 (12 months)</dd></div><div class="collab-row"><dt>Principal investigator</dt><dd>Min-Yuh Day</dd></div><div class="collab-row"><dt>Co-investigator</dt><dd>Yue-Shan Chang</dd></div><div class="collab-row"><dt>Funding</dt><dd>NT$ 5,000,000</dd></div></dl>
+              <ul class="collab-tags"><li>Digital transformation</li><li>Training</li></ul>
+            </article>
+            <article class="feature card-accent collab-card" id="2026-green-innovation">
+              <p class="collab-partner">Green Innovation Sustainability Investment &amp; Development Consulting Co., Ltd.</p>
+              <h3>AI-Driven Circular Materials Optimization, ESG Governance, and Digital Product Passport (DPP) Development</h3>
+              <dl class="collab-meta"><div class="collab-row"><dt>Period</dt><dd>2026-10-01 to 2027-09-30 (12 months)</dd></div><div class="collab-row"><dt>Principal investigator</dt><dd>Wei-Lun Chang</dd></div><div class="collab-row"><dt>Co-investigator</dt><dd>Min-Yuh Day</dd></div><div class="collab-row"><dt>Funding</dt><dd>NT$ 1,000,000</dd></div></dl>
+              <ul class="collab-tags"><li>ESG</li><li>Circular materials</li></ul>
+            </article>
+          </div>
+        </section>
+        <section class="collab-group" id="collab-institute">
+          <h2 class="collab-group__title">Research institutes</h2>
+          <div class="feature-grid cols-2">
+            <article class="feature card-accent collab-card" id="2026-itri-agentic">
+              <p class="collab-partner">Industrial Technology Research Institute (ITRI)</p>
+              <h3>Trustworthy Agentic AI for Smart Manufacturing: Tacit Knowledge Elicitation, Procedural Knowledge Graphs, and Digital Master Craftsman</h3>
+              <dl class="collab-meta"><div class="collab-row"><dt>Period</dt><dd>2026-09-01 to 2026-12-31 (4 months)</dd></div><div class="collab-row"><dt>Principal investigator</dt><dd>Min-Yuh Day</dd></div><div class="collab-row"><dt>Funding</dt><dd>NT$ 700,000</dd></div></dl>
+              <ul class="collab-tags"><li>Smart manufacturing</li><li>Agentic AI</li></ul>
+            </article>
+            <article class="feature card-accent collab-card" id="2026-itri-ocudu">
+              <p class="collab-partner">Industrial Technology Research Institute (ITRI)</p>
+              <h3>Open Network OCUDU Validation Environment Development (Commissioned)</h3>
+              <dl class="collab-meta"><div class="collab-row"><dt>Period</dt><dd>2026-05-26 to 2026-11-30 (6 months)</dd></div><div class="collab-row"><dt>Principal investigator</dt><dd>Yuh-Shyan Chen</dd></div><div class="collab-row"><dt>Funding</dt><dd>NT$ 300,000</dd></div></dl>
+              <ul class="collab-tags"><li>Open networks</li></ul>
+            </article>
+          </div>
+        </section>
+        <section class="collab-group" id="collab-government">
+          <h2 class="collab-group__title">Government programs</h2>
+          <div class="feature-grid cols-2">
+            <article class="feature card-accent collab-card" id="2026-moe-crossdomain-1">
+              <p class="collab-partner">Ministry of Education</p>
+              <h3>AI Cross-Disciplinary Co-Creation and Applied Practice Course Program - AI Cross-Disciplinary Co-Creation x Social Welfare Services: Agentic AI Innovative Applications and AI Course (EECS, Information Management)</h3>
+              <dl class="collab-meta"><div class="collab-row"><dt>Period</dt><dd>2026-09-01 to 2027-08-31 (12 months)</dd></div><div class="collab-row"><dt>Principal investigator</dt><dd>Min-Yuh Day</dd></div><div class="collab-row"><dt>Funding</dt><dd>NT$ 880,000</dd></div></dl>
+              <ul class="collab-tags"><li>Education</li></ul>
+            </article>
+            <article class="feature card-accent collab-card" id="2026-moe-crossdomain-2">
+              <p class="collab-partner">Ministry of Education</p>
+              <h3>AI Cross-Disciplinary Co-Creation and Applied Practice Course Program - AI Cross-Disciplinary Co-Creation x Social Welfare Services: Cross-Disciplinary PBL Course on Research Methods and Program Design (Applied Fields, Social Work)</h3>
+              <dl class="collab-meta"><div class="collab-row"><dt>Period</dt><dd>2026-09-01 to 2027-08-31 (12 months)</dd></div><div class="collab-row"><dt>Principal investigator</dt><dd>Yuan-An Lin</dd></div><div class="collab-row"><dt>Funding</dt><dd>NT$ 880,000</dd></div></dl>
+              <ul class="collab-tags"><li>Education</li></ul>
+            </article>
+          </div>
+        </section>
+        <!-- collab-list:end -->
+      </div>
       <p class="contact-note mt-2 reveal">
         Projects are listed by partner type; status is computed from the project dates.
-        Only contracted projects are shown. <span data-collab-updated></span><br>
+        Only contracted projects are shown. <span data-collab-updated>Updated: 2026-10-16</span><br>
         To discuss a collaboration, please contact the <a href="contact.html">administrative window</a>.
       </p>
     </div>
@@ -97,12 +228,14 @@
       </div>
     </div>
   </section>
+  </main>
+
 
   <footer class="footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="footer-logo-link" href="https://ai4x.ntpu.edu.tw/"><img src="assets/ai4xntpu_logo_s.png" class="footer-logo" alt="NTPU AI4X logo" width="60" height="60" loading="lazy" decoding="async"></a>
+          <a class="footer-logo-link" href="https://ai4x.ntpu.edu.tw/"><img src="assets/ai4x-logo-120.png" class="footer-logo" alt="NTPU AI4X logo" width="60" height="60" loading="lazy" decoding="async"></a>
           <h3>NTPU AI4X</h3>
           <p>Advanced Research Center for Cross-Disciplinary AI, National Taipei University.<br>Officially operating since August 1, 2026.</p>
         </div>
