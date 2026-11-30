@@ -199,6 +199,11 @@ function checkTranslationParity(byFile) {
       if (describe(en[field]) === describe(zh[field])) continue;
       fail(enFile, `items[${i}]`, `${field} ${describe(en[field])} 與 ${zhFile} 的 ${describe(zh[field])} 不一致`);
     }
+    const enImageSrc = en.image?.src;
+    const zhImageSrc = zh.image?.src;
+    if (describe(enImageSrc) !== describe(zhImageSrc)) {
+      fail(enFile, `items[${i}]`, `image.src ${describe(enImageSrc)} 與 ${zhFile} 的 ${describe(zhImageSrc)} 不一致`);
+    }
   }
   if (!errors.length) console.log(`✓ 中英文資料一致（${compared} 則，欄位：${SHARED_FIELDS.join('、')}）`);
 }
