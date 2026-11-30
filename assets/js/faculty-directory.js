@@ -69,7 +69,8 @@ const I18N = {
     email: 'Email：',
     web: '個人網頁：',
     filterByDomain: name => `以研究領域篩選：${name}`,
-    filterByCollege: name => `以學院篩選：${name}`
+    filterByCollege: name => `以學院篩選：${name}`,
+    profile: '查看個人頁面'
   },
   en: {
     searchLabel: 'Search faculty, expertise or AI courses',
@@ -98,7 +99,8 @@ const I18N = {
     email: 'Email: ',
     web: 'Web: ',
     filterByDomain: name => `Filter by research domain: ${name}`,
-    filterByCollege: name => `Filter by college: ${name}`
+    filterByCollege: name => `Filter by college: ${name}`,
+    profile: 'View profile'
   }
 };
 
@@ -139,6 +141,9 @@ async function init(container) {
   try {
     data = await loadFaculty(container.dataset.facultySrc);
   } catch (err) {
+    /* The build script writes the full list into the HTML; keep it rather than
+       replacing a working list with an error. */
+    if (dom.results && dom.results.querySelector('.faculty-card')) return;
     renderMessage(dom.results, err.message || s.error, 'faculty-message--error');
     if (dom.count) dom.count.textContent = '';
     return;
@@ -616,11 +621,10 @@ function card(person, index) {
     img.height = 118;
     img.loading = 'lazy';
     img.decoding = 'async';
-    article.append(img);
+    article.append(photoLink(person.id, img));
   } else {
     const avatar = el('span', 'member-avatar', person.initials || initialsOf(person.name));
-    avatar.setAttribute('aria-hidden', 'true');
-    article.append(avatar);
+    article.append(photoLink(person.id, avatar));
   }
 
   const s = strings();
@@ -639,7 +643,10 @@ function card(person, index) {
   }
   body.append(labels);
 
-  const heading = el('h4', 'member-name', person.name);
+  const heading = el('h3', 'member-name');
+  const nameLink = el('a', 'member-name__link', person.name);
+  nameLink.href = profileHref(person.id);
+  heading.append(nameLink);
   if (person.alt_name) {
     const alt = el('span', 'latin', person.alt_name);
     alt.lang = person.alt_lang;
@@ -697,6 +704,13 @@ function card(person, index) {
   if (person.web) meta.append(metaRow(s.web, person.web, prettyUrl(person.web), true));
   if (meta.childNodes.length) body.append(meta);
 
+  const profile = el('a', 'card-link faculty-profile-link', s.profile);
+  profile.href = profileHref(person.id);
+  const arrow = el('span', 'arrow', ' →');
+  arrow.setAttribute('aria-hidden', 'true');
+  profile.append(arrow);
+  body.append(profile);
+
   article.append(body);
   return article;
 }
@@ -718,6 +732,23 @@ function metaRow(label, href, text, external) {
    need the `../` prefix there. */
 function photoSrc(path) {
   return /\/zh\//.test(location.pathname) ? `../${path}` : path;
+}
+
+/* Each person has a generated page at members/<id>.html next to this page
+   (zh/members/<id>.html on the zh edition). */
+/* The portrait links to the profile too, but stays out of the tab order and
+   the accessibility tree: the name link right below is the accessible one. */
+function photoLink(id, child) {
+  const link = el('a', 'member-photo-link');
+  link.href = profileHref(id);
+  link.tabIndex = -1;
+  link.setAttribute('aria-hidden', 'true');
+  link.append(child);
+  return link;
+}
+
+function profileHref(id) {
+  return `members/${encodeURIComponent(id)}.html`;
 }
 
 function prettyUrl(url) {

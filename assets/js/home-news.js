@@ -15,7 +15,6 @@ if (container) init(container);
 
 async function init(root) {
   const src = root.dataset.newsSrc;
-  const detailBase = root.dataset.newsDetail || 'news-detail.html';
   const limit = Number(root.dataset.newsLimit) || HOME_NEWS_LIMIT;
   try {
     const items = await loadNews(src);
@@ -25,7 +24,7 @@ async function init(root) {
       return;
     }
     clear(root);
-    featured.forEach(item => root.append(card(item, detailBase)));
+    featured.forEach(item => root.append(card(item)));
   } catch (err) {
     renderMessage(root, err.message || strings().error, 'news-message--error');
   }
@@ -33,7 +32,7 @@ async function init(root) {
 
 /* Visual order matches the reading order we want: what it is → what it is
    called → what it is about → when it happens. */
-function card(item, detailBase) {
+function card(item) {
   const article = el('article', 'news-item');
 
   const tags = el('div', 'news-item__tags');
@@ -45,7 +44,7 @@ function card(item, detailBase) {
 
   const h3 = el('h3');
   const link = el('a', null, item.title);
-  link.href = detailHref(item, detailBase);
+  link.href = detailHref(item);
   h3.append(link);
   article.append(h3, el('p', 'news-item__summary', item.summary));
 

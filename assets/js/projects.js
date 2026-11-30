@@ -73,7 +73,8 @@ async function init(host) {
     const data = await res.json();
     render(host, data);
   } catch (err) {
-    host.replaceChildren(el('p', 'contact-note', S.error));
+    /* Keep the cards the build script wrote into the HTML, if any. */
+    if (!host.querySelector('.collab-card')) host.replaceChildren(el('p', 'contact-note', S.error));
   }
 }
 
