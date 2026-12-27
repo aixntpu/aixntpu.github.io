@@ -12,22 +12,24 @@ const S = ZH ? {
   
   types: { industry: '企業合作', institute: '法人研究機構', government: '政府計畫' },
   status: { upcoming: '即將開始', ongoing: '進行中', completed: '已完成' },
-  period: '執行期間', pi: '計畫主持人', copi: '共同主持人', amount: '計畫經費',
+  projectNo: '計畫編號', period: '執行期間', pi: '計畫主持人', copi: '共同主持人', collabpi: '協同主持人', amount: '計畫經費',
   months: n => `${n} 個月`, sep: '、', to: ' 至 ',
   tags: { hr: '人力資源', assessment: '智慧評量', transformation: '數位轉型', training: '教育訓練',
     esg: 'ESG 永續', materials: '循環材料', education: '課程教學', manufacturing: '智慧製造',
-    agentic: 'Agentic AI', network: '開放網路' },
+    agentic: 'Agentic AI', network: '開放網路',
+    multimodal: '多模態 AI', healthcare: '醫療健康' },
   error: '資料載入失敗，請稍後再試。', updated: '資料更新'
 } : {
   projects: 'Projects', partners: 'Partners', totalLabel: y => `Total funding, academic year ${y}`,
   
   types: { industry: 'Industry partners', institute: 'Research institutes', government: 'Government programs' },
   status: { upcoming: 'Upcoming', ongoing: 'Ongoing', completed: 'Completed' },
-  period: 'Period', pi: 'Principal investigator', copi: 'Co-investigator', amount: 'Funding',
+  projectNo: 'Project No.', period: 'Period', pi: 'Principal investigator', copi: 'Co-investigator', collabpi: 'Collaborating investigators', amount: 'Funding',
   months: n => `${n} months`, sep: ', ', to: ' to ',
   tags: { hr: 'Human resources', assessment: 'AI assessment', transformation: 'Digital transformation',
     training: 'Training', esg: 'ESG', materials: 'Circular materials', education: 'Education',
-    manufacturing: 'Smart manufacturing', agentic: 'Agentic AI', network: 'Open networks' },
+    manufacturing: 'Smart manufacturing', agentic: 'Agentic AI', network: 'Open networks',
+    multimodal: 'Multimodal AI', healthcare: 'Healthcare' },
   error: 'Could not load the data. Please try again later.', updated: 'Updated'
 };
 
@@ -138,7 +140,9 @@ function card(item) {
   dl.append(row(S.period, `${fmtDate(item.start)}${S.to}${fmtDate(item.end)} (${S.months(item.duration_months)})`));
   dl.append(row(S.pi, item.pi));
   if (item.co_pi && item.co_pi.length) dl.append(row(S.copi, item.co_pi.join(S.sep)));
+  if (item.collab_pi && item.collab_pi.length) dl.append(row(S.collabpi, item.collab_pi.join(S.sep)));
   if (typeof item.amount_ntd === 'number') dl.append(row(S.amount, money(item.amount_ntd)));
+  if (item.project_no) dl.append(row(S.projectNo, item.project_no));
   art.append(dl);
 
   if (item.tags && item.tags.length) {
