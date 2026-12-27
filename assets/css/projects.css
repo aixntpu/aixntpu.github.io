@@ -6,6 +6,24 @@
 .collab-summary .stat { justify-content: center; padding: 0.85rem 1rem; gap: 0.25rem; }
 .collab-n { font-size: clamp(1.5rem, 3.4vw, 2.1rem); overflow-wrap: anywhere; }
 
+/* Partner logos */
+.collab-partners__title { margin-top: 1.25rem; }
+.collab-partners {
+  list-style: none; margin: 0 0 1.25rem; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem;
+}
+.collab-partners li > * { display: block; color: var(--ink-soft); text-decoration: none; }
+.collab-partner-logo {
+  display: flex; align-items: center; justify-content: center;
+  height: 7rem; padding: 0.8rem 1.2rem;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: #fff;
+}
+.collab-partner-logo img { width: 100%; height: 100%; object-fit: contain; }
+.collab-partner-name { display: block; margin-top: 0.45rem; font-size: 0.9rem; line-height: 1.4; text-align: center; }
+.collab-partners a:hover .collab-partner-logo, .collab-partners a:focus-visible .collab-partner-logo { border-color: var(--blue); }
+.collab-partners a:hover, .collab-partners a:focus-visible { color: var(--blue); }
+
 /* Category jump links */
 .collab-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
 .collab-nav__link {
@@ -54,6 +72,7 @@
 @media (max-width: 900px) {
   .stat-grid.collab-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .collab-summary .stat:last-child { grid-column: 1 / -1; }
+  .collab-partners { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) { .collab-row { grid-template-columns: 1fr; gap: 0.1rem; } }
 
