@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-21",
+  "updated": "2026-12-28",
   "source": "members.html / zh/members.html",
   "ranks": [
     {
@@ -2582,6 +2582,60 @@
         "status": "baseline retained; no specific newer contradictory title captured in this pass",
         "sources": [
           "https://www.aacsb.ntpu.edu.tw/teach/teachfcm.php?teacher=ODI0NDdf6IOh6YqY5ZOy"
+        ]
+      },
+      "administrative_roles_zh": [],
+      "distinctions_zh": [],
+      "recent_ai_courses": []
+    },
+    {
+      "id": "ymkuo",
+      "college": "business",
+      "rank": "assistant",
+      "domains": [
+        "data",
+        "fintech",
+        "society"
+      ],
+      "photo": "assets/faculty/ymkuo_photo.jpg",
+      "initials": null,
+      "email": "ymkuo@mail.ntpu.edu.tw",
+      "web": "https://www.aacsb.ntpu.edu.tw/teach/teachfcm.php?teacher=NDIyNDNf6YOt55uI5pe7",
+      "en": {
+        "name": "Ying-Min Kuo",
+        "alt_name": "郭盈旻",
+        "role": "Assistant Professor",
+        "affiliation": "Department of Finance and Cooperative Management, National Taipei University",
+        "degree": "Ph.D. in Economics, Oklahoma State University",
+        "expertise": [
+          "Applied economics",
+          "Labor economics",
+          "Family economics",
+          "Development economics",
+          "Urban economics"
+        ],
+        "courses": "Big Data Analysis; Financial Econometrics"
+      },
+      "zh": {
+        "name": "郭盈旻",
+        "alt_name": "Ying-Min Kuo",
+        "role": "助理教授",
+        "affiliation": "國立臺北大學金融與合作經營學系",
+        "degree": "美國奧克拉荷馬州立大學經濟博士",
+        "expertise": [
+          "應用經濟學",
+          "勞動經濟學",
+          "家庭經濟學",
+          "發展經濟學",
+          "都市經濟學"
+        ],
+        "courses": "巨量資料分析、財務計量（碩）"
+      },
+      "verification": {
+        "checked_on": "2026-12-28",
+        "status": "added from the department's official faculty page",
+        "sources": [
+          "https://www.aacsb.ntpu.edu.tw/teach/teachfcm.php?teacher=NDIyNDNf6YOt55uI5pe7"
         ]
       },
       "administrative_roles_zh": [],
