@@ -1,12 +1,38 @@
 {
   "meta": {
     "academic_year": "115",
-    "total_ntd": 11760000,
-    "updated": "2026-10-16"
+    "total_ntd": 14215227,
+    "updated": "2026-12-27"
   },
   "items": [
     {
+      "id": "2026-topco",
+      "project_no": "115A457002",
+      "type": "industry",
+      "partner": "Topco Scientific Co., Ltd.",
+      "title": "AI Digital Transformation Training and Industry Application Guidance",
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "duration_months": 12,
+      "amount_ntd": 5000000,
+      "pi": "Min-Yuh Day",
+      "co_pi": [
+        "Yue-Shan Chang"
+      ],
+      "collab_pi": [
+        "Chih-Chien Wang",
+        "Yuh-Shyan Chen",
+        "Wei-Lun Chang",
+        "Ko-Chia Yu"
+      ],
+      "tags": [
+        "transformation",
+        "training"
+      ]
+    },
+    {
       "id": "2026-konsten",
+      "project_no": "115A457001",
       "type": "industry",
       "partner": "Vine Management Consulting Co., Ltd.",
       "title": "AI-Powered HR Advisory Coaching and Assisted Assessment System",
@@ -24,25 +50,8 @@
       ]
     },
     {
-      "id": "2026-topco",
-      "type": "industry",
-      "partner": "Topco Scientific Co., Ltd.",
-      "title": "AI Digital Transformation Training and Industry Application Guidance",
-      "start": "2026-10-01",
-      "end": "2027-09-30",
-      "duration_months": 12,
-      "amount_ntd": 5000000,
-      "pi": "Min-Yuh Day",
-      "co_pi": [
-        "Yue-Shan Chang"
-      ],
-      "tags": [
-        "transformation",
-        "training"
-      ]
-    },
-    {
       "id": "2026-green-innovation",
+      "project_no": "115A457003",
       "type": "industry",
       "partner": "Green Innovation Sustainability Investment & Development Consulting Co., Ltd.",
       "title": "AI-Driven Circular Materials Optimization, ESG Governance, and Digital Product Passport (DPP) Development",
@@ -61,6 +70,7 @@
     },
     {
       "id": "2026-moe-crossdomain-1",
+      "project_no": "115I161570",
       "type": "government",
       "partner": "Ministry of Education",
       "title": "AI Cross-Disciplinary Co-Creation and Applied Practice Course Program - AI Cross-Disciplinary Co-Creation x Social Welfare Services: Agentic AI Innovative Applications and AI Course (EECS, Information Management)",
@@ -76,6 +86,7 @@
     },
     {
       "id": "2026-moe-crossdomain-2",
+      "project_no": "115I162570",
       "type": "government",
       "partner": "Ministry of Education",
       "title": "AI Cross-Disciplinary Co-Creation and Applied Practice Course Program - AI Cross-Disciplinary Co-Creation x Social Welfare Services: Cross-Disciplinary PBL Course on Research Methods and Program Design (Applied Fields, Social Work)",
@@ -91,6 +102,7 @@
     },
     {
       "id": "2026-itri-agentic",
+      "project_no": "115A557002",
       "type": "institute",
       "partner": "Industrial Technology Research Institute (ITRI)",
       "title": "Trustworthy Agentic AI for Smart Manufacturing: Tacit Knowledge Elicitation, Procedural Knowledge Graphs, and Digital Master Craftsman",
@@ -118,6 +130,60 @@
       "co_pi": [],
       "tags": [
         "network"
+      ]
+    },
+    {
+      "id": "2026-iii-multimodal",
+      "type": "institute",
+      "partner": "Institute for Information Industry (III)",
+      "title": "Zero-Shot Multimodal Technology Validation and Analysis Services",
+      "start": "2026-11-01",
+      "end": "2027-03-31",
+      "duration_months": 5,
+      "amount_ntd": 920000,
+      "pi": "Min-Yuh Day",
+      "co_pi": [
+        "Ling-Yen Pan"
+      ],
+      "tags": [
+        "multimodal"
+      ]
+    },
+    {
+      "id": "2026-lex",
+      "project_no": "115A457004",
+      "type": "industry",
+      "partner": "LEX Computech Co., Ltd.",
+      "title": "Development of an Intelligent Production Line Test Monitoring and Automated Quality Management System",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "duration_months": 6,
+      "amount_ntd": 535227,
+      "pi": "Dalton Lin",
+      "co_pi": [
+        "Haobijam Basanta"
+      ],
+      "tags": [
+        "manufacturing"
+      ]
+    },
+    {
+      "id": "2027-excelsior",
+      "project_no": "115A457005",
+      "type": "industry",
+      "partner": "Excelsior Medical Co., Ltd.",
+      "title": "Excelsior Medical AI Empowerment and Smart Operations Innovation",
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "duration_months": 12,
+      "amount_ntd": 1000000,
+      "pi": "Min-Yuh Day",
+      "co_pi": [
+        "Hsiu-Wei Chang"
+      ],
+      "tags": [
+        "healthcare",
+        "transformation"
       ]
     }
   ]

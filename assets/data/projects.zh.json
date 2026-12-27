@@ -1,12 +1,38 @@
 {
   "meta": {
     "academic_year": "115",
-    "total_ntd": 11760000,
-    "updated": "2026-10-16"
+    "total_ntd": 14215227,
+    "updated": "2026-12-27"
   },
   "items": [
     {
+      "id": "2026-topco",
+      "project_no": "115A457002",
+      "type": "industry",
+      "partner": "崇越科技股份有限公司",
+      "title": "AI 數位轉型教育訓練與產業應用轉導",
+      "start": "2026-10-01",
+      "end": "2027-09-30",
+      "duration_months": 12,
+      "amount_ntd": 5000000,
+      "pi": "戴敏育",
+      "co_pi": [
+        "張玉山"
+      ],
+      "collab_pi": [
+        "汪志堅",
+        "陳裕賢",
+        "張瑋倫",
+        "游擱嘉"
+      ],
+      "tags": [
+        "transformation",
+        "training"
+      ]
+    },
+    {
       "id": "2026-konsten",
+      "project_no": "115A457001",
       "type": "industry",
       "partner": "康士藤管理顧問有限公司",
       "title": "AI 人力資源顧問陪練與輔助評量系統研究計畫",
@@ -24,25 +50,8 @@
       ]
     },
     {
-      "id": "2026-topco",
-      "type": "industry",
-      "partner": "崇越科技股份有限公司",
-      "title": "AI 數位轉型教育訓練與產業應用轉導",
-      "start": "2026-10-01",
-      "end": "2027-09-30",
-      "duration_months": 12,
-      "amount_ntd": 5000000,
-      "pi": "戴敏育",
-      "co_pi": [
-        "張玉山"
-      ],
-      "tags": [
-        "transformation",
-        "training"
-      ]
-    },
-    {
       "id": "2026-green-innovation",
+      "project_no": "115A457003",
       "type": "industry",
       "partner": "綠創永續投資開發顧問股份有限公司",
       "title": "AI 驅動循環材料最佳化、ESG 永續治理與數位產品護照（DPP）建置產學合作計畫",
@@ -61,6 +70,7 @@
     },
     {
       "id": "2026-moe-crossdomain-1",
+      "project_no": "115I161570",
       "type": "government",
       "partner": "教育部",
       "title": "人工智慧跨域共創與實踐應用課程計畫-AI 跨域共創×社會福祉服務：代理式 AI 創新應用與人工智慧課程（電資領域・資訊管理）",
@@ -76,6 +86,7 @@
     },
     {
       "id": "2026-moe-crossdomain-2",
+      "project_no": "115I162570",
       "type": "government",
       "partner": "教育部",
       "title": "人工智慧跨域共創與實踐應用課程計畫-AI 跨域共創×社會福祉服務：研究法與方案設計之跨域 PBL 課程（應用領域・社會工作）",
@@ -91,6 +102,7 @@
     },
     {
       "id": "2026-itri-agentic",
+      "project_no": "115A557002",
       "type": "institute",
       "partner": "工業技術研究院（工研院）",
       "title": "可信任 Agentic AI 於智慧製造之隱性知識誘發、程序知識圖譜建構與數位老師傅技術",
@@ -118,6 +130,60 @@
       "co_pi": [],
       "tags": [
         "network"
+      ]
+    },
+    {
+      "id": "2026-iii-multimodal",
+      "type": "institute",
+      "partner": "財團法人資訊工業策進會（資策會）",
+      "title": "零樣本多模態技術驗證分析專業服務",
+      "start": "2026-11-01",
+      "end": "2027-03-31",
+      "duration_months": 5,
+      "amount_ntd": 920000,
+      "pi": "戴敏育",
+      "co_pi": [
+        "潘令妍"
+      ],
+      "tags": [
+        "multimodal"
+      ]
+    },
+    {
+      "id": "2026-lex",
+      "project_no": "115A457004",
+      "type": "industry",
+      "partner": "博來科技股份有限公司",
+      "title": "智慧型產線測試監控與自動化品質管理系統開發",
+      "start": "2026-12-01",
+      "end": "2027-05-31",
+      "duration_months": 6,
+      "amount_ntd": 535227,
+      "pi": "林道通",
+      "co_pi": [
+        "巴桑塔"
+      ],
+      "tags": [
+        "manufacturing"
+      ]
+    },
+    {
+      "id": "2027-excelsior",
+      "project_no": "115A457005",
+      "type": "industry",
+      "partner": "佳醫健康事業股份有限公司",
+      "title": "佳醫 AI 賦能與智慧營運創新",
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "duration_months": 12,
+      "amount_ntd": 1000000,
+      "pi": "戴敏育",
+      "co_pi": [
+        "張修瑋"
+      ],
+      "tags": [
+        "healthcare",
+        "transformation"
       ]
     }
   ]

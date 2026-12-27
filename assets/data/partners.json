@@ -1,0 +1,75 @@
+{
+  "items": [
+    {
+      "id": "topco",
+      "zh": "崇越科技股份有限公司",
+      "en": "Topco Scientific Co., Ltd.",
+      "url": "https://www.topco-global.com/",
+      "logo": "assets/images/partners/topco.svg",
+      "width": 112,
+      "height": 58
+    },
+    {
+      "id": "konsten",
+      "zh": "康士藤管理顧問有限公司",
+      "en": "Vine Management Consulting Co., Ltd.",
+      "url": "https://vinemgmt.cc/",
+      "logo": "assets/images/partners/vine.webp",
+      "width": 480,
+      "height": 125
+    },
+    {
+      "id": "green-innovation",
+      "zh": "綠創永續投資開發顧問股份有限公司",
+      "en": "Green Innovation Sustainability Investment & Development Consulting Co., Ltd.",
+      "logo": "assets/images/partners/novaterra.jpg",
+      "width": 1055,
+      "height": 1490
+    },
+    {
+      "id": "lex",
+      "zh": "博來科技股份有限公司",
+      "en": "LEX Computech Co., Ltd.",
+      "url": "https://www.lex.com.tw/",
+      "logo": "assets/images/partners/lex.svg",
+      "width": 258,
+      "height": 53
+    },
+    {
+      "id": "excelsior",
+      "zh": "佳醫健康事業股份有限公司",
+      "en": "Excelsior Medical Co., Ltd.",
+      "url": "https://www.excelsiormedical.com.tw/",
+      "logo": "assets/images/partners/excelsior.svg",
+      "width": 535,
+      "height": 86
+    },
+    {
+      "id": "itri",
+      "zh": "工業技術研究院（工研院）",
+      "en": "Industrial Technology Research Institute (ITRI)",
+      "url": "https://www.itri.org.tw/",
+      "logo": "assets/images/partners/itri.jpg",
+      "width": 721,
+      "height": 167
+    },
+    {
+      "id": "iii",
+      "zh": "財團法人資訊工業策進會（資策會）",
+      "en": "Institute for Information Industry (III)",
+      "url": "https://www.iii.org.tw/",
+      "logo": "assets/images/partners/iii.png",
+      "width": 605,
+      "height": 75
+    },
+    {
+      "id": "moe",
+      "zh": "教育部",
+      "en": "Ministry of Education",
+      "url": "https://www.edu.tw/",
+      "logo": "assets/images/partners/moe.svg",
+      "width": 252,
+      "height": 252
+    }
+  ]
+}
