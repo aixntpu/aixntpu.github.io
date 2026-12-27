@@ -439,6 +439,8 @@ table.data tfoot td { font-weight: 800; background: rgba(17, 168, 160, 0.1); }
 }
 .footer-logo { width: 60px; height: 60px; margin-bottom: 0.75rem; border-radius: 14px; }
 .footer-logo-link { display: inline-block; line-height: 0; border-radius: 14px; }
+.footer-ntpu-link { display: inline-block; margin-top: 1rem; line-height: 0; }
+.footer-ntpu-logo { width: 200px; max-width: 100%; height: auto; }
 .footer-brand p, .footer-col a, .footer-col li, .footer-base {
   color: var(--ink-soft); font-size: 0.95rem;
 }
