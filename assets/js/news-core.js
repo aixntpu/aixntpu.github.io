@@ -37,15 +37,15 @@ const I18N = {
     listSeparator: '、',
     primaryDates: { deadline: '報名截止', event_date: '活動日期', publish_date: '發布' },
     loading: '資料載入中…',
-    error: '目前無法載入消息資料，請稍後再試。',
+    error: '目前無法載入新聞資料，請稍後再試。',
     noFeatured: '目前沒有最新公告。',
-    countAll: n => `共 ${n} 則消息`,
-    countFiltered: n => `符合條件：${n} 則消息`,
-    emptyTitle: '找不到符合條件的消息。',
+    countAll: n => `共 ${n} 則新聞`,
+    countFiltered: n => `符合條件：${n} 則新聞`,
+    emptyTitle: '找不到符合條件的新聞。',
     emptyHint: '請嘗試其他關鍵字，或清除篩選條件後重新瀏覽。',
     viewDetail: '查看詳情',
     viewDetailAria: title => `查看詳情：${title}`,
-    back: '← 返回消息與活動',
+    back: '← 返回新聞與活動',
     facts: {
       publish_date: '發布日期',
       event_date: '活動日期',
@@ -59,10 +59,10 @@ const I18N = {
     relatedHead: '相關連結',
     disclaimerTitle: '外部資訊說明',
     disclaimerBody: '外部資訊由 NTPU AI4X 彙整轉知，詳細資訊請以主辦單位官方網站公告為準。',
-    detailTitle: title => `${title} | 消息與活動 | NTPU AI4X`,
-    missingTitle: '找不到這則消息',
-    missingBody: '這則消息可能已下架，或網址中的編號有誤。',
-    missingDocTitle: '找不到這則消息 | NTPU AI4X'
+    detailTitle: title => `${title} | 新聞與活動 | NTPU AI4X`,
+    missingTitle: '找不到這則新聞',
+    missingBody: '這則新聞可能已下架，或網址中的編號有誤。',
+    missingDocTitle: '找不到這則新聞 | NTPU AI4X'
   },
   en: {
     categories: {

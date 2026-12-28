@@ -44,7 +44,8 @@ const CHECK = process.argv.includes('--check');
 const PAGES = [
   'index.html', 'objectives.html', 'positioning.html', 'organization.html',
   'members.html', 'services.html', 'aiservices.html', 'projects.html',
-  'facilities.html', 'roadmap.html', 'news.html', 'contact.html', 'brand.html'
+  'facilities.html', 'roadmap.html', 'news.html', 'contact.html',
+  'resources.html', 'brand.html'
 ];
 
 const LANGS = {
@@ -56,7 +57,7 @@ const LANGS = {
     hreflang: 'zh-Hant-TW',
     ogLocale: 'zh_TW',
     siteName: '國立臺北大學跨域人工智慧前瞻研究中心',
-    titleSuffix: '消息與活動 | NTPU AI4X',
+    titleSuffix: '新聞與活動 | NTPU AI4X',
     categories: {
       announcement: '中心公告', academic: '學術活動', competition: '競賽與徵件',
       collaboration: '合作機會', resource: '外部資源'
@@ -72,8 +73,8 @@ const LANGS = {
     relatedHead: '相關連結',
     disclaimerTitle: '外部資訊說明',
     disclaimerBody: '外部資訊由 NTPU AI4X 彙整轉知，詳細資訊請以主辦單位官方網站公告為準。',
-    back: '← 返回消息與活動',
-    crumbDetail: '消息詳情'
+    back: '← 返回新聞與活動',
+    crumbDetail: '新聞詳情'
   },
   en: {
     dir: '',
@@ -207,7 +208,7 @@ function headBlock(lang, item, otherItem) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: lang === 'zh' ? '首頁' : 'Home', item: `${SITE}/${L.dir}index.html` },
-      { '@type': 'ListItem', position: 2, name: lang === 'zh' ? '消息與活動' : 'News & Events', item: `${SITE}/${L.dir}news.html` },
+      { '@type': 'ListItem', position: 2, name: lang === 'zh' ? '新聞與活動' : 'News & Events', item: `${SITE}/${L.dir}news.html` },
       { '@type': 'ListItem', position: 3, name: item.title, item: url }
     ]
   };
@@ -1334,7 +1335,7 @@ function buildLlmsTxt(news) {
     '## News & Events (English)',
     ...byDate(news.en).map(i => `- [${i.title}](${pageUrl('en', i.id)}) (${i.publish_date}): ${i.summary}`),
     '',
-    '## 消息與活動（繁體中文）',
+    '## 新聞與活動（繁體中文）',
     ...byDate(news.zh).map(i => `- [${i.title}](${pageUrl('zh', i.id)})（${i.publish_date}）：${i.summary}`),
     '',
     '## Center leadership and staff (English)',
@@ -1369,7 +1370,7 @@ function buildLlmsTxt(news) {
     '',
     '## Optional',
     `- [News data, English (JSON)](${SITE}/assets/data/news.en.json)`,
-    `- [消息資料，繁體中文（JSON）](${SITE}/assets/data/news.zh.json)`,
+    `- [新聞資料，繁體中文（JSON）](${SITE}/assets/data/news.zh.json)`,
     `- [Sitemap](${SITE}/sitemap.xml)`,
     ''
   ];

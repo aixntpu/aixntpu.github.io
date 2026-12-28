@@ -665,6 +665,13 @@ table.data tfoot td { font-weight: 800; background: rgba(17, 168, 160, 0.1); }
 @media (max-width: 1100px) {
   .nav-links a, .nav-drop-btn { padding-inline: 0.45rem; font-size: 0.86rem; }
 }
+@media (min-width: 901px) and (max-width: 990px) {
+  /* keep the English menu on one line just above the drawer breakpoint */
+  .nav-links { gap: 0.1rem; }
+  .nav-links a, .nav-drop-btn { padding-inline: 0.36rem; font-size: 0.8rem; white-space: nowrap; }
+  .nav-links a.nav-cta, .nav-links .lang-switch { padding-inline: 0.7rem; }
+  .nav-links .lang-switch-icon { display: none; }
+}
 @media (min-width: 901px) and (max-width: 1023px) {
   /* The two-column hero squeezes the text column just enough in this band
      to wrap "AI for Every Domain" onto a second line; shrink to keep it on one. */
@@ -743,7 +750,8 @@ table.data tfoot td { font-weight: 800; background: rgba(17, 168, 160, 0.1); }
   .nav-drop-btn.active { color: var(--blue); background: rgba(13, 74, 158, 0.07); }
   .nav-drop,
   .nav-group:hover .nav-drop,
-  .nav-group:focus-within .nav-drop {
+  .nav-group:focus-within .nav-drop,
+  .nav-group.open .nav-drop {
     display: none; position: static; min-width: 0;
     margin-left: 0.75rem; padding: 0 0 0 0.65rem;
     background: none; border: 0; border-left: 2px solid rgba(13, 74, 158, 0.16);

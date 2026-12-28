@@ -1,6 +1,6 @@
 /* ==========================================================================
    NTPU AI4X | News Hub
-   Add-on stylesheet for the JSON-driven 消息與活動 pages. Loaded after
+   Add-on stylesheet for the JSON-driven 新聞與活動 pages. Loaded after
    assets/styles.css; every selector is namespaced under `news-` so the shared
    design system (body, header, nav, footer, .btn …) is left untouched.
    ========================================================================== */

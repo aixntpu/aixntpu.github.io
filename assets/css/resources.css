@@ -1,0 +1,10 @@
+/* Resource center page (resources.html / zh/resources.html) */
+.cite-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.cite {
+  display: flex; flex-direction: column; gap: 0.8rem; padding: 1.2rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.cite h3 { font-size: 1.1rem; }
+.cite blockquote { flex: 1; margin: 0; padding: 0; border: 0; color: var(--ink); line-height: 1.8; }
+.cite .btn { align-self: flex-start; }
+@media (max-width: 760px) { .cite-grid { grid-template-columns: minmax(0, 1fr); } }
