@@ -74,6 +74,20 @@ async function init(container) {
   bindControls(dom, render);
   window.addEventListener('popstate', render);
   render();
+
+  // The cards are taller than the static list they replace, so an anchor below
+  // them (news.html#media) has moved: go to it again.
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target) {
+    // Web fonts arrive in batches and change the page height again, so keep the
+    // target in place for a few seconds, or until the reader moves.
+    const keep = new ResizeObserver(() => target.scrollIntoView({ behavior: 'instant' }));
+    const stop = () => keep.disconnect();
+    keep.observe(document.body);
+    setTimeout(stop, 5000);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type =>
+      window.addEventListener(type, stop, { once: true, passive: true }));
+  }
 }
 
 /* -------------------------------------------------------------------------

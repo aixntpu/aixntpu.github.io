@@ -28,7 +28,7 @@
      JavaScript. Rerun after editing faculty.json or projects.*.json.
 
    Usage:
-     node scripts/build-news-pages.mjs          write all generated files
+     node scripts/build-news-pages.mjs          write generated files whose content changed
      node scripts/build-news-pages.mjs --check  exit 1 if anything is stale
    ========================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
@@ -44,7 +44,7 @@ const CHECK = process.argv.includes('--check');
 const PAGES = [
   'index.html', 'objectives.html', 'positioning.html', 'organization.html',
   'members.html', 'services.html', 'aiservices.html', 'projects.html',
-  'facilities.html', 'roadmap.html', 'news.html', 'contact.html'
+  'facilities.html', 'roadmap.html', 'news.html', 'contact.html', 'brand.html'
 ];
 
 const LANGS = {
@@ -323,8 +323,8 @@ function buildNewsPage(lang, item, otherItem) {
 
   html = deepenRelativeUrls(html);
 
-  // Language switch goes to the same article in the other language.
-  html = html.replace(/(<a href=")[^"]*(" class="lang-switch")/, (m, a, b) => {
+  // Language switches (header, footer) go to the same article in the other language.
+  html = html.replace(/(<a href=")[^"]*(" class="(?:lang-switch|footer-lang)")/g, (m, a, b) => {
     const target = otherItem
       ? (lang === 'zh' ? `../../news/${item.id}.html` : `../zh/news/${item.id}.html`)
       : (lang === 'zh' ? '../../news.html' : '../zh/news.html');
@@ -494,20 +494,22 @@ function prerenderMembers(lang) {
 const PROJECT_I18N = {
   zh: { projects: '合作計畫', partners: '合作單位', total: y => `${y} 學年度合作經費總額`,
     types: { industry: '企業合作', institute: '法人研究機構', government: '政府計畫' },
-    period: '執行期間', pi: '計畫主持人', copi: '共同主持人', amount: '計畫經費',
+    projectNo: '計畫編號', period: '執行期間', pi: '計畫主持人', copi: '共同主持人', collabpi: '協同主持人', amount: '計畫經費',
     months: n => `${n} 個月`, sep: '、', to: ' 至 ', updated: '資料更新',
     date: (y, m, d) => `${y} 年 ${m} 月 ${d} 日`,
     tags: { hr: '人力資源', assessment: '智慧評量', transformation: '數位轉型', training: '教育訓練',
       esg: 'ESG 永續', materials: '循環材料', education: '課程教學', manufacturing: '智慧製造',
-      agentic: 'Agentic AI', network: '開放網路' } },
+      agentic: 'Agentic AI', network: '開放網路',
+      multimodal: '多模態 AI', healthcare: '醫療健康' } },
   en: { projects: 'Projects', partners: 'Partners', total: y => `Total funding, academic year ${y}`,
     types: { industry: 'Industry partners', institute: 'Research institutes', government: 'Government programs' },
-    period: 'Period', pi: 'Principal investigator', copi: 'Co-investigator', amount: 'Funding',
+    projectNo: 'Project No.', period: 'Period', pi: 'Principal investigator', copi: 'Co-investigator', collabpi: 'Collaborating investigators', amount: 'Funding',
     months: n => `${n} months`, sep: ', ', to: ' to ', updated: 'Updated',
     date: (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
     tags: { hr: 'Human resources', assessment: 'AI assessment', transformation: 'Digital transformation',
       training: 'Training', esg: 'ESG', materials: 'Circular materials', education: 'Education',
-      manufacturing: 'Smart manufacturing', agentic: 'Agentic AI', network: 'Open networks' } }
+      manufacturing: 'Smart manufacturing', agentic: 'Agentic AI', network: 'Open networks',
+      multimodal: 'Multimodal AI', healthcare: 'Healthcare' } }
 };
 const PROJECT_TYPES = ['industry', 'institute', 'government'];
 const money = n => `NT$ ${n.toLocaleString('en-US')}`;
@@ -518,7 +520,9 @@ function projectCard(p, S) {
   const pad = '            ';
   const rows = [[S.period, `${fmt(p.start)}${S.to}${fmt(p.end)} (${S.months(p.duration_months)})`], [S.pi, p.pi]];
   if (p.co_pi?.length) rows.push([S.copi, p.co_pi.join(S.sep)]);
+  if (p.collab_pi?.length) rows.push([S.collabpi, p.collab_pi.join(S.sep)]);
   if (typeof p.amount_ntd === 'number') rows.push([S.amount, money(p.amount_ntd)]);
+  if (p.project_no) rows.push([S.projectNo, p.project_no]);
   return [
     `${pad}<article class="feature card-accent collab-card" id="${esc(p.id)}">`,
     `${pad}  <p class="collab-partner">${esc(p.partner)}</p>`,
@@ -527,6 +531,23 @@ function projectCard(p, S) {
     ...(p.tags?.length ? [`${pad}  <ul class="collab-tags">${p.tags.map(t => `<li>${esc(S.tags[t] || t)}</li>`).join('')}</ul>`] : []),
     `${pad}</article>`
   ].join('\n');
+}
+
+/* One tile per distinct partner in projects.*.json, in partners.json order
+   (partners not listed there go last). Logo and website come from
+   partners.json (matched by name); without a logo the tile shows the name only. */
+function partnerTiles(lang, items) {
+  const known = new Map(JSON.parse(read('assets/data/partners.json')).items.map(p => [p[lang], p]));
+  const base = LANGS[lang].dir ? '../' : '';
+  const names = new Set(PROJECT_TYPES.flatMap(type => items.filter(i => i.type === type).map(i => i.partner)));
+  const order = [...known.keys()];
+  const rank = name => (known.has(name) ? order.indexOf(name) : order.length);
+  return [...names].sort((a, b) => rank(a) - rank(b)).map(name => {
+    const p = known.get(name) || {};
+    const logo = p.logo ? `<span class="collab-partner-logo"><img src="${base}${esc(p.logo)}" alt="" width="${p.width}" height="${p.height}" loading="lazy" decoding="async" /></span>` : '';
+    const inner = `${logo}<span class="collab-partner-name">${esc(name)}${p.url ? ' <span aria-hidden="true">↗</span>' : ''}</span>`;
+    return `        <li>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+  }).join('\n');
 }
 
 function prerenderProjects(lang) {
@@ -541,6 +562,8 @@ function prerenderProjects(lang) {
     stat(String(new Set(items.map(i => i.partner)).size), S.partners),
     stat(money(meta.total_ntd), S.total(meta.academic_year))
   ].join('\n'), /(<div class="stat-grid collab-summary reveal" data-collab-summary>)(<\/div>)/, '        ');
+  html = fillMarkers(path, html, 'collab-partners', partnerTiles(lang, items),
+    /(<ul class="collab-partners" data-collab-partners>)(<\/ul>)/, '        ');
   html = fillMarkers(path, html, 'collab-nav',
     groups.map(([type, g]) => `        <a class="collab-nav__link" href="#collab-${type}">${esc(S.types[type])}<span class="collab-nav__count">${g.length}</span></a>`).join('\n'),
     /(<nav class="collab-nav reveal" data-collab-nav aria-label="[^"]*">)(<\/nav>)/, '        ');
@@ -1407,10 +1430,16 @@ if (CHECK) {
   }
   console.log(`✓ 靜態消息頁、sitemap.xml、llms.txt 與資料一致（${outputs.size} 個檔案）`);
 } else {
+  // Write only what changed, so a file's modified time shows what to upload.
+  const written = [];
   for (const [path, content] of outputs) {
-    mkdirSync(dirname(join(ROOT, path)), { recursive: true });
-    writeFileSync(join(ROOT, path), content);
+    const full = join(ROOT, path);
+    if (existsSync(full) && readFileSync(full, 'utf8') === content) continue;
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, content);
+    written.push(path);
   }
   stale.forEach(path => rmSync(join(ROOT, path)));
-  console.log(`✓ 已產生 ${outputs.size} 個檔案${stale.length ? `，移除 ${stale.length} 個過期頁面` : ''}`);
+  written.forEach(path => console.log(`  更新 ${path}`));
+  console.log(`✓ 共 ${outputs.size} 個檔案，更新 ${written.length} 個，其餘內容未變${stale.length ? `，移除 ${stale.length} 個過期頁面` : ''}`);
 }

@@ -434,9 +434,10 @@ table.data tfoot td { font-weight: 800; background: rgba(17, 168, 160, 0.1); }
 }
 .footer a:hover { color: var(--blue); }
 .footer-grid {
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr;
-  gap: 1.5rem; align-items: start;
+  display: grid; grid-template-columns: 1.5fr 3fr 1.6fr;
+  gap: 2rem; align-items: start;
 }
+.footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .footer-logo { width: 60px; height: 60px; margin-bottom: 0.75rem; border-radius: 14px; }
 .footer-logo-link { display: inline-block; line-height: 0; border-radius: 14px; }
 .footer-ntpu-link { display: inline-block; margin-top: 1rem; line-height: 0; }
@@ -447,10 +448,11 @@ table.data tfoot td { font-weight: 800; background: rgba(17, 168, 160, 0.1); }
 .footer-col ul { padding: 0; margin: 0.65rem 0 0; list-style: none; }
 .footer-col li { margin-bottom: 0.4rem; line-height: 1.5; }
 .footer-base {
-  display: grid; gap: 0.25rem; justify-items: center; text-align: center;
-  padding-top: 0.85rem; margin-top: 1rem; font-size: 0.88rem;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; justify-content: space-between; align-items: center;
+  padding-top: 0.85rem; margin-top: 1.2rem; font-size: 0.88rem;
   border-top: 1px solid rgba(13, 74, 158, 0.14);
 }
+.footer-copy { display: grid; gap: 0.2rem; justify-items: start; margin: 0; font-size: inherit; }
 
 /* Launch status badge */
 .launch-badge {
@@ -553,6 +555,7 @@ table.data tfoot td { font-weight: 800; background: rgba(17, 168, 160, 0.1); }
 .contact-card li strong { color: var(--ink); }
 .contact-card a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
 .contact-note { max-width: 70ch; color: var(--ink-soft); font-size: 0.96rem; }
+.contact-note a { color: var(--blue); text-decoration: underline; text-underline-offset: 0.18em; }
 
 /* Member cards (people page) — sized for comfortable reading */
 .member-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; }
@@ -674,6 +677,10 @@ table.data tfoot td { font-weight: 800; background: rgba(17, 168, 160, 0.1); }
   section { padding: 1.6rem 0; }
   .section-head, .split, .hero-content, .feature-grid, .feature-grid.cols-3, .feature-grid.cols-4,
   .stat-grid, .org-divisions, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  /* contact details right after the brand, then the links in two columns */
+  .footer-reach { order: 1; }
+  .footer-nav { order: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-nav a { display: inline-block; padding: 0.2rem 0; }
   .member-grid, .member-grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .member-card.lead { gap: 1.3rem; }
   .member-card.lead > .member-photo,
