@@ -136,7 +136,9 @@ function findMissing(uploads, onGitHub) {
   return [...missing];
 }
 
-async function compareLive(paths) {
+/** `unread` collects files that could not be downloaded, which says nothing
+    about whether they match. */
+async function compareLive(paths, unread = []) {
   const queue = [...paths];
   const differing = [];
   await Promise.all(Array.from({ length: 10 }, async () => {
@@ -145,7 +147,7 @@ async function compareLive(paths) {
         const response = await fetch(`${SITE}${path.split('/').map(encodeURIComponent).join('/')}?v=${Date.now()}`, { signal: AbortSignal.timeout(30000) });
         const body = Buffer.from(await response.arrayBuffer());
         if (!response.ok || !body.equals(readFileSync(join(ROOT, path)))) differing.push(path);
-      } catch { differing.push(path); }
+      } catch { unread.push(path); }
     }
   }));
   return differing.sort();
@@ -168,10 +170,17 @@ const max = flags.has('--all') ? Infinity : 30;
 
 if (flags.has('--check')) {
   const uploads = walk().filter(allowed);
-  const differing = await compareLive(uploads);
+  let unread = [];
+  const differing = await compareLive(uploads, unread);
+  if (unread.length) {
+    const retry = unread;
+    unread = [];
+    differing.push(...await compareLive(retry, unread));
+  }
   list('官網和本機不一致', differing, max);
-  console.log(differing.length ? '' : `✓ 官網和本機一致（${uploads.length} 個檔案）`);
-  process.exit(differing.length ? 1 : 0);
+  list('下載逾時，無法確認是否一致，請稍後再試', unread, max);
+  if (!differing.length) console.log(`✓ 已比對的 ${uploads.length - unread.length} 個檔案，官網和本機一致`);
+  process.exit(differing.length || unread.length ? 1 : 0);
 }
 
 run('重新產生網頁', ['build:news']);
@@ -251,7 +260,8 @@ if (ON_GITHUB) {
   let waiting = staged;
   for (const until = Date.now() + 300000; waiting.length && Date.now() < until;) {
     await new Promise(done => setTimeout(done, 15000));
-    waiting = await compareLive(waiting);
+    const unread = [];
+    waiting = [...await compareLive(waiting, unread), ...unread];
   }
   if (waiting.length) list('官網尚未更新，請稍後執行 npm run deploy:check', waiting, max);
   else console.log('✓ 官網已更新，和本機一致');
