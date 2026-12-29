@@ -352,6 +352,7 @@
 .news-detail figcaption { margin-top: 0.45rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; }
 .news-detail__heading { margin: 1.1rem 0 0; font-size: 1.28rem; line-height: 1.45; }
 .news-detail__content > .news-detail__heading:first-child { margin-top: 0.3rem; }
+.news-detail__content p a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .news-photos { display: grid; gap: 1.1rem; margin: 0.7rem 0 0.4rem; align-items: start; }
 .news-photos.is-multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .news-photo { margin: 0; }

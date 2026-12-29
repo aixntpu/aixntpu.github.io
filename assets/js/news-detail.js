@@ -151,9 +151,28 @@ function contentBlock(item) {
   const section = el('div', 'news-detail__content');
   paragraphs.forEach(text => {
     const heading = text.match(/^(?:【([^】]+)】|\[([^\]]+)\])$/);
-    section.append(heading ? el('h2', 'news-detail__heading', heading[1] || heading[2]) : el('p', null, text));
+    section.append(heading ? el('h2', 'news-detail__heading', heading[1] || heading[2]) : linkText(text));
   });
   return section;
+}
+
+/** Paragraph with full URLs and e-mail addresses made clickable (same rule as the page builder). */
+function linkText(text) {
+  const p = el('p');
+  let last = 0;
+  for (const m of text.matchAll(/https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'*+,;=%]*[A-Za-z0-9/=_-]|[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g)) {
+    const a = el('a', null, m[0]);
+    const web = m[0].startsWith('http');
+    a.href = web ? m[0] : `mailto:${m[0]}`;
+    if (web && !m[0].startsWith('https://ai4x.ntpu.edu.tw/')) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    p.append(text.slice(last, m.index), a);
+    last = m.index + m[0].length;
+  }
+  p.append(text.slice(last));
+  return p;
 }
 
 function tagList(item) {

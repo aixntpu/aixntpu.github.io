@@ -362,6 +362,21 @@ const pressContact = lang => {
   return `${esc(N.contact)}<br />${N.email}<a href="mailto:${PRESS_EMAIL}">${PRESS_EMAIL}</a>${N.sep}${esc(N.phone)}`;
 };
 
+/** Escaped text with full URLs and e-mail addresses made clickable (same rule as linkText in news-detail.js). */
+const LINK_RE = /https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&'*+,;=%]*[A-Za-z0-9/=_-]|[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+function linkText(text) {
+  let out = '';
+  let last = 0;
+  for (const m of text.matchAll(LINK_RE)) {
+    const own = m[0].startsWith(`${SITE}/`);
+    const attrs = !m[0].startsWith('http') ? `href="mailto:${esc(m[0])}"`
+      : `href="${esc(m[0])}"${own ? '' : ' target="_blank" rel="noopener noreferrer"'}`;
+    out += `${esc(text.slice(last, m.index))}<a ${attrs}>${esc(m[0])}</a>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+
 /** Text sections with their photos; `【…】` / `[…]` paragraphs become headings. */
 function bodyHtml(item, assetBase) {
   const out = [];
@@ -376,7 +391,7 @@ function bodyHtml(item, assetBase) {
       if (section) photosOf(section);
       section += 1;
       out.push(`    <h2 class="news-detail__heading">${esc(heading[1] || heading[2])}</h2>`);
-    } else out.push(`    <p>${esc(text)}</p>`);
+    } else out.push(`    <p>${linkText(text)}</p>`);
   }
   if (section) photosOf(section);
   return out;
