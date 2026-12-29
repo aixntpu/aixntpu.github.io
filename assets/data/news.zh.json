@@ -321,7 +321,35 @@
       ],
       "external_url": "https://taai2026.github.io/zh/certificates/index.html",
       "source_name": "TAAI 2026 論文獎項與電子證書",
-      "news_type": "press_release"
+      "news_type": "press_release",
+      "videos": [
+        {
+          "youtube_id": "SVO-7-1MPEg",
+          "title": "TAAI 2026 國際研討會新北圓滿落幕｜代理式 AI・實體 AI・28 項學術獎項揭曉",
+          "lang": "zh",
+          "format": "landscape",
+          "duration": "1:26",
+          "published": "2026-11-24",
+          "poster": "assets/images/news/2026-11-taai-video-zh.jpg",
+          "source": {
+            "name": "TAAI 2026 官方網站",
+            "url": "https://taai2026.github.io/zh/press/index.html#videos"
+          }
+        },
+        {
+          "youtube_id": "iF54TsSLx48",
+          "title": "TAAI 2026 圓滿落幕｜450 位研究者・代理式 AI × 實體 AI",
+          "lang": "zh",
+          "format": "short",
+          "duration": "1:26",
+          "published": "2026-11-24",
+          "poster": "assets/images/news/2026-11-taai-short-zh.jpg",
+          "source": {
+            "name": "TAAI 2026 官方網站",
+            "url": "https://taai2026.github.io/zh/press/index.html#videos"
+          }
+        }
+      ]
     },
     {
       "id": "2026-10-ai-platform-launch",

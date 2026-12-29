@@ -111,7 +111,17 @@
               "format": { "type": "string", "enum": ["landscape", "short"] },
               "duration": { "type": "string", "pattern": "^\\d{1,2}:[0-5]\\d$" },
               "published": { "$ref": "#/$defs/date" },
-              "poster": { "type": "string", "minLength": 1, "description": "Local cover image; the story photo is used when omitted" }
+              "poster": { "type": "string", "minLength": 1, "description": "Local cover image; the story photo is used when omitted" },
+              "source": {
+                "type": "object",
+                "description": "Publisher of a video AI4X did not make; shown as a credit link",
+                "required": ["name", "url"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "url": { "type": "string", "pattern": "^https://" }
+                },
+                "additionalProperties": false
+              }
             },
             "additionalProperties": false
           }

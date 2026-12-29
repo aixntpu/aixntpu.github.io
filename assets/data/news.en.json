@@ -298,7 +298,35 @@
       ],
       "external_url": "https://taai2026.github.io/zh/certificates/index.html",
       "source_name": "TAAI 2026 awards and e-certificates",
-      "news_type": "press_release"
+      "news_type": "press_release",
+      "videos": [
+        {
+          "youtube_id": "MbzBnw22htU",
+          "title": "TAAI 2026 Wraps Up in Taiwan | Agentic AI, Physical AI & 28 Academic Awards",
+          "lang": "en",
+          "format": "landscape",
+          "duration": "1:26",
+          "published": "2026-11-24",
+          "poster": "assets/images/news/2026-11-taai-video-en.jpg",
+          "source": {
+            "name": "TAAI 2026 official website",
+            "url": "https://taai2026.github.io/press/index.html#videos"
+          }
+        },
+        {
+          "youtube_id": "yVa5SRrv3ns",
+          "title": "TAAI 2026 Wraps Up | 450 Researchers, Agentic AI × Physical AI",
+          "lang": "en",
+          "format": "short",
+          "duration": "1:26",
+          "published": "2026-11-24",
+          "poster": "assets/images/news/2026-11-taai-short-en.jpg",
+          "source": {
+            "name": "TAAI 2026 official website",
+            "url": "https://taai2026.github.io/press/index.html#videos"
+          }
+        }
+      ]
     },
     {
       "id": "2026-10-ai-platform-launch",

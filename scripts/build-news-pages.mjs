@@ -258,13 +258,13 @@ function headBlock(lang, item, otherItem) {
       '@context': 'https://schema.org',
       '@type': 'VideoObject',
       name: v.title,
-      description: item.summary,
+      description: v.source ? v.title : item.summary,
       thumbnailUrl: [v.poster ? `${SITE}/${v.poster}` : image],
       uploadDate: v.published,
       duration: `PT${Number(v.duration.split(':')[0])}M${Number(v.duration.split(':')[1])}S`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube_id}`,
       inLanguage: v.lang === 'zh' ? 'zh-Hant-TW' : 'en',
-      publisher: ORG
+      publisher: v.source ? { '@type': 'Organization', name: v.source.name, url: v.source.url } : ORG
     })}\n  </script>`)
   ].filter(Boolean);
   return lines.join('\n  ');
@@ -278,7 +278,7 @@ const NEWSROOM = {
   zh: {
     types: { press_release: '新聞稿', report: '活動報導', coverage: '媒體報導' },
     jumpLabel: '新聞中心段落', top: '焦點新聞', latest: '全部新聞', press: '新聞稿', video: '影音新聞', coverage: '媒體報導', media: '媒體資源',
-    read: '閱讀全文', original: '閱讀原文', gallery: '照片集', videos: '影音版本', figures: '重點數字',
+    read: '閱讀全文', original: '閱讀原文', gallery: '照片集', videos: '影音版本', relatedVideos: '相關影片', videoSource: '影片來源：', figures: '重點數字',
     videoLang: { zh: '中文', en: '英文' }, videoFormat: { landscape: '橫式', short: '直式 Shorts' },
     play: (t, d) => `播放影片：${t}（${d}，YouTube）`, videoNote: '點選後由 YouTube 播放。',
     story: '相關新聞', other: 'English', otherLang: 'en',
@@ -289,7 +289,7 @@ const NEWSROOM = {
   en: {
     types: { press_release: 'Press release', report: 'Event report', coverage: 'Media coverage' },
     jumpLabel: 'Newsroom sections', top: 'Top stories', latest: 'All news', press: 'Press releases', video: 'Video news', coverage: 'Media coverage', media: 'Media resources',
-    read: 'Read the story', original: 'Read the original', gallery: 'Photo gallery', videos: 'Watch the video', figures: 'Key figures',
+    read: 'Read the story', original: 'Read the original', gallery: 'Photo gallery', videos: 'Watch the video', relatedVideos: 'Related video', videoSource: 'Video: ', figures: 'Key figures',
     videoLang: { zh: 'Chinese', en: 'English' }, videoFormat: { landscape: 'landscape', short: 'vertical Short' },
     play: (t, d) => `Play video: ${t} (${d}, YouTube)`, videoNote: 'Videos play from YouTube once you select them.',
     story: 'Related story', other: '中文', otherLang: 'zh-Hant',
@@ -346,6 +346,7 @@ function videoCard(lang, base, item, v, storyHref) {
     ` data-youtube="${esc(v.youtube_id)}" data-title="${esc(v.title)}" aria-label="${esc(N.play(v.title, v.duration))}">` +
     `${cover ? imgTag(base, cover, '') : ''}<span class="news-video__play" aria-hidden="true"></span><span class="news-video__time" aria-hidden="true">${esc(v.duration)}</span></a>` +
     `<figcaption><strong>${esc(v.title)}</strong><span>${N.videoLang[v.lang]}${N.sep}${N.videoFormat[v.format]}</span>` +
+    `${v.source ? `<span>${N.videoSource}<a href="${esc(safeHttpUrl(v.source.url))}" target="_blank" rel="noopener noreferrer">${esc(v.source.name)}&nbsp;↗</a></span>` : ''}` +
     `${storyHref ? `<a class="card-link" href="${storyHref}">${N.story} <span class="arrow" aria-hidden="true">→</span></a>` : ''}</figcaption></figure>`;
 }
 
@@ -409,7 +410,7 @@ function articleHtml(lang, item, assetBase) {
       item.stats.map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('') + '</dl>');
   }
   if (item.videos?.length) {
-    out.push(`  <section class="news-detail__videos"><h2 class="news-detail__subhead">${N.videos}</h2><div class="news-videos">` +
+    out.push(`  <section class="news-detail__videos"><h2 class="news-detail__subhead">${item.videos.every(v => v.source) ? N.relatedVideos : N.videos}</h2><div class="news-videos">` +
       item.videos.map(v => videoCard(lang, assetBase, item, v)).join('') + `</div><p class="news-videos__note">${N.videoNote}</p></section>`);
   }
 
