@@ -370,19 +370,26 @@ function linkText(text) {
   return out + esc(text.slice(last));
 }
 
-/** Text sections with their photos; `【…】` / `[…]` paragraphs become headings. */
+/** Text sections with their photos; `【…】` / `[…]` paragraphs become headings.
+    A single photo sits beside its section's text on wide screens, several go below it. */
 function bodyHtml(item, assetBase) {
   const out = [];
   let section = 0;
+  let start = 0;
   const photosOf = n => {
     const list = (item.photos || []).filter(p => p.after === n);
-    if (list.length) out.push(`    <div class="news-photos${list.length > 1 ? ' is-multi' : ''}">${list.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div>`);
+    if (!list.length) return;
+    const photos = `    <div class="news-photos${list.length > 1 ? ' is-multi' : ''}">${list.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div>`;
+    if (list.length > 1) { out.push(photos); return; }
+    out.splice(start, 0, '    <div class="news-detail__split"><div class="news-detail__text">');
+    out.push('    </div>', photos, '    </div>');
   };
   for (const text of (item.content || []).filter(Boolean)) {
     const heading = text.match(HEADING_RE);
     if (heading) {
       if (section) photosOf(section);
       section += 1;
+      start = out.length;
       out.push(`    <h2 class="news-detail__heading">${esc(heading[1] || heading[2])}</h2>`);
     } else out.push(`    <p>${linkText(text)}</p>`);
   }
@@ -402,18 +409,21 @@ function articleHtml(lang, item, assetBase) {
   out.push(`  <h1 class="news-detail__title">${esc(item.title)}</h1>`);
   // A story about a video uses the video's cover as its image: show the player only, not the same picture twice.
   const isVideoStory = !!item.image?.src && !!item.videos?.some(v => v.poster === item.image.src);
-  if (item.image?.src && item.image?.alt && !isVideoStory) {
-    out.push(`  <figure class="news-detail__image">${imgTag(assetBase, item.image.src, item.image.alt, { thumb: item.image.thumb, sizes: '(min-width: 900px) 820px, 100vw', eager: true })}` +
+  const videos = item.videos?.length ? `  <section class="news-detail__videos"><h2 class="news-detail__subhead">${isVideoStory ? N.storyVideo : item.videos.every(v => v.source) ? N.relatedVideos : N.videos}</h2><div class="news-videos">` +
+    item.videos.map(v => videoCard(lang, assetBase, item, v)).join('') + `</div><p class="news-videos__note">${N.videoNote}</p></section>` : '';
+  const hasPicture = !!(item.image?.src && item.image?.alt);
+  // Picture (or player) beside the summary and facts on wide screens, stacked on small ones.
+  out.push(`  <div class="news-detail__lead${hasPicture ? ' has-media' : ''}">`);
+  if (isVideoStory) out.push(videos);
+  else if (hasPicture) {
+    out.push(`  <figure class="news-detail__image">${imgTag(assetBase, item.image.src, item.image.alt, { thumb: item.image.thumb, sizes: '(min-width: 1000px) 740px, 100vw', eager: true })}` +
       `${item.image.caption ? `<figcaption>${esc(item.image.caption)}</figcaption>` : ''}</figure>`);
   }
+  out.push('  <div class="news-detail__intro">');
   out.push(`  <p class="news-detail__summary">${esc(item.summary)}</p>`);
   if (item.stats?.length) {
     out.push(`  <dl class="news-stats" aria-label="${N.figures}">` +
       item.stats.map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('') + '</dl>');
-  }
-  if (item.videos?.length) {
-    out.push(`  <section class="news-detail__videos"><h2 class="news-detail__subhead">${isVideoStory ? N.storyVideo : item.videos.every(v => v.source) ? N.relatedVideos : N.videos}</h2><div class="news-videos">` +
-      item.videos.map(v => videoCard(lang, assetBase, item, v)).join('') + `</div><p class="news-videos__note">${N.videoNote}</p></section>`);
   }
 
   const facts = [
@@ -432,6 +442,9 @@ function articleHtml(lang, item, assetBase) {
     }
     out.push('  </dl>');
   }
+
+  out.push('  </div>', '  </div>');
+  if (videos && !isVideoStory) out.push(videos);
 
   const body = bodyHtml(item, assetBase);
   if (body.length) out.push('  <div class="news-detail__content">', ...body, '  </div>');
