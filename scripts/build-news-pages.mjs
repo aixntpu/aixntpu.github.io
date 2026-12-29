@@ -263,7 +263,7 @@ function headBlock(lang, item, otherItem) {
       uploadDate: v.published,
       duration: `PT${Number(v.duration.split(':')[0])}M${Number(v.duration.split(':')[1])}S`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube_id}`,
-      inLanguage: v.lang === 'zh' ? 'zh-Hant-TW' : 'en',
+      inLanguage: { zh: 'zh-Hant-TW', en: 'en', bilingual: ['zh-Hant-TW', 'en'] }[v.lang],
       publisher: v.source ? { '@type': 'Organization', name: v.source.name, url: v.source.url } : ORG
     })}\n  </script>`)
   ].filter(Boolean);
@@ -278,8 +278,8 @@ const NEWSROOM = {
   zh: {
     types: { press_release: '新聞稿', report: '活動報導', coverage: '媒體報導' },
     jumpLabel: '新聞中心段落', top: '焦點新聞', latest: '全部新聞', press: '新聞稿', video: '影音新聞', coverage: '媒體報導', media: '媒體資源',
-    read: '閱讀全文', original: '閱讀原文', gallery: '照片集', videos: '影音版本', relatedVideos: '相關影片', videoSource: '影片來源：', figures: '重點數字',
-    videoLang: { zh: '中文', en: '英文' }, videoFormat: { landscape: '橫式', short: '直式 Shorts' },
+    read: '閱讀全文', original: '閱讀原文', gallery: '照片集', videos: '影音版本', relatedVideos: '相關影片', storyVideo: '影片', videoSource: '影片來源：', figures: '重點數字',
+    videoLang: { zh: '中文', en: '英文', bilingual: '中英文標示' }, videoFormat: { landscape: '橫式', short: '直式 Shorts' },
     play: (t, d) => `播放影片：${t}（${d}，YouTube）`, videoNote: '點選後由 YouTube 播放。',
     story: '相關新聞', other: 'English', otherLang: 'en',
     contactHead: '新聞聯絡', contact: `國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）`, email: 'Email：', phone: '電話：02-8674-1111 分機 66977', sep: '｜',
@@ -289,8 +289,8 @@ const NEWSROOM = {
   en: {
     types: { press_release: 'Press release', report: 'Event report', coverage: 'Media coverage' },
     jumpLabel: 'Newsroom sections', top: 'Top stories', latest: 'All news', press: 'Press releases', video: 'Video news', coverage: 'Media coverage', media: 'Media resources',
-    read: 'Read the story', original: 'Read the original', gallery: 'Photo gallery', videos: 'Watch the video', relatedVideos: 'Related video', videoSource: 'Video: ', figures: 'Key figures',
-    videoLang: { zh: 'Chinese', en: 'English' }, videoFormat: { landscape: 'landscape', short: 'vertical Short' },
+    read: 'Read the story', original: 'Read the original', gallery: 'Photo gallery', videos: 'Watch the video', relatedVideos: 'Related video', storyVideo: 'Video', videoSource: 'Video: ', figures: 'Key figures',
+    videoLang: { zh: 'Chinese', en: 'English', bilingual: 'Chinese and English labels' }, videoFormat: { landscape: 'landscape', short: 'vertical Short' },
     play: (t, d) => `Play video: ${t} (${d}, YouTube)`, videoNote: 'Videos play from YouTube once you select them.',
     story: 'Related story', other: '中文', otherLang: 'zh-Hant',
     contactHead: 'Press contact', contact: 'NTPU AI4X, Advanced Research Center for Cross-Disciplinary AI, National Taipei University', email: 'Email: ', phone: 'Phone: +886-2-8674-1111 ext. 66977', sep: ' | ',
@@ -400,7 +400,9 @@ function articleHtml(lang, item, assetBase) {
   out.push(`  <div class="news-detail__meta"><span class="status-tag st-soon">${esc(category)}</span>` +
     `<span class="news-badge news-badge--${esc(item.source_type)}">${esc(L.sources[item.source_type] || '')}</span></div>`);
   out.push(`  <h1 class="news-detail__title">${esc(item.title)}</h1>`);
-  if (item.image?.src && item.image?.alt) {
+  // A story about a video uses the video's cover as its image: show the player only, not the same picture twice.
+  const isVideoStory = !!item.image?.src && !!item.videos?.some(v => v.poster === item.image.src);
+  if (item.image?.src && item.image?.alt && !isVideoStory) {
     out.push(`  <figure class="news-detail__image">${imgTag(assetBase, item.image.src, item.image.alt, { thumb: item.image.thumb, sizes: '(min-width: 900px) 820px, 100vw', eager: true })}` +
       `${item.image.caption ? `<figcaption>${esc(item.image.caption)}</figcaption>` : ''}</figure>`);
   }
@@ -410,7 +412,7 @@ function articleHtml(lang, item, assetBase) {
       item.stats.map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('') + '</dl>');
   }
   if (item.videos?.length) {
-    out.push(`  <section class="news-detail__videos"><h2 class="news-detail__subhead">${item.videos.every(v => v.source) ? N.relatedVideos : N.videos}</h2><div class="news-videos">` +
+    out.push(`  <section class="news-detail__videos"><h2 class="news-detail__subhead">${isVideoStory ? N.storyVideo : item.videos.every(v => v.source) ? N.relatedVideos : N.videos}</h2><div class="news-videos">` +
       item.videos.map(v => videoCard(lang, assetBase, item, v)).join('') + `</div><p class="news-videos__note">${N.videoNote}</p></section>`);
   }
 

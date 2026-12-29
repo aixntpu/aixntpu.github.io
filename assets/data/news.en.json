@@ -151,6 +151,58 @@
       "priority": 89
     },
     {
+      "id": "2026-12-campus-3d-tour",
+      "slug": "campus-3d-tour",
+      "title": "Fly Over NTPU: A 99-Second 3D Campus Tour Made with AI",
+      "summary": "NTPU AI Learn has released a 99-second 3D campus tour. Viewers follow the black kites over the Sanxia Campus, from Mind Lake to the metro station and the Nostalgic Corridor, ending with fireworks for 2027.",
+      "content": [
+        "NTPU AI Learn has released Fly Over NTPU, a 99-second 3D animation. It follows the black kites over National Taipei University’s Sanxia Campus and ends with fireworks to welcome 2027.",
+        "[One flight, 14 campus places]",
+        "The flight starts at Mind Lake and passes the Front Gate, six colleges, the Administration Center, the Library, the Sports Center and the Athletic Field, then heads to the metro station and the Nostalgic Corridor. Fourteen places are labeled in Chinese and English to help new students, visitors and international guests get to know the campus.",
+        "[A 3D campus built with AI-written code]",
+        "The AI model Claude Opus 5.6 wrote the code, and the 3D software Blender rendered every frame. The film shows how generative AI can be applied to digital content production.",
+        "The film is a 3D simulation, not live footage, so buildings and landscape details may differ from the actual campus.",
+        "To learn more about AI, visit NTPU AI Learn, the university’s AI workforce development and hands-on practice platform: https://learn.ntpu.ai/",
+        "Data sources: place names from the NTPU Map & Directions page; map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data)."
+      ],
+      "category": "announcement",
+      "category_label": "Center announcement",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "location": "Sanxia Campus, National Taipei University",
+      "external_url": "https://learn.ntpu.ai/",
+      "source_name": "NTPU AI Learn",
+      "image": {
+        "src": "assets/images/news/2026-12-campus-3d.jpg",
+        "thumb": "assets/images/news/2026-12-campus-3d-sm.jpg",
+        "alt": "The NTPU front gate in a 3D animation with a black kite flying over the campus; the text reads “Happy New Year 2027” with the university name in Chinese"
+      },
+      "videos": [
+        {
+          "youtube_id": "mKJNf3_uu-k",
+          "title": "Fly Over NTPU: A 99-Second 3D Campus Tour | Claude Opus 5.6 × Blender",
+          "lang": "bilingual",
+          "format": "landscape",
+          "duration": "1:39",
+          "published": "2026-12-28",
+          "poster": "assets/images/news/2026-12-campus-3d.jpg",
+          "source": {
+            "name": "NTPU AI Learn YouTube channel",
+            "url": "https://www.youtube.com/@AiLearnNTPU"
+          }
+        }
+      ],
+      "tags": [
+        "Campus tour",
+        "3D animation",
+        "Generative AI",
+        "Blender",
+        "NTPU AI Learn"
+      ],
+      "featured": false,
+      "priority": 86
+    },
+    {
       "id": "2026-11-topco-ai-training",
       "slug": "topco-ai-training",
       "news_type": "report",

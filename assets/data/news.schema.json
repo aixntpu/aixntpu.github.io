@@ -107,7 +107,7 @@
             "properties": {
               "youtube_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
               "title": { "type": "string", "minLength": 1 },
-              "lang": { "type": "string", "enum": ["zh", "en"] },
+              "lang": { "type": "string", "enum": ["zh", "en", "bilingual"] },
               "format": { "type": "string", "enum": ["landscape", "short"] },
               "duration": { "type": "string", "pattern": "^\\d{1,2}:[0-5]\\d$" },
               "published": { "$ref": "#/$defs/date" },

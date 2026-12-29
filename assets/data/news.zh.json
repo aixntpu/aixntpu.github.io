@@ -151,6 +151,58 @@
       "priority": 89
     },
     {
+      "id": "2026-12-campus-3d-tour",
+      "slug": "campus-3d-tour",
+      "title": "飛越臺北大學三峽校區：以 AI 製作的 99 秒 3D 校園導覽",
+      "summary": "NTPU AI Learn 推出 99 秒 3D 校園導覽影片，跟著飛鳶飛越臺北大學三峽校區，從心湖一路飛到捷運臺北大學站與思古迴廊，最後以煙火迎接 2027 年。",
+      "content": [
+        "NTPU AI Learn 推出 99 秒 3D 動畫《飛越臺北大學三峽校區》，帶觀眾跟著飛鳶，從空中認識國立臺北大學三峽校區，並在煙火中迎接 2027 年。",
+        "【一趟飛行，認識 14 處校園地點】",
+        "影片從心湖出發，經過正門、六個學院、行政大樓、圖書館、運動中心與體育場，再飛往捷運臺北大學站和思古迴廊。片中 14 處地點都有中英文標示，方便新生、訪客與國際朋友認識校園。",
+        "【用 AI 寫程式，做出 3D 校園】",
+        "影片由 AI 模型 Claude Opus 5.6 撰寫程式，再以 3D 動畫軟體 Blender 算出全部畫面，展示生成式 AI 在數位內容製作上的應用。",
+        "影片為 3D 模擬動畫，並非實景拍攝，建築與景觀細節可能與實際校園不同。",
+        "想進一步學習 AI，歡迎使用臺北大學的 AI 工作力培育與實作平台 NTPU AI Learn：https://learn.ntpu.ai/",
+        "資料來源：地點名稱取自國立臺北大學「交通與地圖」；地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。"
+      ],
+      "category": "announcement",
+      "category_label": "中心公告",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "location": "國立臺北大學三峽校區",
+      "external_url": "https://learn.ntpu.ai/",
+      "source_name": "NTPU AI Learn 學習平台",
+      "image": {
+        "src": "assets/images/news/2026-12-campus-3d.jpg",
+        "thumb": "assets/images/news/2026-12-campus-3d-sm.jpg",
+        "alt": "3D 動畫中的臺北大學正門，一隻飛鳶飛過校園上空，畫面文字為「國立臺北大學 Happy New Year 2027 飛越校園」"
+      },
+      "videos": [
+        {
+          "youtube_id": "mKJNf3_uu-k",
+          "title": "飛越臺北大學三峽校區：99 秒 3D 校園導覽｜Claude Opus 5.6 × Blender",
+          "lang": "bilingual",
+          "format": "landscape",
+          "duration": "1:39",
+          "published": "2026-12-28",
+          "poster": "assets/images/news/2026-12-campus-3d.jpg",
+          "source": {
+            "name": "NTPU AI Learn YouTube 頻道",
+            "url": "https://www.youtube.com/@AiLearnNTPU"
+          }
+        }
+      ],
+      "tags": [
+        "校園導覽",
+        "3D 動畫",
+        "生成式 AI",
+        "Blender",
+        "NTPU AI Learn"
+      ],
+      "featured": false,
+      "priority": 86
+    },
+    {
       "id": "2026-11-topco-ai-training",
       "slug": "topco-ai-training",
       "news_type": "report",
