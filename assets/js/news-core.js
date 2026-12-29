@@ -22,6 +22,7 @@ const I18N = {
       collaboration: '合作機會',
       resource: '外部資源'
     },
+    types: { press_release: '新聞稿', report: '活動報導', coverage: '媒體報導' },
     sources: { internal: '中心資訊', external: '外部資訊' },
     filterAll: '全部',
     filterAllAria: '依分類篩選',
@@ -72,6 +73,7 @@ const I18N = {
       collaboration: 'Collaboration',
       resource: 'External Resources'
     },
+    types: { press_release: 'Press release', report: 'Event report', coverage: 'Media coverage' },
     sources: { internal: 'Center information', external: 'External' },
     filterAll: 'All',
     filterAllAria: 'Filter by category',
@@ -210,6 +212,8 @@ export const getEventStatus = getNewsStatus;
 export function displayStatus(item, now = new Date()) {
   const st = getNewsStatus(item, now);
   if (st.key === 'info' && item && item.category === 'announcement') return null;
+  // A story about something that has happened is news, not an expired event.
+  if (st.key === 'ended' && item && item.news_type) return null;
   return st;
 }
 
@@ -253,11 +257,13 @@ export function formatDate(value) {
 /**
  * The shared mapping wins over the data file's `category_label`, so a card and
  * the category filter chips can never disagree; `category_label` stays in the
- * schema and is used only for categories the mapping does not know.
+ * schema and is used only for categories the mapping does not know. An item
+ * with a `news_type` (press release, event report, media coverage) shows that
+ * instead; its category still decides which filter chip finds it.
  */
 export function categoryLabel(item) {
   if (!item) return '';
-  return strings().categories[item.category] || item.category_label || '';
+  return strings().types[item.news_type] || strings().categories[item.category] || item.category_label || '';
 }
 
 export function sourceLabel(item) {
@@ -292,6 +298,12 @@ export function detailHref(item) {
   const id = encodeURIComponent(item.id);
   const dev = typeof location !== 'undefined' && new URLSearchParams(location.search).get('dataset') === 'dev';
   return dev ? `news-detail.html?id=${id}&dataset=dev` : `news/${id}.html`;
+}
+
+/** Repo-root asset path from the JSON, as seen from a list page (zh/ is one level down). */
+export function resolveAsset(path) {
+  const clean = String(path).replace(/^\/+/, '');
+  return /\/zh\//.test(location.pathname) ? `../${clean}` : clean;
 }
 
 /* -------------------------------------------------------------------------

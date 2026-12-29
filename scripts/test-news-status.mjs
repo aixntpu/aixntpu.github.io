@@ -40,6 +40,10 @@ assert.equal(
   'open', '公告若有報名截止日，仍須顯示狀態'
 );
 
+/* A story about a past event is news, so it carries no 「活動已結束」 chip. */
+assert.equal(displayStatus({ news_type: 'report', category: 'collaboration', event_date: '2026-08-01' }, parseLocalDate('2026-08-09')), null);
+assert.equal(displayStatus({ category: 'academic', event_date: '2026-08-01' }, parseLocalDate('2026-08-09')).key, 'ended');
+
 /* Primary date: an open deadline outranks the event date, which outranks publish_date. */
 const dateCases = [
   [hackathon, '2026-08-09', 'deadline', '2026-08-26'],

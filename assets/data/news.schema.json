@@ -36,8 +36,27 @@
         "slug": { "type": "string", "minLength": 1 },
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 1 },
+        "news_type": {
+          "type": "string",
+          "enum": ["press_release", "report", "coverage"],
+          "description": "Newsroom section and label: press release, event report, media coverage. Omit for ordinary announcements."
+        },
+        "stats": {
+          "type": "array",
+          "description": "Key figures shown under the summary",
+          "items": {
+            "type": "object",
+            "required": ["value", "label"],
+            "properties": {
+              "value": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
         "content": {
           "type": "array",
+          "description": "One string per paragraph. A paragraph that is only 【…】 or […] becomes a section heading.",
           "items": { "type": "string", "minLength": 1 }
         },
         "category": {
@@ -60,9 +79,42 @@
           "required": ["src", "alt"],
           "properties": {
             "src": { "type": "string", "minLength": 1 },
-            "alt": { "type": "string", "minLength": 1 }
+            "alt": { "type": "string", "minLength": 1 },
+            "thumb": { "type": "string", "minLength": 1, "description": "Smaller copy for cards (about 720 px wide)" },
+            "caption": { "type": "string", "minLength": 1 }
           },
           "additionalProperties": false
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["src", "alt", "caption"],
+            "properties": {
+              "src": { "type": "string", "minLength": 1 },
+              "alt": { "type": "string", "minLength": 1 },
+              "caption": { "type": "string", "minLength": 1 },
+              "after": { "type": "integer", "minimum": 1, "description": "Show at the end of this numbered section; omit for the photo gallery at the end" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["youtube_id", "title", "lang", "format", "duration", "published"],
+            "properties": {
+              "youtube_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+              "title": { "type": "string", "minLength": 1 },
+              "lang": { "type": "string", "enum": ["zh", "en"] },
+              "format": { "type": "string", "enum": ["landscape", "short"] },
+              "duration": { "type": "string", "pattern": "^\\d{1,2}:[0-5]\\d$" },
+              "published": { "$ref": "#/$defs/date" },
+              "poster": { "type": "string", "minLength": 1, "description": "Local cover image; the story photo is used when omitted" }
+            },
+            "additionalProperties": false
+          }
         },
         "featured": { "type": "boolean" },
         "priority": { "type": "integer", "minimum": 0, "maximum": 100 }

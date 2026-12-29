@@ -2,6 +2,193 @@
   "$schema": "./news.schema.json",
   "items": [
     {
+      "id": "2026-12-annual-review",
+      "slug": "2026-annual-review",
+      "news_type": "press_release",
+      "title": "From Digital Equity to Industry Co-Creation: NTPU’s 2026 AI Year in Review",
+      "summary": "2026 was a founding year for AI research and digital equity at National Taipei University. The AI4X center began operations in August and was inaugurated in October, campus AI platforms went live, and ten industry and government projects in academic year 2026 reached a total of NT$14,215,227.",
+      "stats": [
+        {
+          "value": "3 + 1",
+          "label": "three AI platforms and one student R&D team"
+        },
+        {
+          "value": "10",
+          "label": "industry and government projects, academic year 2026"
+        },
+        {
+          "value": "NT$ 14,215,227",
+          "label": "total project funding, academic year 2026"
+        }
+      ],
+      "content": [
+        "2026 was a founding year for artificial intelligence research and digital equity at National Taipei University (NTPU). The university-level Advanced Research Center for Cross-Disciplinary AI (NTPU AI4X) began operations on August 1. On October 1, the university held the NTPU AI Platform Launch and Research Center Inauguration Ceremony, putting into practice its commitment to “AI for every student, AI for everyone.”",
+        "Led by Center Director Min-Yuh Day with faculty and students from across the colleges, the university developed and launched several AI platforms and services of its own. In academic year 2026 it also took on ten industry collaboration and government-commissioned projects worth more than NT$14.21 million in total, combining its strengths in the humanities, social sciences, law, public affairs and business with technology.",
+        "[AI for every student: digital equity on campus]",
+        "Generative AI has spread quickly, but commercial subscription fees weigh heavily on students with fewer financial resources. President Dalton Lin noted that the university offers many AI courses, and that the key question is whether students have tokens to use. The university chose to establish its own brand first, joining technology with its foundations in the humanities, social sciences and law so that the team achieves more than the sum of its parts.",
+        "Computer Center Director Chih-Chien Wang stressed that real digital equity is reached only when every student has AI and everyone uses it. The platform is built on open-weight models and trusted on-campus computing, with computing costs fully covered by the university, so that AI becomes a basic learning resource like library books and the campus network.",
+        "[Platforms built in-house with a student R&D team]",
+        "The center’s core principles are cross-disciplinary research, shared resources, industry co-creation and responsible AI, and it serves as the “brain” and “engine” of AI development at the university. The main platforms and team in service at the end of 2026 are:",
+        "NTPU AI (ai.ntpu.edu.tw): a free generative AI service for all faculty and students, giving everyone equal access to AI for learning and innovation.",
+        "NTPU AI Assistant (aia.ntpu.edu.tw): a campus question-answering assistant that brings together public information on courses, campus life, research and administration in natural language.",
+        "NTPU AI Learn (learn.ntpu.ai): an AI workforce development and hands-on practice platform where learners study, practice, validate and apply AI in real-world scenarios.",
+        "NTPU AI Aquila Project (ntpu-ai-aquila.github.io): a cross-disciplinary student R&D team that provides technology development, project support and training on and off campus.",
+        "[Industry co-creation: ten projects, NT$14.21 million]",
+        "The center acts as a relay station between research and industry, focusing on technology readiness levels 3 to 7. Partners in the ten projects of academic year 2026 include Topco Scientific, Vine Management Consulting, Green Innovation Sustainability, LEX Computech and Excelsior Medical, together with the Ministry of Education, the Industrial Technology Research Institute (ITRI) and the Institute for Information Industry (III).",
+        "The projects cover corporate AI transformation, HR advisory coaching and assessment, circular materials and ESG governance, smart operations, smart manufacturing, multimodal technology validation, open networks and cross-disciplinary courses. Project titles, periods and funding are listed on the Projects page of this site.",
+        "[X+AI talent, responsible AI and the road to 2027]",
+        "In education, the university treats AI as a second specialty for every profession. A three-stage path, A1 AI literacy, A2 AI application and A3 AI specialization, takes students from first-year literacy to discipline-based applications, cross-college programs and competitions, and finally capstone or company projects on real problems. It builds three core abilities: breaking down problems, stating needs precisely and judging whether AI is right.",
+        "On ethics and compliance, the university follows a “human → AI → human” principle: people define the task, review the output and take responsibility for the result. In 2027 the center will deepen its research on trustworthy generative AI and on legal technology and AI governance. It also plans to begin drafting guidelines for responsible AI and data governance, working with industry, government and academia."
+      ],
+      "category": "announcement",
+      "category_label": "Center Announcement",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "external_url": "https://ai4x.ntpu.edu.tw/projects.html",
+      "source_name": "Projects: titles, periods and funding of the ten projects",
+      "image": {
+        "src": "assets/images/news/2026-10-group.jpg",
+        "thumb": "assets/images/news/2026-10-group-sm.jpg",
+        "alt": "The president, center director, administrators, faculty and students pose with the center logo and name boards at the Research Base",
+        "caption": "President Dalton Lin, Center Director Min-Yuh Day, senior administrators and the student team after the inauguration on October 1, 2026."
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-10-president-vision.jpg",
+          "alt": "President Dalton Lin speaking in front of a screen that reads “NTPU AI goes live: AI for every student, AI for everyone” in Chinese",
+          "caption": "President Dalton Lin presents the vision of AI for every student on October 1, 2026.",
+          "after": 1
+        },
+        {
+          "src": "assets/images/news/2026-10-unveiling.jpg",
+          "alt": "The president, the center director and senior administrators pull red ribbons to unveil the center sign",
+          "caption": "Senior administrators witness the inauguration of the university-level center.",
+          "after": 1
+        },
+        {
+          "src": "assets/images/news/2026-10-director.jpg",
+          "alt": "Center Director Min-Yuh Day in front of the Research Base glass door with the AI4X logo",
+          "caption": "Min-Yuh Day, Director of the AI4X center.",
+          "after": 2
+        },
+        {
+          "src": "assets/images/news/2026-11-vine-group.jpg",
+          "alt": "Ten members of the Vine Management Consulting and NTPU teams at the Research Base",
+          "caption": "The Vine Management Consulting exchange on November 25, 2026, at the College of Business Research Base.",
+          "after": 3
+        },
+        {
+          "src": "assets/images/news/2026-11-topco-course.jpg",
+          "alt": "Min-Yuh Day points to NTPU AI Learn course videos on the screen in the Topco auditorium",
+          "caption": "NTPU AI Learn materials shown at the Topco Scientific course on November 26, 2026.",
+          "after": 3
+        }
+      ],
+      "tags": [
+        "Year in review",
+        "Digital equity",
+        "Industry collaboration",
+        "Talent development",
+        "Responsible AI"
+      ],
+      "featured": true,
+      "priority": 100
+    },
+    {
+      "id": "2026-11-topco-ai-training",
+      "slug": "topco-ai-training",
+      "news_type": "report",
+      "title": "AI4X at Topco Scientific: Bringing NTPU AI Learn into Corporate AI Transformation",
+      "summary": "A course in the AI Digital Transformation Training and Industry Application Guidance project took place at Topco Scientific on November 26, 2026. Center Director Min-Yuh Day presented NTPU AI Learn materials to participants, who followed along on their laptops.",
+      "content": [
+        "The AI Digital Transformation Training and Industry Application Guidance project, a collaboration between NTPU AI4X and Topco Scientific Co., Ltd., held a course in the Topco auditorium on November 26, 2026. Center Director Min-Yuh Day is the principal investigator.",
+        "[University-built materials in a corporate setting]",
+        "During the course, Prof. Day presented AI workforce materials and course videos from NTPU AI Learn (learn.ntpu.ai). NTPU AI Learn is the university’s AI workforce development and hands-on practice platform, where learners study, practice, validate and apply AI in real-world scenarios.",
+        "[From training to industry application]",
+        "The project runs from October 2026 to September 2027 with funding of NT$5 million. It is one of the ten industry and government projects the center is running in academic year 2026, and an important example of its co-creation with industry."
+      ],
+      "category": "collaboration",
+      "category_label": "Industry collaboration",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "event_date": "2026-11-26",
+      "location": "Topco Scientific",
+      "organizers": [
+        "Topco Scientific Co., Ltd.",
+        "Advanced Research Center for Cross-Disciplinary AI (AI4X), National Taipei University"
+      ],
+      "external_url": "https://learn.ntpu.ai/",
+      "source_name": "NTPU AI Learn",
+      "image": {
+        "src": "assets/images/news/2026-11-topco-course.jpg",
+        "thumb": "assets/images/news/2026-11-topco-course-sm.jpg",
+        "alt": "Min-Yuh Day points to NTPU AI Learn course videos on the screen in the Topco auditorium",
+        "caption": "Center Director Min-Yuh Day presents NTPU AI Learn materials at Topco Scientific."
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-11-topco-classroom.jpg",
+          "alt": "Participants with laptops in the Topco auditorium while a speaker presents at the podium",
+          "caption": "Participants follow the course on their laptops.",
+          "after": 2
+        }
+      ],
+      "tags": [
+        "Industry collaboration",
+        "Topco Scientific",
+        "Corporate AI training",
+        "NTPU AI Learn"
+      ],
+      "featured": false,
+      "priority": 88
+    },
+    {
+      "id": "2026-11-vine-collaboration",
+      "slug": "vine-collaboration",
+      "news_type": "report",
+      "title": "Vine Management Consulting Visits AI4X to Advance AI for Human Resources",
+      "summary": "Vine Management Consulting visited the College of Business Research Base at NTPU on November 25, 2026, for an industry collaboration exchange with the AI4X team. The joint project focuses on AI-powered HR advisory coaching and assisted assessment.",
+      "content": [
+        "Vine Management Consulting Co., Ltd. and NTPU AI4X met at the College of Business Research Base on November 25, 2026, for an industry collaboration exchange. The two teams took a group photo to mark the visit.",
+        "[AI in support of HR consultants]",
+        "The joint project, AI-Powered HR Advisory Coaching and Assisted Assessment System, is led by Center Director Min-Yuh Day. It runs from September 2026 to February 2028 with funding of NT$3 million. The project combines the consultancy’s practical experience with the center’s AI research to develop a coaching and assisted assessment system for HR consultants."
+      ],
+      "category": "collaboration",
+      "category_label": "Industry collaboration",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "event_date": "2026-11-25",
+      "location": "Research Base, 4F, College of Business, National Taipei University",
+      "organizers": [
+        "Advanced Research Center for Cross-Disciplinary AI (AI4X), National Taipei University",
+        "Vine Management Consulting Co., Ltd."
+      ],
+      "external_url": "https://ai4x.ntpu.edu.tw/projects.html",
+      "source_name": "Projects",
+      "image": {
+        "src": "assets/images/news/2026-11-vine-group.jpg",
+        "thumb": "assets/images/news/2026-11-vine-group-sm.jpg",
+        "alt": "Ten members of the Vine Management Consulting and NTPU teams at the Research Base",
+        "caption": "The two teams at the NTPU College of Business Research Base."
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-11-vine-gift.jpg",
+          "alt": "Six participants at the Research Base, two of them holding a gift bag together",
+          "caption": "Presenting a gift.",
+          "after": 1
+        }
+      ],
+      "tags": [
+        "Industry collaboration",
+        "Vine Management Consulting",
+        "Human resources",
+        "AI assessment"
+      ],
+      "featured": false,
+      "priority": 87
+    },
+    {
       "id": "2026-11-taai-2026-achievements",
       "slug": "taai-2026-achievements",
       "category": "announcement",
@@ -54,17 +241,28 @@
         "Center announcement"
       ],
       "external_url": "https://taai2026.github.io/zh/certificates/index.html",
-      "source_name": "TAAI 2026 awards and e-certificates"
+      "source_name": "TAAI 2026 awards and e-certificates",
+      "news_type": "press_release"
     },
     {
       "id": "2026-10-ai-platform-launch",
       "slug": "ai-platform-launch",
-      "title": "NTPU AI Platform Launch & AI4X Research Center Inauguration Ceremony",
-      "summary": "National Taipei University officially launched its NTPU AI Platform and held the inauguration ceremony for the Advanced Research Center for Cross-Disciplinary AI (AI4X), marking a new stage of AI for every student and every class.",
+      "news_type": "press_release",
+      "title": "NTPU Launches University-Wide AI Platform and Inaugurates the AI4X Research Center",
+      "summary": "On October 1, 2026, National Taipei University launched the NTPU AI Platform, a generative AI service for the whole university, and inaugurated the Advanced Research Center for Cross-Disciplinary AI (AI4X), advancing digital equity with AI for every student.",
       "content": [
-        "On October 1, 2026 (Thursday) at noon, National Taipei University held the \"NTPU AI Platform Launch & AI4X Research Center Inauguration Ceremony,\" announcing the official launch of the university-wide AI platform together with the inauguration of the Advanced Research Center for Cross-Disciplinary AI (AI4X).",
-        "Themed \"NTPU AI Goes Live - AI for Every Class, AI for Everyone,\" the event showcased the university's concrete progress in AI teaching and research, bringing together faculty and staff from across the colleges as witnesses.",
-        "Program: 12:30 check-in, 12:40 AI platform launch, 13:15 inauguration ceremony, 13:30 close."
+        "As artificial intelligence reshapes industry and public governance worldwide, National Taipei University (NTPU) held the NTPU AI Platform Launch and Research Center Inauguration Ceremony on October 1, 2026, at the Research Base on the fourth floor of the College of Business.",
+        "Center Director Min-Yuh Day hosted the event. President Dalton Lin attended with the three vice presidents, Dean of Research and Development Yuh-Shyan Chen, Computer Center Director Chih-Chien Wang, college deans, department chairs, faculty and students.",
+        "[AI for every student: digital equity on campus]",
+        "Generative AI is now an important tool for university study and research. Commercial AI tools, however, can cost students hundreds or even more than a thousand NT dollars a month, a heavy burden for those with fewer financial resources and a possible source of an “AI class divide” on campus.",
+        "President Lin said that the university offers many AI courses, but the key question is whether students have tokens to use. Many still pay for commercial tools themselves, so NTPU chose to act first, with the NTPU AI Platform as an important starting point. The university values its foundations in the humanities, social sciences and law, he said, and although its resources are not abundant, combining them with technology makes a strong team.",
+        "Computer Center Director Chih-Chien Wang said that real digital equity is reached only when every student has AI and everyone uses it. The platform is built on open-weight models with computing costs fully covered by the university, so all faculty and students can use quality AI services free of charge, as they use library books and the campus network.",
+        "[Built in-house for data security and practical depth]",
+        "The new service, ai.ntpu.edu.tw, was developed by Prof. Day together with the NTPU AI Aquila Project, a cross-disciplinary student technology team. It runs on on-campus, trusted computing to reduce the privacy and data-leak concerns common with commercial cloud platforms. The NTPU AI Assistant, a campus question-answering service, went into use at the same time for administrative support and teaching.",
+        "President Lin praised the students’ technical ability. They worked through the underlying theory and implementation rather than simply installing open-source software, he said, and so have core strengths that AI will not replace.",
+        "[A center for cross-disciplinary AI]",
+        "The university also formally announced the establishment of the Advanced Research Center for Cross-Disciplinary AI (AI4X). Prof. Day said that NTPU has deep strengths in the humanities, social sciences, law, public affairs and business. With AI4X as its core idea, the center will go beyond treating AI as just a tool and pursue two-way integration between technology and disciplines.",
+        "President Lin emphasized that the center moves away from each field working alone and brings outstanding faculty and students together in cross-disciplinary teams that achieve more than the sum of their parts. NTPU will continue to join its humanities, social science and law foundations with technology to strengthen Taiwan’s position in global AI innovation."
       ],
       "category": "announcement",
       "category_label": "Center Announcement",
@@ -75,14 +273,50 @@
       "organizers": [
         "Advanced Research Center for Cross-Disciplinary AI (AI4X), National Taipei University"
       ],
+      "external_url": "https://ai.ntpu.edu.tw/",
+      "source_name": "NTPU AI Platform",
       "image": {
-        "src": "assets/images/news/2026-10-ai-platform-launch-poster.jpg",
-        "alt": "Event poster for the NTPU AI Platform Launch & Research Center Inauguration Ceremony: October 1, 2026 (Thursday), 12:30-1:30 PM, Room C1, Research Base, 4F, College of Business, National Taipei University"
+        "src": "assets/images/news/2026-10-unveiling.jpg",
+        "thumb": "assets/images/news/2026-10-unveiling-sm.jpg",
+        "alt": "The president, the center director and senior administrators pull red ribbons to unveil the center sign",
+        "caption": "President Dalton Lin, Center Director Min-Yuh Day and senior administrators unveil the center sign."
       },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-10-president-vision.jpg",
+          "alt": "President Dalton Lin speaking in front of a screen that reads “NTPU AI goes live: AI for every student, AI for everyone” in Chinese",
+          "caption": "President Dalton Lin explains the vision of AI for every student.",
+          "after": 1
+        },
+        {
+          "src": "assets/images/news/2026-10-president-remarks.jpg",
+          "alt": "President Dalton Lin speaks into a microphone beside the event banner",
+          "caption": "President Dalton Lin speaks at the launch.",
+          "after": 2
+        },
+        {
+          "src": "assets/images/news/2026-10-center-sign.jpg",
+          "alt": "Attendees hold center name boards and the logo in front of the newly unveiled sign",
+          "caption": "Faculty and team members in front of the center sign after the unveiling.",
+          "after": 3
+        },
+        {
+          "src": "assets/images/news/2026-10-group.jpg",
+          "alt": "The president, center director, administrators, faculty and students pose with the center logo and name boards at the Research Base",
+          "caption": "The president, administrators, faculty and student team.",
+          "after": 3
+        },
+        {
+          "src": "assets/images/news/2026-10-ai-platform-launch-poster.jpg",
+          "alt": "Event poster for the NTPU AI Platform Launch & Research Center Inauguration Ceremony: October 1, 2026 (Thursday), 12:30-1:30 PM, Room C1, Research Base, 4F, College of Business, National Taipei University",
+          "caption": "Event poster."
+        }
+      ],
       "tags": [
         "AI Platform",
         "Inauguration Ceremony",
-        "Center Announcement"
+        "Digital equity",
+        "Open-weight models"
       ],
       "featured": true,
       "priority": 100
@@ -113,7 +347,8 @@
       "external_url": "https://www.cna.com.tw/news/newsworld/20261001n002.aspx",
       "source_name": "CNA (Chinese): \"NTPU launches university-wide AI platform, free access for all faculty and students advances digital equity\"",
       "featured": true,
-      "priority": 90
+      "priority": 90,
+      "news_type": "coverage"
     },
     {
       "id": "2026-napai-agentic-ai-campus-competition",

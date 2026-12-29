@@ -7,6 +7,7 @@
    Usage: node scripts/validate-news.mjs [file ...]
    ========================================================================== */
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -27,6 +28,7 @@ const TRANSLATION_PAIR = ['assets/data/news.zh.json', 'assets/data/news.en.json'
    a mismatch would make the two editions behave differently. */
 const SHARED_FIELDS = [
   'slug',
+  'news_type',
   'category',
   'source_type',
   'publish_date',
@@ -36,6 +38,8 @@ const SHARED_FIELDS = [
   'priority'
 ];
 
+/* A paragraph that is only 【…】 or […] is a section heading. */
+const HEADING_RE = /^(【[^】]+】|\[[^\]]+\])$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const errors = [];
@@ -132,6 +136,14 @@ function checkCrossFieldRules(items, file) {
     if (item.deadline && item.event_date && item.deadline > item.event_date) {
       fail(file, where, `deadline (${item.deadline}) 不應晚於 event_date (${item.event_date})`);
     }
+    const headings = (item.content || []).filter(text => HEADING_RE.test(text)).length;
+    (item.photos || []).forEach((photo, n) => {
+      if (photo.after > headings) fail(file, where, `photos[${n}].after 是 ${photo.after}，但內文只有 ${headings} 個小標題`);
+    });
+    const images = [item.image?.src, item.image?.thumb, ...(item.photos || []).map(p => p.src), ...(item.videos || []).map(v => v.poster)];
+    images.filter(Boolean).forEach(src => {
+      if (!existsSync(path.join(ROOT, src))) fail(file, where, `找不到圖片 ${src}`);
+    });
     if (item.source_type === 'external') {
       if (!item.external_url) fail(file, where, '外部活動必須有 external_url');
       if (!item.source_name) fail(file, where, '外部活動必須有 source_name');
@@ -199,10 +211,17 @@ function checkTranslationParity(byFile) {
       if (describe(en[field]) === describe(zh[field])) continue;
       fail(enFile, `items[${i}]`, `${field} ${describe(en[field])} 與 ${zhFile} 的 ${describe(zh[field])} 不一致`);
     }
-    const enImageSrc = en.image?.src;
-    const zhImageSrc = zh.image?.src;
-    if (describe(enImageSrc) !== describe(zhImageSrc)) {
-      fail(enFile, `items[${i}]`, `image.src ${describe(enImageSrc)} 與 ${zhFile} 的 ${describe(zhImageSrc)} 不一致`);
+    const media = item => ({
+      image: item.image?.src,
+      thumb: item.image?.thumb,
+      photos: item.photos?.map(p => [p.src, p.after]),
+      videos: item.videos?.map(v => [v.youtube_id, v.lang, v.format, v.duration, v.published, v.poster]),
+      stats: item.stats?.length
+    });
+    const [enMedia, zhMedia] = [media(en), media(zh)];
+    for (const key of Object.keys(enMedia)) {
+      if (describe(enMedia[key]) === describe(zhMedia[key])) continue;
+      fail(enFile, `items[${i}]`, `${key} ${describe(enMedia[key])} 與 ${zhFile} 的 ${describe(zhMedia[key])} 不一致`);
     }
   }
   if (!errors.length) console.log(`✓ 中英文資料一致（${compared} 則，欄位：${SHARED_FIELDS.join('、')}）`);

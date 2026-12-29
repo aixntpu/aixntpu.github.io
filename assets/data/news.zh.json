@@ -2,6 +2,193 @@
   "$schema": "./news.schema.json",
   "items": [
     {
+      "id": "2026-12-annual-review",
+      "slug": "2026-annual-review",
+      "news_type": "press_release",
+      "title": "從校園資訊平權到產學共創爆發！國立臺北大學 2026 年 AI 發展年度回顧：揭牌啟航、四大平台與團隊落地、10 項計畫破 1,421 萬",
+      "summary": "2026 年是臺北大學邁向 AI 前瞻研究與校園資訊平權的關鍵元年。AI4X 中心 8 月正式營運、10 月揭牌，多項校園 AI 平台陸續上線，115 學年度推動 10 項產學合作與政府委託計畫，總經費達新台幣 14,215,227 元。",
+      "stats": [
+        {
+          "value": "3 + 1",
+          "label": "三大 AI 平台與一支學生技術團隊"
+        },
+        {
+          "value": "10 項",
+          "label": "115 學年度產學合作與政府委託計畫"
+        },
+        {
+          "value": "NT$ 14,215,227",
+          "label": "115 學年度計畫總經費"
+        }
+      ],
+      "content": [
+        "2026 年是國立臺北大學邁向人工智慧（AI）前瞻研究與校園資訊平權的關鍵元年。自 8 月 1 日校級「跨域人工智慧前瞻研究中心」（NTPU AI4X）正式營運以來，學校於 10 月 1 日舉行「NTPU AI 平台發布會暨跨域人工智慧前瞻研究中心揭牌儀式」，落實「生生有 AI，人人用 AI」的校園資訊平權理念。",
+        "在中心主任戴敏育教授與全校跨院師生的共同努力下，學校自主研發並上線多項 AI 平台與服務，並在 115 學年度推動 10 項產學合作與政府委託計畫，總經費突破新台幣 1,421 萬元，展現人文、社會科學、法政與商管底蘊結合科技賦能的能量。",
+        "【生生有 AI，人人用 AI：實踐校園資訊平權】",
+        "生成式 AI 迅速普及，商用工具的訂閱費用卻對經濟不利學生形成沉重負擔。校長林道通表示，學校開辦許多 AI 課程，關鍵在於「學生有沒有 Token 可以用」。學校選擇先建立品牌，運用科技結合人文社會科學與法律底蘊，發揮「一加一大於二」的團隊力量。",
+        "資訊中心主任汪志堅強調：「生生有 AI，人人用 AI，才能達到真正的資訊平權。」學校採用開放權重模型（Open-Weight Models）與校園地端可信賴運算架構，由校方全額提供算力支援，讓 AI 成為如同圖書館藏書與校園網路一般的基礎教學資源。",
+        "【自主研發 AI 平台，攜手學生技術團隊】",
+        "中心以「跨域研究、資源共享、產學共創與負責任人工智慧」為核心理念，定位為全校 AI 發展的「大腦」與「引擎」。截至 2026 年底，已上線的主要平台與團隊包括：",
+        "NTPU AI（ai.ntpu.edu.tw）：提供全校師生免費的生成式 AI 服務，協助師生平等運用 AI 資源，提升學習與創新效能。",
+        "NTPU AI Assistant（aia.ntpu.edu.tw）：校園智慧問答助理，以自然語言問答整合修業選課、校園生活、研究與校務行政公開資料。",
+        "NTPU AI Learn（learn.ntpu.ai）：AI 工作力培育與實作平台，秉持「從學會 AI 到真正用好 AI」的理念，讓學習者在真實情境中學習、實作、驗證與應用。",
+        "NTPU AI Aquila Project（ntpu-ai-aquila.github.io）：由跨領域學生組成的技術研發團隊，提供校內外技術開發、專案實作支援與教育訓練服務。",
+        "【產學共創：10 項計畫，總經費達 1,421 萬元】",
+        "中心以「產學共創與技術轉化中繼站」為定位，專注 TRL 3 至 7 階段。115 學年度共推動 10 項產學合作與政府委託計畫，合作對象包括崇越科技、康士藤管理顧問、綠創永續、博來科技、佳醫，以及教育部、工研院與資策會。",
+        "計畫主題涵蓋企業 AI 數位轉型、人力資源顧問陪練與輔助評量、循環材料與 ESG 永續治理、智慧營運、智慧製造、多模態技術驗證、開放網路，以及跨域共創課程。各計畫名稱、執行期間與經費，請見本網站「產學合作計畫」頁面。",
+        "【X+AI 人才培育與負責任 AI，展望 2027】",
+        "在人才培育方面，學校以「AI 是所有專業的第二專長」為核心，設計 A1「AI 素養」、A2「AI 應用」、A3「AI 專精」三階路徑，協助學生從大一素養普及、大二接軌本科、大三跨院微學程與專題競賽，走到大四畢業專題或企業專案的「真題真做」，培養「拆解問題、精準表達需求、判斷 AI 對不對」三大核心能力。",
+        "面對 AI 時代的倫理與合規挑戰，學校強調「人 → AI → 人」原則，由人定義任務、審查產出並負責結果。展望 2027 年，中心將持續深化「可信賴生成式人工智慧」與「法律科技與 AI 治理」研究，並規劃啟動負責任 AI 與資料治理規範訂定，攜手產官學界打造兼具人文溫度與科技深度的 AI 戰略基地。"
+      ],
+      "category": "announcement",
+      "category_label": "中心公告",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "external_url": "https://ai4x.ntpu.edu.tw/zh/projects.html",
+      "source_name": "產學合作計畫：10 項計畫的名稱、期間與經費",
+      "image": {
+        "src": "assets/images/news/2026-10-group.jpg",
+        "thumb": "assets/images/news/2026-10-group-sm.jpg",
+        "alt": "校長、中心主任、一級主管、師長與學生於研究基地手持中心標誌與名牌合影",
+        "caption": "林道通校長、戴敏育主任與一級主管、學生團隊於 2026 年 10 月 1 日揭牌後合影。"
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-10-president-vision.jpg",
+          "alt": "林道通校長手持麥克風致詞，後方螢幕顯示「國立臺北大學AI上線 生生有AI 人人用AI」",
+          "caption": "林道通校長於 2026 年 10 月 1 日發表「國立臺北大學 AI 上線：生生有 AI，人人用 AI」願景。",
+          "after": 1
+        },
+        {
+          "src": "assets/images/news/2026-10-unveiling.jpg",
+          "alt": "校長、中心主任與一級主管手拉紅色彩帶，為中心招牌揭幕",
+          "caption": "校級「跨域人工智慧前瞻研究中心」揭牌儀式，多位一級主管共同見證。",
+          "after": 1
+        },
+        {
+          "src": "assets/images/news/2026-10-director.jpg",
+          "alt": "戴敏育主任站在貼有 AI4X 標誌的研究基地玻璃門前",
+          "caption": "跨域人工智慧前瞻研究中心戴敏育主任。",
+          "after": 2
+        },
+        {
+          "src": "assets/images/news/2026-11-vine-group.jpg",
+          "alt": "康士藤管理顧問與臺北大學團隊十人於研究基地合影",
+          "caption": "2026 年 11 月 25 日康士藤管理顧問公司產學合作交流，團隊於商學院研究基地合影。",
+          "after": 3
+        },
+        {
+          "src": "assets/images/news/2026-11-topco-course.jpg",
+          "alt": "戴敏育主任在崇越科技演講廳指向螢幕上的 NTPU AI Learn 課程影片",
+          "caption": "2026 年 11 月 26 日崇越科技課程現場，展示 NTPU AI Learn 教材。",
+          "after": 3
+        }
+      ],
+      "tags": [
+        "年度回顧",
+        "資訊平權",
+        "產學合作",
+        "人才培育",
+        "負責任 AI"
+      ],
+      "featured": true,
+      "priority": 100
+    },
+    {
+      "id": "2026-11-topco-ai-training",
+      "slug": "topco-ai-training",
+      "news_type": "report",
+      "title": "AI4X 走進崇越科技：以 NTPU AI Learn 教材推動企業 AI 數位轉型",
+      "summary": "「AI 數位轉型教育訓練與產業應用轉導」計畫課程於 2026 年 11 月 26 日在崇越科技進行，中心主任戴敏育教授現場展示 NTPU AI Learn 教材，學員帶著筆電參與課程。",
+      "content": [
+        "國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）與崇越科技股份有限公司合作的「AI 數位轉型教育訓練與產業應用轉導」計畫，於 2026 年 11 月 26 日在崇越科技演講廳進行課程，由中心主任戴敏育教授擔任計畫主持人。",
+        "【把校園自研教材帶進企業現場】",
+        "課程中，戴敏育主任展示 NTPU AI Learn（learn.ntpu.ai）的 AI 工作力教材與課程影片。NTPU AI Learn 是臺北大學的 AI 工作力培育與實作平台，秉持「從學會 AI 到真正用好 AI」的理念，協助學習者在真實情境中學習、實作、驗證與應用。",
+        "【從教育訓練走向產業應用】",
+        "這項計畫執行期間為 2026 年 10 月至 2027 年 9 月，計畫經費為新台幣 500 萬元，是 115 學年度中心推動的 10 項產學合作與政府委託計畫之一，也是中心實踐「產學共創」的重要案例。"
+      ],
+      "category": "collaboration",
+      "category_label": "產學合作",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "event_date": "2026-11-26",
+      "location": "崇越科技",
+      "organizers": [
+        "崇越科技股份有限公司",
+        "國立臺北大學跨域人工智慧前瞻研究中心（AI4X）"
+      ],
+      "external_url": "https://learn.ntpu.ai/",
+      "source_name": "NTPU AI Learn 學習平台",
+      "image": {
+        "src": "assets/images/news/2026-11-topco-course.jpg",
+        "thumb": "assets/images/news/2026-11-topco-course-sm.jpg",
+        "alt": "戴敏育主任在崇越科技演講廳指向螢幕上的 NTPU AI Learn 課程影片",
+        "caption": "戴敏育主任於崇越科技課程現場展示 NTPU AI Learn 教材。"
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-11-topco-classroom.jpg",
+          "alt": "崇越科技演講廳課程現場，學員使用筆電，前方講台有講者",
+          "caption": "學員帶著筆電參與課程。",
+          "after": 2
+        }
+      ],
+      "tags": [
+        "產學合作",
+        "崇越科技",
+        "企業 AI 培訓",
+        "NTPU AI Learn"
+      ],
+      "featured": false,
+      "priority": 88
+    },
+    {
+      "id": "2026-11-vine-collaboration",
+      "slug": "vine-collaboration",
+      "news_type": "report",
+      "title": "康士藤管理顧問到訪 AI4X　交流 AI 人力資源產學合作",
+      "summary": "康士藤管理顧問公司於 2026 年 11 月 25 日到訪臺北大學商學院研究基地，與 AI4X 團隊進行產學合作交流。雙方合作計畫聚焦 AI 人力資源顧問陪練與輔助評量。",
+      "content": [
+        "康士藤管理顧問有限公司與國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）於 2026 年 11 月 25 日在商學院研究基地進行產學合作交流，雙方團隊並合影留念。",
+        "【以 AI 協助人力資源顧問專業】",
+        "雙方合作的「AI 人力資源顧問陪練與輔助評量系統研究計畫」由中心主任戴敏育教授主持，執行期間為 2026 年 9 月至 2028 年 2 月，計畫經費為新台幣 300 萬元。計畫結合管理顧問的實務經驗與中心的 AI 研究能量，發展顧問陪練與輔助評量系統。"
+      ],
+      "category": "collaboration",
+      "category_label": "產學合作",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "event_date": "2026-11-25",
+      "location": "國立臺北大學商學院 4 樓研究基地",
+      "organizers": [
+        "國立臺北大學跨域人工智慧前瞻研究中心（AI4X）",
+        "康士藤管理顧問有限公司"
+      ],
+      "external_url": "https://ai4x.ntpu.edu.tw/zh/projects.html",
+      "source_name": "產學合作計畫",
+      "image": {
+        "src": "assets/images/news/2026-11-vine-group.jpg",
+        "thumb": "assets/images/news/2026-11-vine-group-sm.jpg",
+        "alt": "康士藤管理顧問與臺北大學團隊十人於研究基地合影",
+        "caption": "雙方團隊於臺北大學商學院研究基地合影。"
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-11-vine-gift.jpg",
+          "alt": "六位與會者於研究基地合影，中間兩位共同手持禮盒提袋",
+          "caption": "致贈紀念品。",
+          "after": 1
+        }
+      ],
+      "tags": [
+        "產學合作",
+        "康士藤",
+        "人力資源",
+        "智慧評量"
+      ],
+      "featured": false,
+      "priority": 87
+    },
+    {
       "id": "2026-11-taai-2026-achievements",
       "slug": "taai-2026-achievements",
       "category": "announcement",
@@ -77,17 +264,28 @@
         "中心公告"
       ],
       "external_url": "https://taai2026.github.io/zh/certificates/index.html",
-      "source_name": "TAAI 2026 論文獎項與電子證書"
+      "source_name": "TAAI 2026 論文獎項與電子證書",
+      "news_type": "press_release"
     },
     {
       "id": "2026-10-ai-platform-launch",
       "slug": "ai-platform-launch",
-      "title": "NTPU AI 平台發布會暨跨域人工智慧前瞻研究中心揭牌儀式",
-      "summary": "國立臺北大學「NTPU AI 平台」正式發布，同時舉行跨域人工智慧前瞻研究中心（AI4X）揭牌儀式，宣告全校邁入「生生有AI、人人用AI」的新階段。",
+      "news_type": "press_release",
+      "title": "實踐校園資訊平權！國立臺北大學「NTPU AI 平台」暨「跨域人工智慧前瞻研究中心」盛大揭牌",
+      "summary": "國立臺北大學於 2026 年 10 月 1 日發布全校性生成式 AI 服務「NTPU AI 平台」，並為校級跨域人工智慧前瞻研究中心（AI4X）揭牌，以「生生有 AI，人人用 AI」實踐校園資訊平權。",
       "content": [
-        "國立臺北大學於 2026 年 10 月 1 日（四）中午舉辦「NTPU AI 平台發布會暨跨域人工智慧前瞻研究中心揭牌儀式」，宣告全校 AI 應用平台正式上線，並完成跨域人工智慧前瞻研究中心（AI4X）揭牌。",
-        "活動以「國立臺北大學 AI 上線，生生有AI、人人用AI」為主題，展示全校推動人工智慧教學與研究的具體成果，邀集校內各學院師長與行政同仁共同見證。",
-        "活動時程：中午 12:30 簽到、12:40 AI 平台發布會、下午 13:15 揭牌儀式、13:30 散會。"
+        "因應全球人工智慧（AI）浪潮對產業轉型與社會治理帶來的深遠影響，國立臺北大學於 2026 年 10 月 1 日在商學院 4 樓研究基地舉行「NTPU AI 平台發布會暨跨域人工智慧前瞻研究中心揭牌儀式」。",
+        "活動由中心主任戴敏育教授主持，校長林道通率領行政副校長張玉山、學術副校長陳宥杉、財務暨永續發展副校長朱炫璉、研發長陳裕賢、資訊中心主任汪志堅等多位校內一級主管，與學院院長、系主任、師長及同學共同出席，見證臺北大學邁向 AI 前瞻研究與資訊平權的里程碑。",
+        "【「生生有 AI，人人用 AI」實踐校園資訊平權】",
+        "生成式 AI 已成為大學生學習與研究的重要工具，但商用 AI 工具每個月數百甚至上千元的訂閱費用，對經濟不利學生造成沉重負擔，恐在校園內形成「AI 數位階級落差」。",
+        "校長林道通致詞時指出，學校開辦許多 AI 課程，但關鍵在於「學生有沒有 Token 可以用」。許多學生仍需自費使用商用工具，因此臺北大學選擇「先做」，「NTPU AI 平台」就是重要的起始點。學校重視人文社會科學與法律的底蘊，運用科技賦能結合，雖然資源沒有那麼豐富，結合起來就是一個很強的隊伍。",
+        "資訊中心主任汪志堅表示：「生生有 AI，人人用 AI，才能達到真正的資訊平權。」學校以開放權重模型（Open-Weight Models）為技術基石，由校方全額提供運算支援，讓全校師生免費、無差別地取用高品質 AI 服務，將 AI 轉化為如同圖書館藏書與校園網路一般的基礎教學資源。",
+        "【自研「NTPU AI 平台」，兼顧數據安全與實務深度】",
+        "本次發布的全校性生成式 AI 服務 ai.ntpu.edu.tw，由戴敏育主任攜手校內跨領域學生技術團隊「NTPU AI Aquila Project」自主研發。平台採用校園地端與可信賴運算架構，降低商用雲端平台常見的學術研究隱私與資料外洩疑慮。校園智慧問答助理「NTPU AI Assistant」也同步投入服務，應用於行政支援與教學互動。",
+        "林道通校長高度肯定學生團隊的技術實作能力，強調學生深入底層理論與實作，而非僅是下載開源軟體安裝，具備了不會被 AI 取代的核心競爭力。",
+        "【成立跨域人工智慧前瞻研究中心，打造國家級 AI 戰略基地】",
+        "除了平台發布，臺北大學亦正式宣布成立校級「跨域人工智慧前瞻研究中心」（Advanced Research Center for Cross-Disciplinary AI, AI4X）。戴敏育主任表示，臺北大學擁有深厚的人文、社科、法政與商管優勢，中心將以「AI4X」為核心理念，突破將 AI 僅視為工具的限制，推動「技術與領域」的雙向深度融合。",
+        "林道通校長強調，研究中心打破以往各學術領域單打獨鬥的模式，集結全校優秀師生組成跨領域團隊，發揮「一加一大於二」的效果。展望未來，臺北大學將持續以人文社會與法律底蘊結合科技賦能，為臺灣在全球 AI 創新循環中奠定具深度與價值的戰略地位。"
       ],
       "category": "announcement",
       "category_label": "中心公告",
@@ -98,14 +296,50 @@
       "organizers": [
         "國立臺北大學跨域人工智慧前瞻研究中心（AI4X）"
       ],
+      "external_url": "https://ai.ntpu.edu.tw/",
+      "source_name": "NTPU AI 平台",
       "image": {
-        "src": "assets/images/news/2026-10-ai-platform-launch-poster.jpg",
-        "alt": "NTPU AI 平台發布會暨研究中心揭牌儀式海報：115 年 10 月 1 日（四）中午 12:30 至下午 1:30，國立臺北大學商學院 4 樓研究基地 C1 會議室"
+        "src": "assets/images/news/2026-10-unveiling.jpg",
+        "thumb": "assets/images/news/2026-10-unveiling-sm.jpg",
+        "alt": "校長、中心主任與一級主管手拉紅色彩帶，為中心招牌揭幕",
+        "caption": "林道通校長、戴敏育主任與多位一級主管共同為中心揭牌。"
       },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-10-president-vision.jpg",
+          "alt": "林道通校長手持麥克風致詞，後方螢幕顯示「國立臺北大學AI上線 生生有AI 人人用AI」",
+          "caption": "林道通校長說明「生生有 AI，人人用 AI」的願景。",
+          "after": 1
+        },
+        {
+          "src": "assets/images/news/2026-10-president-remarks.jpg",
+          "alt": "林道通校長手持麥克風致詞，後方為活動立牌",
+          "caption": "林道通校長於發布會致詞。",
+          "after": 2
+        },
+        {
+          "src": "assets/images/news/2026-10-center-sign.jpg",
+          "alt": "與會人員在新揭幕的中心招牌前手持中心名牌與標誌合影",
+          "caption": "揭牌後，師長與團隊於中心招牌前合影。",
+          "after": 3
+        },
+        {
+          "src": "assets/images/news/2026-10-group.jpg",
+          "alt": "校長、中心主任、一級主管、師長與學生於研究基地手持中心標誌與名牌合影",
+          "caption": "校長、一級主管、師長與學生團隊大合照。",
+          "after": 3
+        },
+        {
+          "src": "assets/images/news/2026-10-ai-platform-launch-poster.jpg",
+          "alt": "NTPU AI 平台發布會暨研究中心揭牌儀式海報：115 年 10 月 1 日（四）中午 12:30 至下午 1:30，國立臺北大學商學院 4 樓研究基地 C1 會議室",
+          "caption": "活動海報。"
+        }
+      ],
       "tags": [
         "AI 平台",
         "揭牌儀式",
-        "中心公告"
+        "資訊平權",
+        "開放權重模型"
       ],
       "featured": true,
       "priority": 100
@@ -136,7 +370,8 @@
       "external_url": "https://www.cna.com.tw/news/newsworld/20261001n002.aspx",
       "source_name": "中央社《全球中央》：臺北大學推校級AI平台　全校師生免費使用實踐資訊平權",
       "featured": true,
-      "priority": 90
+      "priority": 90,
+      "news_type": "coverage"
     },
     {
       "id": "2026-napai-agentic-ai-campus-competition",

@@ -12,8 +12,8 @@
 
    Each page carries its own <title>, description, canonical URL, hreflang
    pair, Open Graph / Twitter tags and NewsArticle structured data, with the
-   full article already in the HTML. news-detail.js still runs on top of it to
-   refresh the date-based status badge.
+   full article already in the HTML: section headings, photos, key figures and
+   videos included. news-detail.js only adds the date-based status badge.
 
    It also regenerates, from the same data:
    - /sitemap.xml and /llms.txt (pages, news, faculty directory, projects);
@@ -125,6 +125,21 @@ const SCRIPT_VERSION = createHash('sha256')
   .update(readFileSync(join(ROOT, 'assets/js/news-detail.js')))
   .update(readFileSync(join(ROOT, 'assets/js/news-core.js')))
   .digest('hex').slice(0, 10);
+const LIST_VERSION = createHash('sha256')
+  .update(readFileSync(join(ROOT, 'assets/js/news-list.js')))
+  .update(readFileSync(join(ROOT, 'assets/js/news-core.js')))
+  .digest('hex').slice(0, 10);
+const VIDEO_VERSION = createHash('sha256')
+  .update(readFileSync(join(ROOT, 'assets/js/news-video.js'))).digest('hex').slice(0, 10);
+const CSS_VERSION = createHash('sha256')
+  .update(readFileSync(join(ROOT, 'assets/css/news-hub.css'))).digest('hex').slice(0, 10);
+
+/** Versioned asset URLs, so a cached older script or stylesheet never meets newer HTML. */
+const versionAssets = html => html
+  .replace(/(assets\/js\/news-detail\.js)(\?v=[^"]*)?"/g, `$1?v=${SCRIPT_VERSION}"`)
+  .replace(/(assets\/js\/news-list\.js)(\?v=[^"]*)?"/g, `$1?v=${LIST_VERSION}"`)
+  .replace(/(assets\/js\/news-video\.js)(\?v=[^"]*)?"/g, `$1?v=${VIDEO_VERSION}"`)
+  .replace(/(assets\/css\/news-hub\.css)(\?v=[^"]*)?"/g, `$1?v=${CSS_VERSION}"`);
 
 /* -------------------------------------------------------------------------
    Helpers
@@ -196,7 +211,7 @@ function headBlock(lang, item, otherItem) {
     inLanguage: L.hreflang,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    image: [image],
+    image: [...new Set([image, ...(item.photos || []).map(p => `${SITE}/${p.src}`)])],
     author: { '@id': ORG['@id'] },
     publisher: ORG,
     articleSection: L.categories[item.category] || item.category_label || item.category,
@@ -238,24 +253,158 @@ function headBlock(lang, item, otherItem) {
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     `<script type="application/ld+json">\n${jsonLd(article)}\n  </script>`,
-    `<script type="application/ld+json">\n${jsonLd(breadcrumb)}\n  </script>`
+    `<script type="application/ld+json">\n${jsonLd(breadcrumb)}\n  </script>`,
+    ...(item.videos || []).map(v => `<script type="application/ld+json">\n${jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: v.title,
+      description: item.summary,
+      thumbnailUrl: [v.poster ? `${SITE}/${v.poster}` : image],
+      uploadDate: v.published,
+      duration: `PT${Number(v.duration.split(':')[0])}M${Number(v.duration.split(':')[1])}S`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube_id}`,
+      inLanguage: v.lang === 'zh' ? 'zh-Hant-TW' : 'en',
+      publisher: ORG
+    })}\n  </script>`)
   ].filter(Boolean);
   return lines.join('\n  ');
 }
 
-/** Same markup news-detail.js builds, minus the date-based status badge. */
+/* -------------------------------------------------------------------------
+   Newsroom pieces shared by the article pages and news.html
+   ------------------------------------------------------------------------- */
+
+const NEWSROOM = {
+  zh: {
+    types: { press_release: '新聞稿', report: '活動報導', coverage: '媒體報導' },
+    jumpLabel: '新聞中心段落', top: '焦點新聞', latest: '全部新聞', press: '新聞稿', video: '影音新聞', coverage: '媒體報導', media: '媒體資源',
+    read: '閱讀全文', original: '閱讀原文', gallery: '照片集', videos: '影音版本', figures: '重點數字',
+    videoLang: { zh: '中文', en: '英文' }, videoFormat: { landscape: '橫式', short: '直式 Shorts' },
+    play: (t, d) => `播放影片：${t}（${d}，YouTube）`, videoNote: '點選後由 YouTube 播放。',
+    story: '相關新聞', other: 'English', otherLang: 'en',
+    contactHead: '新聞聯絡', contact: `國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）`, email: 'Email：', phone: '電話：02-8674-1111 分機 66977', sep: '｜',
+    aboutHead: '關於 NTPU AI4X', factsHead: '中心基本資料',
+    about: (t, c) => `國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）於 2026 年 8 月 1 日正式營運，為校級研究中心。中心串聯全校${c}大學院及全校性單位共 ${t} 位 AI 相關教師，設置產業技術組、跨域應用組及教育創新組，推動人工智慧前瞻研究、跨院整合、產學合作、技術轉化與教育創新。`,
+    facts: ({ teachers, projects, total }) => [
+      ['中文名稱', '國立臺北大學跨域人工智慧前瞻研究中心'], ['英文名稱', 'Advanced Research Center for Cross-Disciplinary AI'], ['簡稱', 'NTPU AI4X'],
+      ['正式營運', '2026 年 8 月 1 日'], ['揭牌', '2026 年 10 月 1 日'], ['中心主任', '戴敏育教授'],
+      ['AI 教師', `${teachers} 位`], ['115 學年度計畫', `${projects} 項，總經費 ${total}`]]
+  },
+  en: {
+    types: { press_release: 'Press release', report: 'Event report', coverage: 'Media coverage' },
+    jumpLabel: 'Newsroom sections', top: 'Top stories', latest: 'All news', press: 'Press releases', video: 'Video news', coverage: 'Media coverage', media: 'Media resources',
+    read: 'Read the story', original: 'Read the original', gallery: 'Photo gallery', videos: 'Watch the video', figures: 'Key figures',
+    videoLang: { zh: 'Chinese', en: 'English' }, videoFormat: { landscape: 'landscape', short: 'vertical Short' },
+    play: (t, d) => `Play video: ${t} (${d}, YouTube)`, videoNote: 'Videos play from YouTube once you select them.',
+    story: 'Related story', other: '中文', otherLang: 'zh-Hant',
+    contactHead: 'Press contact', contact: 'NTPU AI4X, Advanced Research Center for Cross-Disciplinary AI, National Taipei University', email: 'Email: ', phone: 'Phone: +886-2-8674-1111 ext. 66977', sep: ' | ',
+    aboutHead: 'About NTPU AI4X', factsHead: 'Center fact sheet',
+    about: (t, c) => `The Advanced Research Center for Cross-Disciplinary AI (NTPU AI4X) is a university-level research center at National Taipei University that began operations on August 1, 2026. It connects ${t} AI-related faculty members from ${c} colleges and university-wide units. Its three divisions, Industry Technology, Cross-domain Applications and Educational Innovation, advance AI research, cross-college integration, industry collaboration, technology transfer and educational innovation.`,
+    facts: ({ teachers, projects, total }) => [
+      ['Name', 'Advanced Research Center for Cross-Disciplinary AI'], ['Chinese name', '國立臺北大學跨域人工智慧前瞻研究中心'], ['Short name', 'NTPU AI4X'],
+      ['In operation since', 'August 1, 2026'], ['Inaugurated', 'October 1, 2026'], ['Director', 'Prof. Min-Yuh Day'],
+      ['AI faculty', `${teachers}`], ['Projects, academic year 2026', `${projects}, total funding ${total}`]]
+  }
+};
+const PRESS_EMAIL = 'ai4x@gm.ntpu.edu.tw';
+const HEADING_RE = /^(?:【([^】]+)】|\[([^\]]+)\])$/;
+
+const label = (lang, item) => NEWSROOM[lang].types[item.news_type] || LANGS[lang].categories[item.category] || item.category_label || '';
+
+/** Pixel size of a local JPEG or PNG, for width/height attributes (no layout jump). */
+const sizeCache = new Map();
+function imageSize(src) {
+  if (sizeCache.has(src)) return sizeCache.get(src);
+  const buf = readFileSync(join(ROOT, src));
+  let size = null;
+  if (buf[0] === 0x89) size = { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  else for (let i = 2; buf[0] === 0xff && i < buf.length;) {
+    const marker = buf[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      size = { w: buf.readUInt16BE(i + 7), h: buf.readUInt16BE(i + 5) };
+      break;
+    }
+    i += 2 + buf.readUInt16BE(i + 2);
+  }
+  sizeCache.set(src, size);
+  return size;
+}
+
+function imgTag(base, src, alt, { thumb, sizes, eager } = {}) {
+  const size = imageSize(src);
+  const set = thumb && size
+    ? ` srcset="${esc(base + thumb)} ${imageSize(thumb).w}w, ${esc(base + src)} ${size.w}w" sizes="${sizes || '100vw'}"` : '';
+  return `<img src="${esc(base + src)}"${set} alt="${esc(alt)}"${size ? ` width="${size.w}" height="${size.h}"` : ''}` +
+    `${eager ? '' : ' loading="lazy"'} decoding="async" />`;
+}
+
+const figureHtml = (base, p, cls) => {
+  const size = imageSize(p.src);
+  return `<figure class="${cls}${size && size.h > size.w ? ' is-portrait' : ''}">${imgTag(base, p.src, p.alt)}` +
+    `${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`;
+};
+
+/** Click-to-play card: nothing is requested from YouTube until it is selected (news-video.js). */
+function videoCard(lang, base, item, v, storyHref) {
+  const N = NEWSROOM[lang];
+  const cover = v.poster || item.image?.src;
+  const short = v.format === 'short';
+  const href = short ? `https://www.youtube.com/shorts/${v.youtube_id}` : `https://www.youtube.com/watch?v=${v.youtube_id}`;
+  return `<figure class="news-video${short ? ' is-short' : ''}"><a class="news-video__player" href="${href}" target="_blank" rel="noopener noreferrer"` +
+    ` data-youtube="${esc(v.youtube_id)}" data-title="${esc(v.title)}" aria-label="${esc(N.play(v.title, v.duration))}">` +
+    `${cover ? imgTag(base, cover, '') : ''}<span class="news-video__play" aria-hidden="true"></span><span class="news-video__time" aria-hidden="true">${esc(v.duration)}</span></a>` +
+    `<figcaption><strong>${esc(v.title)}</strong><span>${N.videoLang[v.lang]}${N.sep}${N.videoFormat[v.format]}</span>` +
+    `${storyHref ? `<a class="card-link" href="${storyHref}">${N.story} <span class="arrow" aria-hidden="true">→</span></a>` : ''}</figcaption></figure>`;
+}
+
+const pressContact = lang => {
+  const N = NEWSROOM[lang];
+  return `${esc(N.contact)}<br />${N.email}<a href="mailto:${PRESS_EMAIL}">${PRESS_EMAIL}</a>${N.sep}${esc(N.phone)}`;
+};
+
+/** Text sections with their photos; `【…】` / `[…]` paragraphs become headings. */
+function bodyHtml(item, assetBase) {
+  const out = [];
+  let section = 0;
+  const photosOf = n => {
+    const list = (item.photos || []).filter(p => p.after === n);
+    if (list.length) out.push(`    <div class="news-photos${list.length > 1 ? ' is-multi' : ''}">${list.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div>`);
+  };
+  for (const text of (item.content || []).filter(Boolean)) {
+    const heading = text.match(HEADING_RE);
+    if (heading) {
+      if (section) photosOf(section);
+      section += 1;
+      out.push(`    <h2 class="news-detail__heading">${esc(heading[1] || heading[2])}</h2>`);
+    } else out.push(`    <p>${esc(text)}</p>`);
+  }
+  if (section) photosOf(section);
+  return out;
+}
+
+/** The article itself; news-detail.js adds only the date-based status badge. */
 function articleHtml(lang, item, assetBase) {
   const L = LANGS[lang];
   const out = [];
-  const category = L.categories[item.category] || item.category_label || '';
+  const N = NEWSROOM[lang];
+  const category = label(lang, item);
   out.push('<article class="news-detail">');
   out.push(`  <div class="news-detail__meta"><span class="status-tag st-soon">${esc(category)}</span>` +
     `<span class="news-badge news-badge--${esc(item.source_type)}">${esc(L.sources[item.source_type] || '')}</span></div>`);
   out.push(`  <h1 class="news-detail__title">${esc(item.title)}</h1>`);
   if (item.image?.src && item.image?.alt) {
-    out.push(`  <figure class="news-detail__image"><img src="${esc(assetBase + item.image.src.replace(/^\/+/, ''))}" alt="${esc(item.image.alt)}" loading="lazy" /></figure>`);
+    out.push(`  <figure class="news-detail__image">${imgTag(assetBase, item.image.src, item.image.alt, { thumb: item.image.thumb, sizes: '(min-width: 900px) 820px, 100vw', eager: true })}` +
+      `${item.image.caption ? `<figcaption>${esc(item.image.caption)}</figcaption>` : ''}</figure>`);
   }
   out.push(`  <p class="news-detail__summary">${esc(item.summary)}</p>`);
+  if (item.stats?.length) {
+    out.push(`  <dl class="news-stats" aria-label="${N.figures}">` +
+      item.stats.map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('') + '</dl>');
+  }
+  if (item.videos?.length) {
+    out.push(`  <section class="news-detail__videos"><h2 class="news-detail__subhead">${N.videos}</h2><div class="news-videos">` +
+      item.videos.map(v => videoCard(lang, assetBase, item, v)).join('') + `</div><p class="news-videos__note">${N.videoNote}</p></section>`);
+  }
 
   const facts = [
     ['publish_date', item.publish_date, true],
@@ -274,11 +423,12 @@ function articleHtml(lang, item, assetBase) {
     out.push('  </dl>');
   }
 
-  const paragraphs = (item.content || []).filter(Boolean);
-  if (paragraphs.length) {
-    out.push('  <div class="news-detail__content">');
-    paragraphs.forEach(text => out.push(`    <p>${esc(text)}</p>`));
-    out.push('  </div>');
+  const body = bodyHtml(item, assetBase);
+  if (body.length) out.push('  <div class="news-detail__content">', ...body, '  </div>');
+  const gallery = (item.photos || []).filter(p => !p.after);
+  if (gallery.length) {
+    out.push(`  <section class="news-detail__gallery"><h2 class="news-detail__subhead">${N.gallery}</h2>` +
+      `<div class="news-photos${gallery.length > 1 ? ' is-multi' : ''}">${gallery.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div></section>`);
   }
 
   const tags = (item.tags || []).filter(Boolean);
@@ -297,6 +447,9 @@ function articleHtml(lang, item, assetBase) {
   if (external) {
     out.push(`  <aside class="news-disclaimer" aria-label="${esc(L.disclaimerTitle)}"><h2 class="news-disclaimer__title">${esc(L.disclaimerTitle)}</h2>` +
       `<p class="news-disclaimer__body">${esc(L.disclaimerBody)}</p></aside>`);
+  }
+  if (item.news_type === 'press_release') {
+    out.push(`  <section class="news-detail__source"><h2 class="news-detail__subhead">${N.contactHead}</h2><p>${pressContact(lang)}</p></section>`);
   }
   out.push(`  <p class="news-detail__back"><a href="../news.html">${esc(L.back)}</a></p>`);
   out.push('</article>');
@@ -346,9 +499,7 @@ function buildNewsPage(lang, item, otherItem) {
   );
   if (!html.includes(`data-news-id="${item.id}"`)) throw new Error(`${L.template}: detail container not found`);
 
-  // Versioned script URL: a browser holding an older cached news-detail.js
-  // (which ignores data-news-id) would otherwise replace the article.
-  html = html.replace(/(src="[^"]*assets\/js\/news-detail\.js)"/, `$1?v=${SCRIPT_VERSION}"`);
+  html = versionAssets(html);
 
   const note = `<!-- Generated by scripts/build-news-pages.mjs from ${L.data}. Do not edit by hand. -->`;
   return html.replace(/^(<!DOCTYPE html>\n)/i, `$1${note}\n`);
@@ -409,7 +560,81 @@ function prerenderNewsList(lang, items) {
     out = html.replace(/(<div class="news-hub__results" data-news-results>\s*)<p class="news-message">[^<]*<\/p>/, `$1${list}`);
   }
   if (!out.includes(start)) throw new Error(`${path}: news results container not found`);
-  return [path, out];
+  return [path, versionAssets(newsroomSections(lang, items, out, path))];
+}
+
+/** Top stories, press releases, video, media coverage and the fact sheet on news.html.
+    A section with nothing in it is left out, together with its jump link. */
+function newsroomSections(lang, items, html, path) {
+  const N = NEWSROOM[lang];
+  const base = lang === 'zh' ? '../' : '';
+  const byDate = [...items].sort((a, b) => String(b.publish_date).localeCompare(String(a.publish_date)) || b.priority - a.priority);
+  const href = i => `news/${i.id}.html`;
+  const time = d => `<time datetime="${esc(d)}">${esc(d)}</time>`;
+  const arrow = '<span class="arrow" aria-hidden="true">→</span>';
+  const meta = i => `<p class="news-story__meta"><span class="status-tag st-soon">${esc(label(lang, i))}</span>${time(i.event_date || i.publish_date)}</p>`;
+
+  const stories = byDate.filter(i => i.news_type && i.source_type === 'internal' && i.image).slice(0, 4);
+  const press = byDate.filter(i => i.news_type === 'press_release');
+  const coverage = byDate.filter(i => i.news_type === 'coverage');
+  const videos = byDate.flatMap(i => (i.videos || []).map(v => ({ i, v })));
+
+  const jump = [[stories.length, 'top'], [true, 'latest'], [press.length, 'press'], [videos.length, 'video'], [coverage.length, 'coverage'], [true, 'media']]
+    .filter(([on]) => on).map(([, id]) => `<a href="#${id}">${N[id]}</a>`).join('');
+  const top = [`  <nav class="news-jump" aria-label="${N.jumpLabel}"><div class="wrap">${jump}</div></nav>`];
+  if (stories.length) {
+    const [lead, ...side] = stories;
+    top.push(
+      '  <section id="top" class="news-top">', '    <div class="wrap">',
+      `      <h2 class="news-top__title">${N.top}</h2>`,
+      `      <div class="news-top__grid${side.length ? '' : ' is-single'}">`,
+      '        <article class="news-story news-story--lead">',
+      `          <a class="news-story__image" href="${href(lead)}" tabindex="-1" aria-hidden="true">${imgTag(base, lead.image.src, '', { thumb: lead.image.thumb, sizes: '(min-width: 900px) 780px, 100vw', eager: true })}</a>`,
+      `          <div class="news-story__body">${meta(lead)}<h3><a href="${href(lead)}">${esc(lead.title)}</a></h3><p>${esc(lead.summary)}</p>` +
+        `<a class="card-link" href="${href(lead)}" aria-label="${esc(`${N.read}${lang === 'zh' ? '：' : ': '}${lead.title}`)}">${N.read} ${arrow}</a></div>`,
+      '        </article>');
+    if (side.length) {
+      top.push('        <div class="news-top__side">', ...side.map(i =>
+        `          <article class="news-story"><a class="news-story__image" href="${href(i)}" tabindex="-1" aria-hidden="true">${imgTag(base, i.image.thumb || i.image.src, '')}</a>` +
+        `<div class="news-story__body">${meta(i)}<h3><a href="${href(i)}">${esc(i.title)}</a></h3></div></article>`), '        </div>');
+    }
+    top.push('      </div>', '    </div>', '  </section>');
+  }
+  html = fillMarkers(path, html, 'newsroom-top', top.join('\n'), /$^/, '  ');
+
+  const head = (id) => `      <h2 class="news-section__title">${N[id]}</h2>`;
+  const rows = [];
+  if (press.length) {
+    const otherDir = lang === 'zh' ? '../news/' : 'zh/news/';
+    rows.push('  <section id="press" class="section-soft">', '    <div class="wrap">', head('press'), '      <ul class="news-rows">',
+      ...press.map(i => `        <li>${time(i.publish_date)}<a class="news-rows__title" href="${href(i)}">${esc(i.title)}</a>` +
+        `<a class="news-rows__lang" href="${otherDir}${i.id}.html" lang="${N.otherLang}" hreflang="${N.otherLang}">${N.other}</a></li>`),
+      '      </ul>', '    </div>', '  </section>');
+  }
+  if (videos.length) {
+    rows.push('  <section id="video">', '    <div class="wrap">', head('video'), `      <p class="news-videos__note">${N.videoNote}</p>`, '      <div class="news-videos">',
+      ...videos.map(({ i, v }) => `        ${videoCard(lang, base, i, v, href(i))}`), '      </div>', '    </div>', '  </section>');
+  }
+  if (coverage.length) {
+    rows.push('  <section id="coverage">', '    <div class="wrap">', head('coverage'), '      <ul class="news-rows">',
+      ...coverage.map(i => `        <li>${time(i.publish_date)}<a class="news-rows__title" href="${href(i)}">${esc(i.title)}</a>` +
+        `<a class="news-rows__lang" href="${esc(safeHttpUrl(i.external_url))}" target="_blank" rel="noopener noreferrer">${N.original} ↗</a></li>`),
+      '      </ul>', '    </div>', '  </section>');
+  }
+  html = fillMarkers(path, html, 'newsroom-sections', rows.join('\n'), /$^/, '  ');
+
+  const projects = JSON.parse(read(`assets/data/projects.${lang}.json`)).items;
+  const facts = {
+    teachers: FACULTY.faculty.length, projects: projects.length,
+    total: money(projects.reduce((sum, p) => sum + (p.amount_ntd || 0), 0))
+  };
+  return fillMarkers(path, html, 'newsroom-facts', [
+    '      <div class="news-kit">',
+    `        <div><h3>${N.aboutHead}</h3><p>${esc(N.about(facts.teachers, lang === 'zh' ? '七' : 'seven'))}</p>`,
+    `          <h3>${N.contactHead}</h3><p>${pressContact(lang)}</p></div>`,
+    `        <div><h3>${N.factsHead}</h3><dl class="news-kit__facts">${N.facts(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`,
+    '      </div>'
+  ].join('\n'), /$^/, '      ');
 }
 
 /* -------------------------------------------------------------------------

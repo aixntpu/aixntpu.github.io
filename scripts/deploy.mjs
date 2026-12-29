@@ -102,7 +102,9 @@ function syncClone() {
   if (!existsSync(join(CLONE, '.git'))) stop(`${CLONE} 已存在，但不是 Git 儲存庫。`);
   if (git('remote', 'get-url', 'origin') !== REMOTE) stop(`${CLONE} 連到的不是 ${REMOTE}。`);
   if (git('branch', '--show-current') !== BRANCH) stop(`${CLONE} 目前不在 ${BRANCH} 分支。`);
-  if (git('status', '--porcelain')) stop(`${CLONE} 裡有尚未提交的變更，請先處理。`);
+  // Finder leaves untracked .DS_Store files behind when the folder is opened; they are never committed.
+  const dirty = git('status', '--porcelain', '--untracked-files=all').split('\n').filter(line => line && !/^\?\? (.*\/)?\.DS_Store$/.test(line));
+  if (dirty.length) stop(`${CLONE} 裡有尚未提交的變更，請先處理。`);
   git('fetch', '-q', 'origin', BRANCH);
   if (git('rev-list', '--count', `origin/${BRANCH}..HEAD`) !== '0') {
     stop(`${CLONE} 裡有尚未推送的提交，可能是上次推送失敗。`);

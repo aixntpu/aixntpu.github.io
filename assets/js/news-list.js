@@ -6,7 +6,7 @@
    ========================================================================== */
 import {
   loadNews, getNewsStatus, displayStatus, categoryLabel, sourceLabel, isExternal,
-  detailHref, formatDate, timeEl, sortItems, el, clear, renderMessage, strings
+  detailHref, formatDate, resolveAsset, timeEl, sortItems, el, clear, renderMessage, strings
 } from './news-core.js';
 
 /* Fuse.js is pinned to an exact version — never @latest, so a CDN release can
@@ -43,6 +43,7 @@ async function init(container) {
     category: container.querySelector('[data-news-filter="category"]'),
     source: container.querySelector('[data-news-filter="source"]'),
     status: container.querySelector('[data-news-filter="status"]'),
+    type: container.querySelector('[data-news-filter="type"]'),
     clear: container.querySelector('[data-news-clear]')
   };
 
@@ -51,6 +52,7 @@ async function init(container) {
   fillOptions(dom.category, s.categories);
   fillOptions(dom.source, s.sources);
   fillOptions(dom.status, s.statuses);
+  fillOptions(dom.type, s.types);
 
   let items;
   try {
@@ -104,7 +106,7 @@ function datasetUrl(container) {
    URL state
    ------------------------------------------------------------------------- */
 
-const EMPTY_STATE = { q: '', category: '', source: '', status: '' };
+const EMPTY_STATE = { q: '', category: '', source: '', status: '', type: '' };
 
 function readState() {
   const params = new URLSearchParams(location.search);
@@ -112,7 +114,8 @@ function readState() {
     q: (params.get('q') || '').trim(),
     category: valueIn(params.get('category'), strings().categories),
     source: valueIn(params.get('source'), strings().sources),
-    status: valueIn(params.get('status'), strings().statuses)
+    status: valueIn(params.get('status'), strings().statuses),
+    type: valueIn(params.get('type'), strings().types)
   };
 }
 
@@ -132,7 +135,7 @@ function writeState(state) {
 }
 
 function isEmptyState(state) {
-  return !state.q && !state.category && !state.source && !state.status;
+  return !state.q && !state.category && !state.source && !state.status && !state.type;
 }
 
 /* -------------------------------------------------------------------------
@@ -189,7 +192,7 @@ function bindControls(dom, render) {
       render();
     });
   }
-  [['category', dom.category], ['source', dom.source], ['status', dom.status]].forEach(([key, select]) => {
+  [['category', dom.category], ['source', dom.source], ['status', dom.status], ['type', dom.type]].forEach(([key, select]) => {
     if (!select) return;
     select.addEventListener('change', () => { writeState({ [key]: select.value }); render(); });
   });
@@ -214,6 +217,7 @@ function syncControls(dom, state) {
   if (dom.category) dom.category.value = state.category;
   if (dom.source) dom.source.value = state.source;
   if (dom.status) dom.status.value = state.status;
+  if (dom.type) dom.type.value = state.type;
   if (dom.clear) dom.clear.hidden = isEmptyState(state);
 }
 
@@ -248,6 +252,7 @@ function applyFilters(items, state, search) {
   return base.filter(item => {
     if (state.category && item.category !== state.category) return false;
     if (state.source && item.source_type !== state.source) return false;
+    if (state.type && item.news_type !== state.type) return false;
     if (state.status && getNewsStatus(item, now).key !== state.status) return false;
     return true;
   });
@@ -284,6 +289,21 @@ function renderResults(node, items) {
    so an item without a deadline or a location never shows an empty label. */
 function card(item) {
   const article = el('article', 'news-card');
+
+  // The title links to the same page, so the photo stays out of the tab order.
+  if (item.image?.src) {
+    article.classList.add('has-image');
+    const photo = el('a', 'news-card__image');
+    photo.href = detailHref(item);
+    photo.tabIndex = -1;
+    photo.setAttribute('aria-hidden', 'true');
+    const img = el('img');
+    img.src = resolveAsset(item.image.thumb || item.image.src);
+    img.alt = '';
+    img.loading = 'lazy';
+    photo.append(img);
+    article.append(photo);
+  }
 
   const meta = el('div', 'news-card__meta');
   meta.append(el('span', 'status-tag st-soon', categoryLabel(item)));
