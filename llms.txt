@@ -56,7 +56,7 @@ The site is bilingual: English pages are at the root, Traditional Chinese (繁�
 - [Cross-domain collaboration and research needs survey](https://ai4x.ntpu.edu.tw/news/2026-07-18-collaboration-survey.html) (2026-07-18): Faculty and research teams are invited to share collaboration interests and research needs, which will inform the first wave of matchmaking and the seed project call.
 
 ## 新聞與活動（繁體中文）
-- [從校園資訊平權到產學共創爆發！國立臺北大學 2026 年 AI 發展年度回顧：揭牌啟航、四大平台與團隊落地、10 項計畫破 1,421 萬](https://ai4x.ntpu.edu.tw/zh/news/2026-12-annual-review.html)（2026-12-29）：2026 年是臺北大學邁向 AI 前瞻研究與校園資訊平權的關鍵元年。AI4X 中心 8 月正式營運、10 月揭牌，多項校園 AI 平台陸續上線，115 學年度推動 10 項產學合作與政府委託計畫，總經費達新台幣 14,215,227 元。
+- [從校園資訊平權到產學共創！國立臺北大學 2026 年 AI 發展年度回顧：揭牌啟航、四大平台與團隊落地、10 項計畫達 1,421 萬](https://ai4x.ntpu.edu.tw/zh/news/2026-12-annual-review.html)（2026-12-29）：2026 年是臺北大學邁向 AI 前瞻研究與校園資訊平權的關鍵元年。AI4X 中心 8 月正式營運、10 月揭牌，多項校園 AI 平台陸續上線，115 學年度推動 10 項產學合作與政府委託計畫，總經費達新台幣 14,215,227 元。
 - [《遠見》雜誌採訪臺北大學：AI4X 研究基地幕後紀實](https://ai4x.ntpu.edu.tw/zh/news/2026-12-global-views-interview.html)（2026-12-29）：《遠見》雜誌於 2026 年 12 月 28 日採訪國立臺北大學，談 AI 人才培育與跨領域教學。AI4X 中心以照片記錄當天研究基地的幕後時刻。
 - [AI4X 走進崇越科技：以 NTPU AI Learn 教材推動企業 AI 數位轉型](https://ai4x.ntpu.edu.tw/zh/news/2026-11-topco-ai-training.html)（2026-11-27）：「AI 數位轉型教育訓練與產業應用轉導」計畫課程於 2026 年 11 月 26 日在崇越科技進行，中心主任戴敏育教授現場展示 NTPU AI Learn 教材，學員帶著筆電參與課程。
 - [康士藤管理顧問到訪 AI4X　交流 AI 人力資源產學合作](https://ai4x.ntpu.edu.tw/zh/news/2026-11-vine-collaboration.html)（2026-11-26）：康士藤管理顧問公司於 2026 年 11 月 25 日到訪臺北大學商學院研究基地，與 AI4X 團隊進行產學合作交流。雙方合作計畫聚焦 AI 人力資源顧問陪練與輔助評量。

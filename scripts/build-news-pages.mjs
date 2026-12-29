@@ -283,12 +283,8 @@ const NEWSROOM = {
     play: (t, d) => `播放影片：${t}（${d}，YouTube）`, videoNote: '點選後由 YouTube 播放。',
     story: '相關新聞', other: 'English', otherLang: 'en',
     contactHead: '新聞聯絡', contact: `國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）`, email: 'Email：', phone: '電話：02-8674-1111 分機 66977', sep: '｜',
-    aboutHead: '關於 NTPU AI4X', factsHead: '中心基本資料',
-    about: (t, c) => `國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）於 2026 年 8 月 1 日正式營運，為校級研究中心。中心串聯全校${c}大學院及全校性單位共 ${t} 位 AI 相關教師，設置產業技術組、跨域應用組及教育創新組，推動人工智慧前瞻研究、跨院整合、產學合作、技術轉化與教育創新。`,
-    facts: ({ teachers, projects, total }) => [
-      ['中文名稱', '國立臺北大學跨域人工智慧前瞻研究中心'], ['英文名稱', 'Advanced Research Center for Cross-Disciplinary AI'], ['簡稱', 'NTPU AI4X'],
-      ['正式營運', '2026 年 8 月 1 日'], ['揭牌', '2026 年 10 月 1 日'], ['中心主任', '戴敏育教授'],
-      ['AI 教師', `${teachers} 位`], ['115 學年度計畫', `${projects} 項，總經費 ${total}`]]
+    aboutHead: '關於 NTPU AI4X',
+    about: '國立臺北大學跨域人工智慧前瞻研究中心（NTPU AI4X）於 2026 年 8 月 1 日正式營運，為校級研究中心。中心串聯全校七大學院及全校性單位教師，設置產業技術組、跨域應用組及教育創新組，推動人工智慧前瞻研究、跨院整合、產學合作、技術轉化與教育創新。'
   },
   en: {
     types: { press_release: 'Press release', report: 'Event report', coverage: 'Media coverage' },
@@ -298,12 +294,8 @@ const NEWSROOM = {
     play: (t, d) => `Play video: ${t} (${d}, YouTube)`, videoNote: 'Videos play from YouTube once you select them.',
     story: 'Related story', other: '中文', otherLang: 'zh-Hant',
     contactHead: 'Press contact', contact: 'NTPU AI4X, Advanced Research Center for Cross-Disciplinary AI, National Taipei University', email: 'Email: ', phone: 'Phone: +886-2-8674-1111 ext. 66977', sep: ' | ',
-    aboutHead: 'About NTPU AI4X', factsHead: 'Center fact sheet',
-    about: (t, c) => `The Advanced Research Center for Cross-Disciplinary AI (NTPU AI4X) is a university-level research center at National Taipei University that began operations on August 1, 2026. It connects ${t} AI-related faculty members from ${c} colleges and university-wide units. Its three divisions, Industry Technology, Cross-domain Applications and Educational Innovation, advance AI research, cross-college integration, industry collaboration, technology transfer and educational innovation.`,
-    facts: ({ teachers, projects, total }) => [
-      ['Name', 'Advanced Research Center for Cross-Disciplinary AI'], ['Chinese name', '國立臺北大學跨域人工智慧前瞻研究中心'], ['Short name', 'NTPU AI4X'],
-      ['In operation since', 'August 1, 2026'], ['Inaugurated', 'October 1, 2026'], ['Director', 'Prof. Min-Yuh Day'],
-      ['AI faculty', `${teachers}`], ['Projects, academic year 2026', `${projects}, total funding ${total}`]]
+    aboutHead: 'About NTPU AI4X',
+    about: 'The Advanced Research Center for Cross-Disciplinary AI (NTPU AI4X) is a university-level research center at National Taipei University that began operations on August 1, 2026. It connects faculty members from seven colleges and university-wide units. Its three divisions, Industry Technology, Cross-domain Applications and Educational Innovation, advance AI research, cross-college integration, industry collaboration, technology transfer and educational innovation.'
   }
 };
 const PRESS_EMAIL = 'ai4x@gm.ntpu.edu.tw';
@@ -638,16 +630,10 @@ function newsroomSections(lang, items, html, path) {
   }
   html = fillMarkers(path, html, 'newsroom-sections', rows.join('\n'), /$^/, '  ');
 
-  const projects = JSON.parse(read(`assets/data/projects.${lang}.json`)).items;
-  const facts = {
-    teachers: FACULTY.faculty.length, projects: projects.length,
-    total: money(projects.reduce((sum, p) => sum + (p.amount_ntd || 0), 0))
-  };
   return fillMarkers(path, html, 'newsroom-facts', [
     '      <div class="news-kit">',
-    `        <div><h3>${N.aboutHead}</h3><p>${esc(N.about(facts.teachers, lang === 'zh' ? '七' : 'seven'))}</p>`,
-    `          <h3>${N.contactHead}</h3><p>${pressContact(lang)}</p></div>`,
-    `        <div><h3>${N.factsHead}</h3><dl class="news-kit__facts">${N.facts(facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`,
+    `        <div><h3>${N.aboutHead}</h3><p>${esc(N.about)}</p></div>`,
+    `        <div><h3>${N.contactHead}</h3><p>${pressContact(lang)}</p></div>`,
     '      </div>'
   ].join('\n'), /$^/, '      ');
 }
