@@ -95,6 +95,62 @@
       "priority": 100
     },
     {
+      "id": "2026-12-global-views-interview",
+      "slug": "global-views-interview",
+      "news_type": "report",
+      "title": "Behind the Scenes: Global Views Monthly Interviews NTPU",
+      "summary": "Global Views Monthly (遠見) interviewed National Taipei University on December 28, 2026, about AI talent development and cross-disciplinary teaching. AI4X shares photos from behind the scenes at its Research Base.",
+      "content": [
+        "Global Views Monthly (遠見) interviewed National Taipei University on December 28, 2026. NTPU AI4X recorded moments behind the scenes at the College of Business Research Base that day.",
+        "[Four topics prepared for the interview]",
+        "The center prepared four topics: how law and business students can grow from AI users into T-shaped professionals, how “X+AI” courses lower the technical barrier, how to build judgment about data bias, privacy and ethical risks, and how students move from defining a problem to solving it with AI in company projects and competitions.",
+        "The topics reflect the university’s view of AI as a second specialty for every profession, and its “human → AI → human” principle for responsible AI.",
+        "[Inside the Research Base]",
+        "The Research Base has a lounge and research rooms. Its wall displays the center sign and partner logos, and the screen shows the AI4X website."
+      ],
+      "category": "announcement",
+      "category_label": "Center announcement",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "event_date": "2026-12-28",
+      "location": "Research Base, 4F, College of Business, National Taipei University",
+      "external_url": "https://ai4x.ntpu.edu.tw/news/2026-12-annual-review.html",
+      "source_name": "Further reading: NTPU’s 2026 AI Year in Review",
+      "image": {
+        "src": "assets/images/news/2026-12-gvm-base.jpg",
+        "thumb": "assets/images/news/2026-12-gvm-base-sm.jpg",
+        "alt": "The AI4X Research Base lounge, with the center sign, a screen and partner logos on the left wall and the round center logo on the glass wall at right",
+        "caption": "The AI4X Research Base on the day of the interview."
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-12-gvm-sign.jpg",
+          "alt": "Min-Yuh Day, holding a laptop, smiles in front of the round AI4X logo",
+          "caption": "AI4X Center Director Min-Yuh Day in front of the center logo.",
+          "after": 2
+        },
+        {
+          "src": "assets/images/news/2026-12-gvm-photo-1.jpg",
+          "alt": "Min-Yuh Day and Wen-Ze Chen give a thumbs-up in front of a screen showing the AI4X website",
+          "caption": "AI4X Center Director Min-Yuh Day (right) with Wen-Ze Chen, NTPU AI Aquila Project member and master’s student in information management."
+        },
+        {
+          "src": "assets/images/news/2026-12-gvm-photo-2.jpg",
+          "alt": "Min-Yuh Day and Ssu-Yin Chen give a thumbs-up in front of the partner logo wall",
+          "caption": "AI4X Center Director Min-Yuh Day (right) with Ssu-Yin Chen, the center’s administrative specialist."
+        }
+      ],
+      "tags": [
+        "Global Views Monthly",
+        "Media interview",
+        "Talent development",
+        "X+AI",
+        "Responsible AI"
+      ],
+      "featured": false,
+      "priority": 89
+    },
+    {
       "id": "2026-11-topco-ai-training",
       "slug": "topco-ai-training",
       "news_type": "report",

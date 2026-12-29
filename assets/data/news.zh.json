@@ -95,6 +95,62 @@
       "priority": 100
     },
     {
+      "id": "2026-12-global-views-interview",
+      "slug": "global-views-interview",
+      "news_type": "report",
+      "title": "《遠見》雜誌採訪臺北大學：AI4X 研究基地幕後紀實",
+      "summary": "《遠見》雜誌於 2026 年 12 月 28 日採訪國立臺北大學，談 AI 人才培育與跨領域教學。AI4X 中心以照片記錄當天研究基地的幕後時刻。",
+      "content": [
+        "《遠見》雜誌於 2026 年 12 月 28 日採訪國立臺北大學。跨域人工智慧前瞻研究中心（NTPU AI4X）以照片記錄當天商學院研究基地的幕後時刻。",
+        "【採訪準備的四個議題】",
+        "中心為這次採訪準備了四個議題：法商管學生如何從 AI 使用者成長為結合專業與 AI 的 T 型人才、「X+AI」跨領域課程如何降低科技門檻、如何培養對數據偏誤、隱私與倫理風險的判斷力，以及學生如何在企業專案與競賽中從定義問題走到應用 AI 解題。",
+        "這些議題呼應臺北大學「AI 是所有專業的第二專長」的人才培育理念，以及「人 → AI → 人」的負責任 AI 原則。",
+        "【研究基地幕後】",
+        "研究基地設有交流空間與研究室，牆面展示中心招牌與合作單位標誌，螢幕上則呈現 AI4X 中心網站。"
+      ],
+      "category": "announcement",
+      "category_label": "中心公告",
+      "source_type": "internal",
+      "publish_date": "2026-12-29",
+      "event_date": "2026-12-28",
+      "location": "國立臺北大學商學院 4 樓研究基地",
+      "external_url": "https://ai4x.ntpu.edu.tw/zh/news/2026-12-annual-review.html",
+      "source_name": "延伸閱讀：2026 年 AI 發展年度回顧",
+      "image": {
+        "src": "assets/images/news/2026-12-gvm-base.jpg",
+        "thumb": "assets/images/news/2026-12-gvm-base-sm.jpg",
+        "alt": "AI4X 研究基地交流空間，左側牆面有中心招牌、螢幕與合作單位標誌，右側玻璃牆掛有中心圓形標誌",
+        "caption": "採訪當天的 AI4X 研究基地。"
+      },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-12-gvm-sign.jpg",
+          "alt": "戴敏育主任手持筆電，站在 AI4X 圓形標誌前微笑",
+          "caption": "AI4X 中心主任戴敏育教授於中心標誌前留影。",
+          "after": 2
+        },
+        {
+          "src": "assets/images/news/2026-12-gvm-photo-1.jpg",
+          "alt": "戴敏育主任與陳文澤在顯示 AI4X 網站的螢幕前合影，一同豎起大拇指",
+          "caption": "AI4X 中心主任戴敏育教授（右）與 NTPU AI Aquila Project 團隊成員、資訊管理研究所碩士生陳文澤合影。"
+        },
+        {
+          "src": "assets/images/news/2026-12-gvm-photo-2.jpg",
+          "alt": "戴敏育主任與陳思因行政專員在合作單位標誌牆前合影，一同豎起大拇指",
+          "caption": "AI4X 中心主任戴敏育教授（右）與中心行政專員陳思因合影。"
+        }
+      ],
+      "tags": [
+        "遠見雜誌",
+        "媒體採訪",
+        "人才培育",
+        "X+AI",
+        "負責任 AI"
+      ],
+      "featured": false,
+      "priority": 89
+    },
+    {
       "id": "2026-11-topco-ai-training",
       "slug": "topco-ai-training",
       "news_type": "report",
