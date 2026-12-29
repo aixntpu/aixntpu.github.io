@@ -371,25 +371,19 @@ function linkText(text) {
 }
 
 /** Text sections with their photos; `【…】` / `[…]` paragraphs become headings.
-    A single photo sits beside its section's text on wide screens, several go below it. */
+    Everything reads top to bottom: a section's photos always follow its text. */
 function bodyHtml(item, assetBase) {
   const out = [];
   let section = 0;
-  let start = 0;
   const photosOf = n => {
     const list = (item.photos || []).filter(p => p.after === n);
-    if (!list.length) return;
-    const photos = `    <div class="news-photos${list.length > 1 ? ' is-multi' : ''}">${list.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div>`;
-    if (list.length > 1) { out.push(photos); return; }
-    out.splice(start, 0, '    <div class="news-detail__split"><div class="news-detail__text">');
-    out.push('    </div>', photos, '    </div>');
+    if (list.length) out.push(`    <div class="news-photos">${list.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div>`);
   };
   for (const text of (item.content || []).filter(Boolean)) {
     const heading = text.match(HEADING_RE);
     if (heading) {
       if (section) photosOf(section);
       section += 1;
-      start = out.length;
       out.push(`    <h2 class="news-detail__heading">${esc(heading[1] || heading[2])}</h2>`);
     } else out.push(`    <p>${linkText(text)}</p>`);
   }
@@ -412,11 +406,11 @@ function articleHtml(lang, item, assetBase) {
   const videos = item.videos?.length ? `  <section class="news-detail__videos"><h2 class="news-detail__subhead">${isVideoStory ? N.storyVideo : item.videos.every(v => v.source) ? N.relatedVideos : N.videos}</h2><div class="news-videos">` +
     item.videos.map(v => videoCard(lang, assetBase, item, v)).join('') + `</div><p class="news-videos__note">${N.videoNote}</p></section>` : '';
   const hasPicture = !!(item.image?.src && item.image?.alt);
-  // Picture (or player) beside the summary and facts on wide screens, stacked on small ones.
+  // Picture (or player) first, then the summary and facts below it.
   out.push(`  <div class="news-detail__lead${hasPicture ? ' has-media' : ''}">`);
   if (isVideoStory) out.push(videos);
   else if (hasPicture) {
-    out.push(`  <figure class="news-detail__image">${imgTag(assetBase, item.image.src, item.image.alt, { thumb: item.image.thumb, sizes: '(min-width: 1000px) 740px, 100vw', eager: true })}` +
+    out.push(`  <figure class="news-detail__image">${imgTag(assetBase, item.image.src, item.image.alt, { thumb: item.image.thumb, sizes: '(min-width: 1000px) 900px, 100vw', eager: true })}` +
       `${item.image.caption ? `<figcaption>${esc(item.image.caption)}</figcaption>` : ''}</figure>`);
   }
   out.push('  <div class="news-detail__intro">');
@@ -451,7 +445,7 @@ function articleHtml(lang, item, assetBase) {
   const gallery = (item.photos || []).filter(p => !p.after);
   if (gallery.length) {
     out.push(`  <section class="news-detail__gallery"><h2 class="news-detail__subhead">${N.gallery}</h2>` +
-      `<div class="news-photos${gallery.length > 1 ? ' is-multi' : ''}">${gallery.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div></section>`);
+      `<div class="news-photos">${gallery.map(p => figureHtml(assetBase, p, 'news-photo')).join('')}</div></section>`);
   }
 
   const tags = (item.tags || []).filter(Boolean);
