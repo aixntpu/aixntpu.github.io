@@ -212,8 +212,9 @@ function checkTranslationParity(byFile) {
       fail(enFile, `items[${i}]`, `${field} ${describe(en[field])} 與 ${zhFile} 的 ${describe(zh[field])} 不一致`);
     }
     const media = item => ({
-      image: item.image?.src,
-      thumb: item.image?.thumb,
+      // a story whose picture is its video's cover uses each language's own cover
+      image: usesVideoCover(item) ? 'video cover' : item.image?.src,
+      thumb: usesVideoCover(item) ? !!item.image.thumb : item.image?.thumb,
       photos: item.photos?.map(p => [p.src, p.after]),
       // each page may show its own language version; single_language videos are on one page on purpose
       videos: (item.videos || []).filter(v => !v.single_language).map(v => [v.format, v.duration, v.published, !!v.source]),
@@ -226,6 +227,10 @@ function checkTranslationParity(byFile) {
     }
   }
   if (!errors.length) console.log(`✓ 中英文資料一致（${compared} 則，欄位：${SHARED_FIELDS.join('、')}）`);
+}
+
+function usesVideoCover(item) {
+  return !!item.image?.src && !!item.videos?.some(v => v.poster === item.image.src);
 }
 
 function describe(value) {

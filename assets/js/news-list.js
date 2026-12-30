@@ -293,7 +293,9 @@ function card(item) {
   // The title links to the same page, so the photo stays out of the tab order.
   if (item.image?.src) {
     article.classList.add('has-image');
-    const photo = el('a', 'news-card__image');
+    // A video cover carries its title across the full width, so it is never cropped.
+    const isCover = item.videos?.some(v => v.poster === item.image.src);
+    const photo = el('a', `news-card__image${isCover ? ' is-video-cover' : ''}`);
     photo.href = detailHref(item);
     photo.tabIndex = -1;
     photo.setAttribute('aria-hidden', 'true');

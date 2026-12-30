@@ -325,6 +325,7 @@
 .news-card.has-image > * { grid-column: 2; }
 .news-card.has-image > .news-card__image { grid-column: 1; grid-row: 1 / span 6; align-self: start; }
 .news-card__image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radius) - 4px); }
+.news-card__image.is-video-cover img { aspect-ratio: 16 / 9; }
 
 /* Press releases and media coverage */
 .news-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }

@@ -197,9 +197,9 @@
       "external_url": "https://learn.ntpu.ai/",
       "source_name": "NTPU AI Learn 學習平台",
       "image": {
-        "src": "assets/images/news/2026-12-fireworks.jpg",
-        "thumb": "assets/images/news/2026-12-fireworks-sm.jpg",
-        "alt": "3D 動畫中的臺北大學心湖夜景，多朵煙火在校園大樓上空綻放，燈光倒映在湖面"
+        "src": "assets/images/news/2026-12-fireworks-video-zh.jpg",
+        "thumb": "assets/images/news/2026-12-fireworks-video-zh-sm.jpg",
+        "alt": "影片縮圖：3D 校園夜景與煙火，圖書館亮起兩顆愛心，文字為「Happy New Year 2027 國立臺北大學 幕後花絮 3D 新年煙火」"
       },
       "videos": [
         {
