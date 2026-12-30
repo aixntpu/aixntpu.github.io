@@ -167,6 +167,66 @@
       "priority": 89
     },
     {
+      "id": "2026-12-3d-fireworks-making-of",
+      "slug": "3d-fireworks-making-of",
+      "title": "3D 新年煙火怎麼做？臺北大學 AI 校園動畫幕後公開",
+      "summary": "NTPU AI Learn 推出 4 分 39 秒幕後花絮，從一片空地開始，拆解 3D 新年煙火、湖面倒影、圖書館愛心燈與校園建築的製作過程，沒學過 3D 也看得懂。",
+      "content": [
+        "夜空放著煙火，圖書館亮起兩顆愛心，這一幕全是 3D 動畫。NTPU AI Learn 推出幕後花絮，帶觀眾從一片空地開始，看《飛越臺北大學三峽校區》的新年煙火與校園場景如何完成。",
+        "【從一片空地，到一座校園】",
+        "影片先把圖書館拆成 11 組零件，從主樓、玻璃牆到太陽能板逐步組合，再整棟拆開。接著以同樣的方法呈現六個學院的大樓與行政大樓，八棟建築合計約 110 萬個三角形。",
+        "【420 顆光點，組成一朵煙火】",
+        "圓形煙火由 420 顆光點同時往外飛，再受重力慢慢落下。心湖場景在 8 秒內放了 18 發，湖面倒影則先從平靜的水面開始，再加上波紋。圖書館的玻璃牆被看成一格一格的方格，在愛心範圍內的就亮燈。",
+        "【AI 協助規劃、寫程式與檢查】",
+        "製作過程由 AI 模型 Claude Opus 5.6 協助規劃、撰寫程式與檢查成果，再以免費的 3D 軟體 Blender 算出畫面，展示生成式 AI 在數位內容製作上的應用。",
+        "【想自己動手做】",
+        "NTPU AI Learn 也整理了適合新手的觀看順序：",
+        "1. 先看懂：3D 動畫的 6 個原理（6 分 04 秒）https://youtu.be/AZGlxMxUokE",
+        "2. 學流程：Claude + Blender 的 8 個步驟（3 分 14 秒）https://youtu.be/41xwNnW7iO0",
+        "3. 動手做：Blender 零基礎入門（7 分 21 秒）https://youtu.be/1V8sDxJ4obU",
+        "4. 看修改：校園短片如何從不像改到像（2 分 01 秒）https://youtu.be/8new2PW-9Jg",
+        "完整的 99 秒校園導覽請見：https://ai4x.ntpu.edu.tw/zh/news/2026-12-campus-3d-tour.html",
+        "影片為 3D 模擬動畫，並非實景拍攝，建築與景觀細節可能與實際校園不同。",
+        "資料來源：地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。"
+      ],
+      "category": "announcement",
+      "category_label": "中心公告",
+      "source_type": "internal",
+      "publish_date": "2026-12-30",
+      "location": "國立臺北大學三峽校區",
+      "external_url": "https://learn.ntpu.ai/",
+      "source_name": "NTPU AI Learn 學習平台",
+      "image": {
+        "src": "assets/images/news/2026-12-fireworks.jpg",
+        "thumb": "assets/images/news/2026-12-fireworks-sm.jpg",
+        "alt": "3D 動畫中的臺北大學心湖夜景，多朵煙火在校園大樓上空綻放，燈光倒映在湖面"
+      },
+      "videos": [
+        {
+          "youtube_id": "pM_aL1OGTsc",
+          "title": "幕後花絮｜3D 新年煙火是怎麼做出來的？Happy New Year 2027",
+          "lang": "zh",
+          "format": "landscape",
+          "duration": "4:39",
+          "published": "2026-12-30",
+          "poster": "assets/images/news/2026-12-fireworks-video-zh.jpg",
+          "source": {
+            "name": "NTPU AI Learn YouTube 頻道",
+            "url": "https://www.youtube.com/@AiLearnNTPU"
+          }
+        }
+      ],
+      "tags": [
+        "幕後花絮",
+        "3D 動畫",
+        "生成式 AI",
+        "Blender",
+        "NTPU AI Learn"
+      ],
+      "featured": false,
+      "priority": 85
+    },
+    {
       "id": "2026-12-campus-3d-tour",
       "slug": "campus-3d-tour",
       "title": "飛越臺北大學三峽校區：以 AI 製作的 99 秒 3D 校園導覽",
@@ -178,6 +238,7 @@
         "【用 AI 寫程式，做出 3D 校園】",
         "影片由 AI 模型 Claude Opus 5.6 撰寫程式，再以 3D 動畫軟體 Blender 算出全部畫面，展示生成式 AI 在數位內容製作上的應用。",
         "影片為 3D 模擬動畫，並非實景拍攝，建築與景觀細節可能與實際校園不同。",
+        "想看製作過程，請見幕後花絮報導：https://ai4x.ntpu.edu.tw/zh/news/2026-12-3d-fireworks-making-of.html",
         "想進一步學習 AI，歡迎使用臺北大學的 AI 工作力培育與實作平台 NTPU AI Learn：https://learn.ntpu.ai/",
         "資料來源：地點名稱取自國立臺北大學「交通與地圖」；地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。"
       ],

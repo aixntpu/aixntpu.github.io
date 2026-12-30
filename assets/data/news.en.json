@@ -151,6 +151,66 @@
       "priority": 89
     },
     {
+      "id": "2026-12-3d-fireworks-making-of",
+      "slug": "3d-fireworks-making-of",
+      "title": "How the 3D New Year Fireworks Were Made: Behind NTPU’s AI Campus Film",
+      "summary": "NTPU AI Learn has released a behind-the-scenes video of 4 minutes 39 seconds. Starting from an empty plain, it takes apart the 3D fireworks, the lake reflection, the library’s hearts of light and the campus buildings. No 3D experience is needed.",
+      "content": [
+        "Fireworks fill the sky and two hearts light up the library, and every part of the scene is 3D animation. A new behind-the-scenes video from NTPU AI Learn starts from an empty plain and shows how the New Year fireworks and campus scenes in Fly Over NTPU were made.",
+        "[From an empty plain to a campus]",
+        "The video builds the library from 11 sets of parts, from the main building and glass wall to the solar panels, then takes it all apart. Six college buildings and the Administration Center follow the same method. The eight buildings together contain about 1.1 million triangles.",
+        "[420 points of light in one firework]",
+        "Each round firework is 420 points of light that fly outward at once and are then pulled down by gravity. In the Mind Lake scene, 18 shells go up in eight seconds. The reflection starts with still water, and ripples are added afterwards. The library’s glass wall is treated as a grid of squares, and those inside the heart shape light up.",
+        "[AI helped plan, code and check]",
+        "The AI model Claude Opus 5.6 helped plan the work, write the code and check the results, and the free 3D software Blender rendered the images. The project shows how generative AI can be applied to digital content production.",
+        "[Make your own]",
+        "NTPU AI Learn suggests this viewing order for beginners:",
+        "1. Understand it: 6 simple ideas behind 3D animation (5 min 22 s) https://youtu.be/oXlllA0D1Us",
+        "2. Learn the workflow: 8 steps with Claude + Blender (2 min 53 s) https://youtu.be/9kz_J1FDC8E",
+        "3. Try it: Blender for beginners (7 min 7 s) https://youtu.be/1GTmfCB2VNI",
+        "4. See the revisions: how the campus film went from wrong to right (1 min 42 s) https://youtu.be/Y1Q8vegqzG0",
+        "Read about the full 99-second campus tour: https://ai4x.ntpu.edu.tw/news/2026-12-campus-3d-tour.html",
+        "The film is a 3D simulation, not live footage, so buildings and landscape details may differ from the actual campus.",
+        "Data sources: map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data)."
+      ],
+      "category": "announcement",
+      "category_label": "Center announcement",
+      "source_type": "internal",
+      "publish_date": "2026-12-30",
+      "location": "Sanxia Campus, National Taipei University",
+      "external_url": "https://learn.ntpu.ai/",
+      "source_name": "NTPU AI Learn",
+      "image": {
+        "src": "assets/images/news/2026-12-fireworks.jpg",
+        "thumb": "assets/images/news/2026-12-fireworks-sm.jpg",
+        "alt": "Mind Lake at night in a 3D animation, with fireworks above the campus buildings and lights reflected on the water"
+      },
+      "videos": [
+        {
+          "youtube_id": "OkpsQjaB3Qw",
+          "title": "Behind the Scenes: How We Made 3D New Year Fireworks | Happy New Year 2027",
+          "lang": "en",
+          "format": "landscape",
+          "duration": "4:39",
+          "published": "2026-12-30",
+          "poster": "assets/images/news/2026-12-fireworks-video-en.jpg",
+          "source": {
+            "name": "NTPU AI Learn YouTube channel",
+            "url": "https://www.youtube.com/@AiLearnNTPU"
+          }
+        }
+      ],
+      "tags": [
+        "Behind the scenes",
+        "3D animation",
+        "Generative AI",
+        "Blender",
+        "NTPU AI Learn"
+      ],
+      "featured": false,
+      "priority": 85
+    },
+    {
       "id": "2026-12-campus-3d-tour",
       "slug": "campus-3d-tour",
       "title": "Fly Over NTPU: A 99-Second 3D Campus Tour Made with AI",
@@ -162,6 +222,7 @@
         "[A 3D campus built with AI-written code]",
         "The AI model Claude Opus 5.6 wrote the code, and the 3D software Blender rendered every frame. The film shows how generative AI can be applied to digital content production.",
         "The film is a 3D simulation, not live footage, so buildings and landscape details may differ from the actual campus.",
+        "See how it was made in the behind-the-scenes story: https://ai4x.ntpu.edu.tw/news/2026-12-3d-fireworks-making-of.html",
         "To learn more about AI, visit NTPU AI Learn, the university’s AI workforce development and hands-on practice platform: https://learn.ntpu.ai/",
         "Data sources: place names from the NTPU Map & Directions page; map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data)."
       ],
