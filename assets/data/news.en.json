@@ -84,6 +84,21 @@
           "after": 3
         }
       ],
+      "videos": [
+        {
+          "youtube_id": "g9dCI5o1VE0",
+          "title": "National Taipei University 2026 AI Year in Review: AI for Everyone | NTPU AI4X",
+          "lang": "en",
+          "format": "landscape",
+          "duration": "2:14",
+          "published": "2026-12-30",
+          "poster": "assets/images/news/2026-12-annual-review-video-en.jpg",
+          "source": {
+            "name": "NTPU AI Learn YouTube channel",
+            "url": "https://www.youtube.com/@AiLearnNTPU"
+          }
+        }
+      ],
       "tags": [
         "Year in review",
         "Digital equity",
