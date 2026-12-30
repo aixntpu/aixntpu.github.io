@@ -186,7 +186,9 @@
         "4. 看修改：校園短片如何從不像改到像（2 分 01 秒）https://youtu.be/8new2PW-9Jg",
         "完整的 99 秒校園導覽與分鏡文件請見：https://ai4x.ntpu.edu.tw/zh/news/2026-12-campus-3d-tour.html",
         "影片為 3D 模擬動畫，並非實景拍攝，建築與景觀細節可能與實際校園不同。",
-        "資料來源：地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。"
+        "資料來源：地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。",
+        "【46 個鏡頭的分鏡】",
+        "幕後花絮共 11 段、46 個鏡頭。分鏡文件列出每個鏡頭的旁白、畫面、運鏡與畫面文字，以及各段的配樂與音效，可供教學與製作參考。"
       ],
       "category": "announcement",
       "category_label": "中心公告",
@@ -200,6 +202,28 @@
         "thumb": "assets/images/news/2026-12-fireworks-video-zh-sm.jpg",
         "alt": "影片縮圖：3D 校園夜景與煙火，圖書館亮起兩顆愛心，文字為「Happy New Year 2027 國立臺北大學 幕後花絮 3D 新年煙火」"
       },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-12-fireworks-storyboard-zh.jpg",
+          "thumb": "assets/images/news/2026-12-fireworks-storyboard-zh-sm.jpg",
+          "alt": "3D 新年煙火幕後花絮的分鏡總覽，46 格畫面依序從零點煙火、圖書館與八棟大樓的拆解、清晨心湖、飛鳶、愛心點燈與煙火原理，到新年祝福",
+          "caption": "3D 新年煙火幕後花絮分鏡總覽。點選圖片可看大圖。",
+          "after": 5
+        }
+      ],
+      "files": [
+        {
+          "src": "assets/downloads/2026-12-fireworks-storyboard-zh.pdf",
+          "title": "3D 新年煙火幕後花絮分鏡文件",
+          "format": "PDF",
+          "pages": 17
+        },
+        {
+          "src": "assets/downloads/2026-12-fireworks-storyboard-zh.html",
+          "title": "3D 新年煙火幕後花絮分鏡文件",
+          "format": "HTML"
+        }
+      ],
       "videos": [
         {
           "youtube_id": "pM_aL1OGTsc",

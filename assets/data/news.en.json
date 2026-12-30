@@ -186,7 +186,9 @@
         "4. See the revisions: how the campus film went from wrong to right (1 min 42 s) https://youtu.be/Y1Q8vegqzG0",
         "See the full 99-second campus tour and its storyboard: https://ai4x.ntpu.edu.tw/news/2026-12-campus-3d-tour.html",
         "The film is a 3D animation, not live footage, so buildings and landscape details may differ from the actual campus.",
-        "Data sources: map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data)."
+        "Data sources: map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data).",
+        "[A storyboard of 46 shots]",
+        "The behind-the-scenes video has 11 sections and 46 shots. The storyboard lists the narration, picture, camera movement and on-screen text for each shot, plus the music and sound for each section, as a reference for teaching and production."
       ],
       "category": "announcement",
       "category_label": "Center announcement",
@@ -200,6 +202,28 @@
         "thumb": "assets/images/news/2026-12-fireworks-video-en-sm.jpg",
         "alt": "Video cover: the 3D campus at night with fireworks and two hearts lit on the library; the text reads “Happy New Year 2027, National Taipei University, Behind the Scenes, 3D Fireworks”"
       },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-12-fireworks-storyboard-en.jpg",
+          "thumb": "assets/images/news/2026-12-fireworks-storyboard-en-sm.jpg",
+          "alt": "Storyboard overview of the 3D New Year fireworks video: 46 frames from the midnight fireworks, the library and eight buildings taken apart, Mind Lake at dawn, the kite, the hearts of light and how fireworks work, to the New Year wish",
+          "caption": "Storyboard overview of the behind-the-scenes video. Select the image to see it full size.",
+          "after": 5
+        }
+      ],
+      "files": [
+        {
+          "src": "assets/downloads/2026-12-fireworks-storyboard-en.pdf",
+          "title": "Storyboard of the 3D New Year Fireworks Video",
+          "format": "PDF",
+          "pages": 17
+        },
+        {
+          "src": "assets/downloads/2026-12-fireworks-storyboard-en.html",
+          "title": "Storyboard of the 3D New Year Fireworks Video",
+          "format": "HTML"
+        }
+      ],
       "videos": [
         {
           "youtube_id": "OkpsQjaB3Qw",
