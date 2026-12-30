@@ -84,6 +84,22 @@
           "after": 3
         }
       ],
+      "videos": [
+        {
+          "youtube_id": "bZgkstAehsM",
+          "title": "國立臺北大學 2026 AI 年度回顧：生生有 AI，人人用 AI｜NTPU AI4X",
+          "lang": "zh",
+          "format": "landscape",
+          "duration": "2:14",
+          "published": "2026-12-30",
+          "single_language": true,
+          "poster": "assets/images/news/2026-12-annual-review-video-zh.jpg",
+          "source": {
+            "name": "NTPU AI Learn YouTube 頻道",
+            "url": "https://www.youtube.com/@AiLearnNTPU"
+          }
+        }
+      ],
       "tags": [
         "年度回顧",
         "資訊平權",

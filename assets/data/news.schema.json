@@ -111,6 +111,7 @@
               "format": { "type": "string", "enum": ["landscape", "short"] },
               "duration": { "type": "string", "pattern": "^\\d{1,2}:[0-5]\\d$" },
               "published": { "$ref": "#/$defs/date" },
+              "single_language": { "type": "boolean", "description": "true when the video is deliberately shown on one language's page only; skips the zh/en parity check for this video" },
               "poster": { "type": "string", "minLength": 1, "description": "Local cover image; the story photo is used when omitted" },
               "source": {
                 "type": "object",

@@ -215,7 +215,8 @@ function checkTranslationParity(byFile) {
       image: item.image?.src,
       thumb: item.image?.thumb,
       photos: item.photos?.map(p => [p.src, p.after]),
-      videos: item.videos?.map(v => [v.format, v.duration, v.published, !!v.source] /* each page may show its own language version */),
+      // each page may show its own language version; single_language videos are on one page on purpose
+      videos: (item.videos || []).filter(v => !v.single_language).map(v => [v.format, v.duration, v.published, !!v.source]),
       stats: item.stats?.length
     });
     const [enMedia, zhMedia] = [media(en), media(zh)];
