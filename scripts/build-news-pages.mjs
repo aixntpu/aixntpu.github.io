@@ -594,7 +594,9 @@ function newsroomSections(lang, items, html, path) {
   const stories = byDate.filter(i => i.news_type && i.source_type === 'internal' && i.image).slice(0, 4);
   const press = byDate.filter(i => i.news_type === 'press_release');
   const coverage = byDate.filter(i => i.news_type === 'coverage');
-  const videos = byDate.flatMap(i => (i.videos || []).map(v => ({ i, v })));
+  // The lead story's video comes first, then the rest by date.
+  const videos = [...byDate].sort((a, b) => (b === stories[0]) - (a === stories[0]))
+    .flatMap(i => (i.videos || []).map(v => ({ i, v })));
 
   const jump = [[stories.length, 'top'], [true, 'latest'], [press.length, 'press'], [videos.length, 'video'], [coverage.length, 'coverage'], [true, 'media']]
     .filter(([on]) => on).map(([, id]) => `<a href="#${id}">${N[id]}</a>`).join('');
