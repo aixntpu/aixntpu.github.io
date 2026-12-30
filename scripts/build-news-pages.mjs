@@ -31,7 +31,7 @@
      node scripts/build-news-pages.mjs          write generated files whose content changed
      node scripts/build-news-pages.mjs --check  exit 1 if anything is stale
    ========================================================================== */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -278,7 +278,7 @@ const NEWSROOM = {
   zh: {
     types: { press_release: '新聞稿', report: '活動報導', coverage: '媒體報導' },
     jumpLabel: '新聞中心段落', top: '焦點新聞', latest: '全部新聞', press: '新聞稿', video: '影音新聞', coverage: '媒體報導', media: '媒體資源',
-    read: '閱讀全文', original: '閱讀原文', gallery: '照片集', videos: '影音版本', relatedVideos: '相關影片', storyVideo: '影片', videoSource: '影片來源：', figures: '重點數字',
+    read: '閱讀全文', original: '閱讀原文', gallery: '照片集', files: '下載', pages: n => `${n} 頁`, videos: '影音版本', relatedVideos: '相關影片', storyVideo: '影片', videoSource: '影片來源：', figures: '重點數字',
     videoLang: { zh: '中文', en: '英文', bilingual: '中英文標示' }, videoFormat: { landscape: '橫式', short: '直式 Shorts' },
     play: (t, d) => `播放影片：${t}（${d}，YouTube）`, videoNote: '點選後由 YouTube 播放。',
     story: '相關新聞', other: 'English', otherLang: 'en',
@@ -289,7 +289,7 @@ const NEWSROOM = {
   en: {
     types: { press_release: 'Press release', report: 'Event report', coverage: 'Media coverage' },
     jumpLabel: 'Newsroom sections', top: 'Top stories', latest: 'All news', press: 'Press releases', video: 'Video news', coverage: 'Media coverage', media: 'Media resources',
-    read: 'Read the story', original: 'Read the original', gallery: 'Photo gallery', videos: 'Watch the video', relatedVideos: 'Related video', storyVideo: 'Video', videoSource: 'Video: ', figures: 'Key figures',
+    read: 'Read the story', original: 'Read the original', gallery: 'Photo gallery', files: 'Download', pages: n => `${n} pages`, videos: 'Watch the video', relatedVideos: 'Related video', storyVideo: 'Video', videoSource: 'Video: ', figures: 'Key figures',
     videoLang: { zh: 'Chinese', en: 'English', bilingual: 'Chinese and English labels' }, videoFormat: { landscape: 'landscape', short: 'vertical Short' },
     play: (t, d) => `Play video: ${t} (${d}, YouTube)`, videoNote: 'Videos play from YouTube once you select them.',
     story: 'Related story', other: '中文', otherLang: 'zh-Hant',
@@ -332,7 +332,11 @@ function imgTag(base, src, alt, { thumb, sizes, eager } = {}) {
 
 const figureHtml = (base, p, cls) => {
   const size = imageSize(p.src);
-  return `<figure class="${cls}${size && size.h > size.w ? ' is-portrait' : ''}">${imgTag(base, p.src, p.alt)}` +
+  // With a thumb, the story shows the smaller copy and the picture opens the full-size one.
+  const img = p.thumb
+    ? `<a href="${esc(base + p.src)}" target="_blank" rel="noopener">${imgTag(base, p.thumb, p.alt)}</a>`
+    : imgTag(base, p.src, p.alt);
+  return `<figure class="${cls}${size && size.h > size.w ? ' is-portrait' : ''}">${img}` +
     `${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`;
 };
 
@@ -442,6 +446,14 @@ function articleHtml(lang, item, assetBase) {
 
   const body = bodyHtml(item, assetBase);
   if (body.length) out.push('  <div class="news-detail__content">', ...body, '  </div>');
+  if (item.files?.length) {
+    out.push(`  <section class="news-detail__files"><h2 class="news-detail__subhead">${N.files}</h2><ul class="news-files">` +
+      item.files.map(f => {
+        const mb = `${(statSync(join(ROOT, f.src)).size / 1e6).toFixed(1)} MB`;
+        const info = [f.format, f.pages && N.pages(f.pages), mb].filter(Boolean).join(L.listSeparator);
+        return `<li><a href="${esc(assetBase + f.src)}" target="_blank" rel="noopener">${esc(f.title)}</a> <span>${lang === 'zh' ? `（${info}）` : `(${info})`}</span></li>`;
+      }).join('') + '</ul></section>');
+  }
   const gallery = (item.photos || []).filter(p => !p.after);
   if (gallery.length) {
     out.push(`  <section class="news-detail__gallery"><h2 class="news-detail__subhead">${N.gallery}</h2>` +

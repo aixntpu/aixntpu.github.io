@@ -185,7 +185,7 @@
         "2. 學流程：Claude + Blender 的 8 個步驟（3 分 14 秒）https://youtu.be/41xwNnW7iO0",
         "3. 動手做：Blender 零基礎入門（7 分 21 秒）https://youtu.be/1V8sDxJ4obU",
         "4. 看修改：校園短片如何從不像改到像（2 分 01 秒）https://youtu.be/8new2PW-9Jg",
-        "完整的 99 秒校園導覽請見：https://ai4x.ntpu.edu.tw/zh/news/2026-12-campus-3d-tour.html",
+        "完整的 99 秒校園導覽與分鏡文件請見：https://ai4x.ntpu.edu.tw/zh/news/2026-12-campus-3d-tour.html",
         "影片為 3D 模擬動畫，並非實景拍攝，建築與景觀細節可能與實際校園不同。",
         "資料來源：地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。"
       ],
@@ -240,7 +240,9 @@
         "影片為 3D 模擬動畫，並非實景拍攝，建築與景觀細節可能與實際校園不同。",
         "想看製作過程，請見幕後花絮報導：https://ai4x.ntpu.edu.tw/zh/news/2026-12-3d-fireworks-making-of.html",
         "想進一步學習 AI，歡迎使用臺北大學的 AI 工作力培育與實作平台 NTPU AI Learn：https://learn.ntpu.ai/",
-        "資料來源：地點名稱取自國立臺北大學「交通與地圖」；地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。"
+        "資料來源：地點名稱取自國立臺北大學「交通與地圖」；地圖資料 © OpenStreetMap contributors（https://www.openstreetmap.org/copyright）；地形高度取自 Terrain Tiles（AWS Open Data）。",
+        "【23 個鏡頭的分鏡】",
+        "影片分成清晨、白天、黃昏、入夜與零點五段，共 23 個鏡頭。分鏡文件列出每個鏡頭的畫面、運鏡、畫面文字與聲音，可供教學與製作參考。"
       ],
       "category": "announcement",
       "category_label": "中心公告",
@@ -254,6 +256,28 @@
         "thumb": "assets/images/news/2026-12-campus-3d-sm.jpg",
         "alt": "3D 動畫中的臺北大學正門，一隻飛鳶飛過校園上空，畫面文字為「國立臺北大學 Happy New Year 2027 飛越校園」"
       },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-12-campus-3d-storyboard-zh.jpg",
+          "thumb": "assets/images/news/2026-12-campus-3d-storyboard-zh-sm.jpg",
+          "alt": "99 秒 3D 校園導覽的分鏡總覽，23 格畫面依序從晨霧中的心湖、各學院大樓、捷運站與思古迴廊，到圖書館愛心點燈與新年煙火",
+          "caption": "99 秒 3D 校園導覽分鏡總覽。點選圖片可看大圖。",
+          "after": 3
+        }
+      ],
+      "files": [
+        {
+          "src": "assets/downloads/2026-12-campus-3d-storyboard-zh.pdf",
+          "title": "99 秒 3D 校園導覽分鏡文件",
+          "format": "PDF",
+          "pages": 8
+        },
+        {
+          "src": "assets/downloads/2026-12-campus-3d-storyboard-zh.html",
+          "title": "99 秒 3D 校園導覽分鏡文件",
+          "format": "HTML"
+        }
+      ],
       "videos": [
         {
           "youtube_id": "mKJNf3_uu-k",

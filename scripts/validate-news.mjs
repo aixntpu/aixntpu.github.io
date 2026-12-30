@@ -140,7 +140,10 @@ function checkCrossFieldRules(items, file) {
     (item.photos || []).forEach((photo, n) => {
       if (photo.after > headings) fail(file, where, `photos[${n}].after 是 ${photo.after}，但內文只有 ${headings} 個小標題`);
     });
-    const images = [item.image?.src, item.image?.thumb, ...(item.photos || []).map(p => p.src), ...(item.videos || []).map(v => v.poster)];
+    const images = [item.image?.src, item.image?.thumb, ...(item.photos || []).flatMap(p => [p.src, p.thumb]), ...(item.videos || []).map(v => v.poster)];
+    (item.files || []).forEach(f => {
+      if (!existsSync(path.join(ROOT, f.src))) fail(file, where, `找不到下載檔案 ${f.src}`);
+    });
     images.filter(Boolean).forEach(src => {
       if (!existsSync(path.join(ROOT, src))) fail(file, where, `找不到圖片 ${src}`);
     });
@@ -215,7 +218,8 @@ function checkTranslationParity(byFile) {
       // a story whose picture is its video's cover uses each language's own cover
       image: usesVideoCover(item) ? 'video cover' : item.image?.src,
       thumb: usesVideoCover(item) ? !!item.image.thumb : item.image?.thumb,
-      photos: item.photos?.map(p => [p.src, p.after]),
+      photos: item.photos?.map(p => [eitherLanguage(p.src), p.after]),
+      files: item.files?.map(f => [eitherLanguage(f.src), f.format, f.pages]),
       // each page may show its own language version; single_language videos are on one page on purpose
       videos: (item.videos || []).filter(v => !v.single_language).map(v => [v.format, v.duration, v.published, !!v.source]),
       stats: item.stats?.length
@@ -227,6 +231,11 @@ function checkTranslationParity(byFile) {
     }
   }
   if (!errors.length) console.log(`✓ 中英文資料一致（${compared} 則，欄位：${SHARED_FIELDS.join('、')}）`);
+}
+
+/** A picture or file with text on it has a -zh and an -en copy. */
+function eitherLanguage(src) {
+  return src.replace(/-(zh|en)(\.\w+)$/, '$2');
 }
 
 function usesVideoCover(item) {

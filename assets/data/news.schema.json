@@ -94,7 +94,23 @@
               "src": { "type": "string", "minLength": 1 },
               "alt": { "type": "string", "minLength": 1 },
               "caption": { "type": "string", "minLength": 1 },
+              "thumb": { "type": "string", "minLength": 1, "description": "Smaller copy shown in the story; the picture then links to the full-size src" },
               "after": { "type": "integer", "minimum": 1, "description": "Show at the end of this numbered section; omit for the photo gallery at the end" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "files": {
+          "type": "array",
+          "description": "Downloads shown after the story text; the file size is added by the page builder",
+          "items": {
+            "type": "object",
+            "required": ["src", "title", "format"],
+            "properties": {
+              "src": { "type": "string", "pattern": "^assets/downloads/" },
+              "title": { "type": "string", "minLength": 1 },
+              "format": { "type": "string", "enum": ["PDF", "HTML"] },
+              "pages": { "type": "integer", "minimum": 1 }
             },
             "additionalProperties": false
           }

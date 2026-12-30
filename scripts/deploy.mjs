@@ -39,7 +39,8 @@ const ALLOW = [
   /^assets\/data\/[\w.-]+\.json$/,
   /^assets\/(images|faculty|aquila)\/([\w@.-]+\/)*[\w@.-]+\.(png|jpe?g|webp|svg|gif)$/,
   /^assets\/logo\/([\w@.-]+\/)*[\w@.-]+\.(png|jpe?g|webp|svg|pdf|eps|ai)$/,
-  /^assets\/brand\/[\w-]+\.zip$/
+  /^assets\/brand\/[\w-]+\.zip$/,
+  /^assets\/downloads\/[\w-]+\.(pdf|html)$/
 ];
 
 /* ---- what never is, even inside an allowed folder ------------------------ */

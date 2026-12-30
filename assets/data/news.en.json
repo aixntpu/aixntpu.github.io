@@ -169,8 +169,8 @@
         "2. Learn the workflow: 8 steps with Claude + Blender (2 min 53 s) https://youtu.be/9kz_J1FDC8E",
         "3. Try it: Blender for beginners (7 min 7 s) https://youtu.be/1GTmfCB2VNI",
         "4. See the revisions: how the campus film went from wrong to right (1 min 42 s) https://youtu.be/Y1Q8vegqzG0",
-        "Read about the full 99-second campus tour: https://ai4x.ntpu.edu.tw/news/2026-12-campus-3d-tour.html",
-        "The film is a 3D simulation, not live footage, so buildings and landscape details may differ from the actual campus.",
+        "See the full 99-second campus tour and its storyboard: https://ai4x.ntpu.edu.tw/news/2026-12-campus-3d-tour.html",
+        "The film is a 3D animation, not live footage, so buildings and landscape details may differ from the actual campus.",
         "Data sources: map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data)."
       ],
       "category": "announcement",
@@ -221,10 +221,12 @@
         "The flight starts at Mind Lake and passes the Front Gate, six colleges, the Administration Center, the Library, the Sports Center and the Athletic Field, then heads to the metro station and the Nostalgic Corridor. Fourteen places are labeled in Chinese and English to help new students, visitors and international guests get to know the campus.",
         "[A 3D campus built with AI-written code]",
         "The AI model Claude Opus 5.6 wrote the code, and the 3D software Blender rendered every frame. The film shows how generative AI can be applied to digital content production.",
-        "The film is a 3D simulation, not live footage, so buildings and landscape details may differ from the actual campus.",
+        "The film is a 3D animation, not live footage, so buildings and landscape details may differ from the actual campus.",
         "See how it was made in the behind-the-scenes story: https://ai4x.ntpu.edu.tw/news/2026-12-3d-fireworks-making-of.html",
         "To learn more about AI, visit NTPU AI Learn, the university’s AI workforce development and hands-on practice platform: https://learn.ntpu.ai/",
-        "Data sources: place names from the NTPU Map & Directions page; map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data)."
+        "Data sources: place names from the NTPU Map & Directions page; map data © OpenStreetMap contributors (https://www.openstreetmap.org/copyright); elevation from Terrain Tiles (AWS Open Data).",
+        "[A storyboard of 23 shots]",
+        "The film has five parts, dawn, day, dusk, night and midnight, with 23 shots in all. The storyboard lists the picture, camera movement, on-screen text and sound for each shot, as a reference for teaching and production."
       ],
       "category": "announcement",
       "category_label": "Center announcement",
@@ -238,6 +240,28 @@
         "thumb": "assets/images/news/2026-12-campus-3d-sm.jpg",
         "alt": "The NTPU front gate in a 3D animation with a black kite flying over the campus; the text reads “Happy New Year 2027” with the university name in Chinese"
       },
+      "photos": [
+        {
+          "src": "assets/images/news/2026-12-campus-3d-storyboard-en.jpg",
+          "thumb": "assets/images/news/2026-12-campus-3d-storyboard-en-sm.jpg",
+          "alt": "Storyboard overview of the 99-second 3D campus tour: 23 frames from Mind Lake in morning mist, the college buildings, the metro station and the Nostalgic Corridor to the hearts on the library and New Year fireworks",
+          "caption": "Storyboard overview of the 99-second 3D campus tour. Select the image to see it full size.",
+          "after": 3
+        }
+      ],
+      "files": [
+        {
+          "src": "assets/downloads/2026-12-campus-3d-storyboard-en.pdf",
+          "title": "Storyboard of the 99-Second 3D Campus Tour",
+          "format": "PDF",
+          "pages": 8
+        },
+        {
+          "src": "assets/downloads/2026-12-campus-3d-storyboard-en.html",
+          "title": "Storyboard of the 99-Second 3D Campus Tour",
+          "format": "HTML"
+        }
+      ],
       "videos": [
         {
           "youtube_id": "mKJNf3_uu-k",

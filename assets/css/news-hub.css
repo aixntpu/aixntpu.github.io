@@ -360,6 +360,9 @@
 .news-detail__heading { margin: 1.1rem 0 0; font-size: 1.28rem; line-height: 1.45; }
 .news-detail__content > .news-detail__heading:first-child { margin-top: 0.3rem; }
 .news-detail__content p a { color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.news-files { margin: 0; padding: 0; list-style: none; }
+.news-files a { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.news-files span { color: var(--ink-soft); }
 .news-photos { display: grid; gap: 1.1rem; margin: 0.7rem 0 0.4rem; align-items: start; }
 .news-photo { margin-block: 0; }
 .news-photo img { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) - 4px); }
